@@ -2,7 +2,7 @@ import type { Locale } from '@/config/locales';
 
 // SEO intro paragraphs for the category pages, per locale. Optional per locale:
 // a locale (or a single category) without an entry falls back to the templated
-// fragen.categoryFallbackIntro message.
+// fragen.categoryFallbackIntro message. Keyed by the canonical (German) slug.
 export const CATEGORY_INTROS: Partial<Record<Locale, Record<string, string>>> = {
   de: {
     wissenschaft:
@@ -173,6 +173,74 @@ export const CATEGORY_INTROS: Partial<Record<Locale, Record<string, string>>> = 
       'Tradities, kerstliedjes, films en lekkernijen — deze kerstquizvragen brengen de feeststemming naar de cafétafel. Perfect voor de kerstborrel op het werk of de pubquiz met familie.',
     '90er':
       'Cassettebandjes, boybands, cultseries en onvergetelijke hits — deze quizvragen over de jaren 90 halen een heel decennium terug. Ideaal voor een pubquiz met iedereen die er toen bij was.',
+  },
+  pl: {
+    wissenschaft:
+      'Od fizyki przez biologię po chemię — te pytania quizowe z nauki gwarantują gorące dyskusje przy stoliku. Idealne na każdy pub quiz, w którym zabłysnąć mogą także nerdzi z Twojej drużyny.',
+    geschichte:
+      'Starożytność, średniowiecze czy historia najnowsza — z tymi pytaniami quizowymi z historii Twój pub quiz zamieni się w podróż w czasie. Zaskakujące fakty w zestawie.',
+    geographie:
+      'Stolice, rzeki, góry i ciekawostki z całego świata — te pytania quizowe z geografii świetnie sprawdzą się na Twoim następnym pub quizie. Od łatwych po podchwytliwe — każdy znajdzie coś dla siebie.',
+    literatur:
+      'Klasyka, bestsellery i literackie ciekawostki — te pytania quizowe z literatury sprawdzą wiedzę wszystkich moli książkowych na Twoim pub quizie.',
+    allgemeinwissen:
+      'Królewska dyscyplina każdego pub quizu: pytania z wiedzy ogólnej ze wszystkich dziedzin. Od łatwych po trudne — tu każda drużyna może zdobyć punkty.',
+    'film-tv':
+      'Kinowe hity, kultowe seriale i klasyka kina — te pytania quizowe o filmie i telewizji to obowiązkowy punkt każdego wieczoru quizowego. Nie zapomnij o popcornie!',
+    musik:
+      'Od muzyki klasycznej przez rocka po pop — te pytania quizowe o muzyce rozkręcą każdy pub quiz. Sprawdź, kto w Twojej ekipie ma najlepszy gust muzyczny.',
+    sport:
+      'Piłka nożna, igrzyska olimpijskie i rekordy — te pytania quizowe o sporcie rozbudzą ducha rywalizacji na każdym pub quizie. Zarówno dla zagorzałych kibiców, jak i niedzielnych widzów.',
+    'essen-trinken':
+      'Kulinarne ciekawostki i wiedza dla smakoszy — te pytania quizowe o jedzeniu i napojach doprawią Twój pub quiz zaskakującymi faktami.',
+    'kunst-kultur':
+      'Obrazy, architektura i kamienie milowe kultury — te pytania quizowe o sztuce i kulturze wzbogacą każdy pub quiz o szczyptę kultury wysokiej.',
+    technik:
+      'Wynalazki, gadżety i cyfrowe przełomy — te pytania quizowe z techniki idealnie nadają się na kolejny pub quiz w gronie fanów nowych technologii.',
+    popkultur:
+      'Memy, trendy i fenomeny popkultury — te pytania quizowe o popkulturze wnoszą do Twojego pub quizu ducha czasów.',
+    sprache:
+      'Etymologia, frazeologia i językowe ciekawostki — te pytania quizowe o języku rzucą wyzwanie słownym akrobatom na Twoim pub quizie.',
+    'logik-mathe':
+      'Liczby, zagadki i logiczne myślenie — te pytania quizowe z logiki i matematyki to najwyższa poprzeczka na każdym pub quizie.',
+    weihnachten:
+      'Zwyczaje z całego świata, świąteczne filmy, kolędy i przysmaki — te świąteczne pytania quizowe z odpowiedziami idealnie sprawdzą się na wigilii firmowej, w szkole albo w rodzinnym gronie. Wystarczy je wydrukować albo wyświetlić jako prezentację.',
+    '90er':
+      'Kasety, boysbandy, kultowe seriale i sobotnie teleturnieje — te pytania quizowe o latach 90. z odpowiedziami przywołują całą dekadę. Idealne na imprezę firmową, zjazd klasowy albo wieczór quizowy ze wszystkimi, którzy pamiętają tamte czasy.',
+  },
+  sv: {
+    wissenschaft:
+      'Från fysik via biologi till kemi — de här quizfrågorna om vetenskap sätter garanterat igång diskussionerna runt bordet. Perfekta för alla pubquiz där även lagets nördar får glänsa.',
+    geschichte:
+      'Antiken, medeltiden eller nutidshistoria — med de här quizfrågorna om historia blir ditt pubquiz ett historiskt äventyr. Överraskande fakta ingår.',
+    geographie:
+      'Huvudstäder, floder, berg och kuriosa från hela världen — de här quizfrågorna om geografi passar perfekt till ditt nästa pubquiz. Från lätta till kluriga, här finns allt.',
+    literatur:
+      'Klassiker, bästsäljare och litterära kuriositeter — de här quizfrågorna om litteratur sätter bokmalarnas kunskaper på prov på ditt pubquiz.',
+    allgemeinwissen:
+      'Pubquizets kungagren: allmänbildningsfrågor om allt mellan himmel och jord. Från lätta till svåra — här kan alla lag ta poäng.',
+    'film-tv':
+      'Storfilmer, tv-seriesuccéer och filmklassiker — de här quizfrågorna om film och tv är ett måste på varje quizkväll. Glöm inte popcornen!',
+    musik:
+      'Från klassiskt via rock till pop — de här quizfrågorna om musik sätter stämningen på varje pubquiz. Ta reda på vem i sällskapet som har bäst musiksmak.',
+    sport:
+      'Fotboll, OS och rekord — de här quizfrågorna om sport väcker tävlingsinstinkten på pubquizet. För både inbitna fans och soffsportare.',
+    'essen-trinken':
+      'Kulinariska kuriositeter och matkunskap — de här quizfrågorna om mat och dryck kryddar ditt pubquiz med oväntade fakta.',
+    'kunst-kultur':
+      'Målningar, arkitektur och kulturella milstolpar — de här quizfrågorna om konst och kultur ger varje pubquiz en nypa finkultur.',
+    technik:
+      'Uppfinningar, prylar och digitala milstolpar — de här quizfrågorna om teknik är perfekta för nästa pubquiz med teknikintresserade.',
+    popkultur:
+      'Memes, trender och popfenomen — de här quizfrågorna om popkultur för in tidsandan i ditt pubquiz.',
+    sprache:
+      'Etymologi, talesätt och språkliga kuriositeter — de här quizfrågorna om språk utmanar ordkonstnärerna på ditt pubquiz.',
+    'logik-mathe':
+      'Siffror, gåtor och logiskt tänkande — de här quizfrågorna om logik och matte är den ultimata utmaningen på varje pubquiz.',
+    weihnachten:
+      'Traditioner från hela världen, julfilmer, julsånger och godsaker — de här julquizfrågorna med svar passar perfekt till julfesten på jobbet, i skolan eller hemma med familjen. Skriv bara ut dem eller visa dem som bilder på storbildsskärmen.',
+    '90er':
+      'Kassettband, boybands, kultserier och lördagskvällens tv-underhållning — de här quizfrågorna om 90-talet med svar tar tillbaka hela decenniet. Perfekta för personalfesten, klassåterträffen eller quizkvällen med alla som var med på den tiden.',
   },
 };
 

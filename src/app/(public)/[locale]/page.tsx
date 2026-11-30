@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { query } from '@/lib/db';
 import {
   SOURCE_LOCALE,
@@ -18,7 +18,9 @@ import CtaBand from '@/components/landing/CtaBand';
 import SeasonalTeaser from '@/components/SeasonalTeaser';
 import { isDemoStorageReady } from '@/lib/demo-deck';
 import { FESTIVE_SLUG, isFestiveSeason } from '@/lib/festive';
+import { overCount } from '@/lib/question-count';
 import type { CategoryChip, SampleQuestion } from '@/components/landing/types';
+import { socialImageMeta } from '@/lib/og';
 
 export async function generateMetadata({
   params: { locale },
@@ -26,6 +28,7 @@ export async function generateMetadata({
   params: { locale: string };
 }): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: 'meta' });
+  const social = socialImageMeta(locale, t('title'));
   return {
     title: t('title'),
     description: t('description'),
@@ -40,25 +43,16 @@ export async function generateMetadata({
       siteName: 'PubQuizPlanner',
       locale: OG_LOCALE[locale as Locale] ?? OG_LOCALE[SOURCE_LOCALE],
       type: 'website',
+      images: social.images,
     },
+    twitter: social.twitter,
   };
 }
 
 async function getLandingData(locale: string) {
   const translated = locale !== SOURCE_LOCALE;
 
-  const [countResult, categories, sampleQuestions] = await Promise.all([
-    translated
-      ? query<{ count: string }>(
-          `SELECT COUNT(*)::int as count FROM questions q
-           JOIN question_translations t ON t.question_id = q.id
-             AND t.locale = $1 AND t.status IN ('machine', 'reviewed')
-           WHERE q.status = 'approved'`,
-          [locale]
-        )
-      : query<{ count: string }>(
-          "SELECT COUNT(*)::int as count FROM questions WHERE status = 'approved'"
-        ),
+  const [categories, sampleQuestions] = await Promise.all([
     translated
       ? query<CategoryChip>(
           `SELECT c.slug, ct.name AS name_de, c.icon, COUNT(q.id)::int AS question_count
@@ -106,9 +100,9 @@ async function getLandingData(locale: string) {
         ),
   ]);
 
-  const totalCount = parseInt(countResult[0]?.count ?? '0');
-  // Round down to nearest 50 for display
-  const displayCount = Math.floor(totalCount / 50) * 50;
+  // Same definition as the /fragen index: questions in visible categories.
+  const totalCount = categories.reduce((sum, c) => sum + c.question_count, 0);
+  const displayCount = overCount(totalCount);
 
   return { displayCount, categories, sampleQuestions };
 }
@@ -118,13 +112,16 @@ export default async function LandingPage({
 }: {
   params: { locale: string };
 }) {
+  setRequestLocale(locale);
   let displayCount = 1250;
   let categories: CategoryChip[] = [];
   let sampleQuestions: SampleQuestion[] = [];
 
   try {
     const data = await getLandingData(locale);
-    displayCount = data.displayCount || 1250;
+    // Keep the 1250 fallback only for a failed DB call; a real total of 0–50
+    // must not be inflated.
+    displayCount = data.displayCount;
     categories = data.categories;
     sampleQuestions = data.sampleQuestions;
   } catch {
@@ -137,8 +134,7 @@ export default async function LandingPage({
 
   // Seasonal festive layer (see src/lib/festive.ts).
   const festive = isFestiveSeason();
-  const xmasLive =
-    locale === SOURCE_LOCALE && categories.some((c) => c.slug === FESTIVE_SLUG);
+  const xmasLive = categories.some((c) => c.slug === FESTIVE_SLUG);
 
   return (
     <main className="min-h-screen">
@@ -148,7 +144,7 @@ export default async function LandingPage({
         festive={festive}
         xmasLive={xmasLive}
       />
-      {/* Renders only for de, in season, once the category is live */}
+      {/* Renders only in season, once the category is live in this locale */}
       <div className="mx-auto max-w-container px-5 pb-[60px] empty:hidden sm:px-6 nav:pb-[72px]">
         <SeasonalTeaser locale={locale} categories={categories} />
       </div>
@@ -160,8 +156,8 @@ export default async function LandingPage({
         displayCount={displayCount}
         leadSlug={festive ? FESTIVE_SLUG : undefined}
       />
-      <SampleQuestions questions={sampleQuestions} />
-      <HowItWorks />
+      <SampleQuestions locale={locale} questions={sampleQuestions} />
+      <HowItWorks locale={locale} />
       <CtaBand locale={locale} festive={festive} />
     </main>
   );

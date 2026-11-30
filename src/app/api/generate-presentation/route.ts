@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { buildPresentation } from '@/lib/presentation-builder';
 import { logEvent } from '@/lib/events';
 import { shouldTrackRequest } from '@/lib/track-guard';
+import { getOutputStrings } from '@/lib/output-strings';
 import type { AssembledQuiz } from '@/types/quiz';
 
 export async function POST(request: NextRequest) {
@@ -17,7 +18,7 @@ export async function POST(request: NextRequest) {
   return new NextResponse(html, {
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
-      'Content-Disposition': 'attachment; filename="quiz_praesentation.html"',
+      'Content-Disposition': `attachment; filename="${getOutputStrings(quiz.config?.locale).fileNames.presentation}.html"`,
     },
   });
 }

@@ -52,9 +52,11 @@ export default function middleware(request: NextRequest) {
   if (localized?.type === 'rewrite') {
     const url = request.nextUrl.clone();
     url.pathname = localized.pathname;
-    // next-intl v4 resolves the request locale from the rendered [locale]
-    // segment (unchanged by the rewrite), so a plain rewrite keeps messages,
-    // hreflang and metadata correct while the browser URL stays localized.
+    // NB: this rewrite bypasses next-intl's middleware, so the request carries
+    // no `X-NEXT-INTL-LOCALE` header and next-intl's implicit request locale
+    // would fall back to the default (German). The [locale] layout and pages
+    // therefore call setRequestLocale(locale) and pass `locale` explicitly to
+    // getMessages/getTranslations — always do the same in new server code.
     return NextResponse.rewrite(url);
   }
 

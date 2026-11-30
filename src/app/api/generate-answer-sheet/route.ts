@@ -3,6 +3,7 @@ import { buildAnswerSheet } from '@/lib/pdf-builder';
 import { logEvent } from '@/lib/events';
 import { shouldTrackRequest } from '@/lib/track-guard';
 import { getQuizMode } from '@/lib/quiz-modes';
+import { getOutputStrings } from '@/lib/output-strings';
 import type { AssembledQuiz } from '@/types/quiz';
 
 export async function POST(request: NextRequest) {
@@ -26,7 +27,7 @@ export async function POST(request: NextRequest) {
   return new NextResponse(uint8, {
     headers: {
       'Content-Type': 'application/pdf',
-      'Content-Disposition': 'attachment; filename="antwortbogen.pdf"',
+      'Content-Disposition': `attachment; filename="${getOutputStrings(quiz.config?.locale).fileNames.answerSheet}.pdf"`,
     },
   });
 }

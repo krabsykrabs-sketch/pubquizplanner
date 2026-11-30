@@ -4,6 +4,7 @@ import { query } from '@/lib/db';
 import { logEvent } from '@/lib/events';
 import { shouldTrackRequest } from '@/lib/track-guard';
 import { SOURCE_LOCALE } from '@/config/locales';
+import { getOutputStrings } from '@/lib/output-strings';
 import type { AssembledQuiz } from '@/types/quiz';
 
 export async function POST(request: NextRequest) {
@@ -37,7 +38,7 @@ export async function POST(request: NextRequest) {
   return new NextResponse(uint8, {
     headers: {
       'Content-Type': 'application/pdf',
-      'Content-Disposition': 'attachment; filename="spickzettel.pdf"',
+      'Content-Disposition': `attachment; filename="${getOutputStrings(quiz.config?.locale).fileNames.cheatSheet}.pdf"`,
     },
   });
 }

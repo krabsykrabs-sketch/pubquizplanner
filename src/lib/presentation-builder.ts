@@ -1,4 +1,4 @@
-import { getOutputStrings } from './output-strings';
+import { countLabel, formatQuizDate, getOutputStrings } from './output-strings';
 import { getQuizMode } from './quiz-modes';
 import { SOURCE_LOCALE } from '@/config/locales';
 import { defaultSlideTheme, renderThemeCss, type SlideTheme } from './slide-theme';
@@ -71,7 +71,7 @@ export function buildPresentation(
     <div class="title-slide">
       <div class="title-icon">${brandMarkSvg(96)}</div>
       <h1>${escapeHtml(config.title)}</h1>
-      ${config.date ? `<p class="date">${escapeHtml(config.date)}</p>` : ''}
+      ${config.date ? `<p class="date">${escapeHtml(formatQuizDate(config.date, config.locale))}</p>` : ''}
       ${config.venue ? `<p class="venue">${escapeHtml(config.venue)}</p>` : ''}
       <p class="subtitle">${s.goodLuck}</p>
       <p class="keys-hint">${keysHint}</p>
@@ -91,7 +91,7 @@ export function buildPresentation(
       <div class="round-title-slide">
         <div class="round-number">${s.round} ${roundNum}</div>
         <h2>${escapeHtml(round.config.categoryName)}</h2>
-        <p class="round-info">${qTotal} ${s.questions}</p>
+        <p class="round-info">${countLabel(config.locale, qTotal, 'question')}</p>
       </div>
     `, catClass));
 
@@ -721,7 +721,7 @@ ${timerEnabled ? `<div id="qtimer">
         <div class="quiz-card">
           ${cardHead(num, total, categoryName, true)}
           <p class="answer-question">${escapeHtml(q.text_de)}</p>
-          <div class="answer-kicker">${strings.resolution}</div>
+          <div class="answer-kicker">${strings.answerKicker}</div>
           <div class="answer-row">
             ${CHECK_SVG}
             <div class="answer-text">${escapeHtml(q.answer_de)}</div>

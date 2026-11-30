@@ -12,7 +12,7 @@ export default async function CtaBand({
   /** Seasonal: fairy lights along the top and a speckle of snow. */
   festive?: boolean;
 }) {
-  const t = await getTranslations('landing');
+  const t = await getTranslations({ locale, namespace: 'landing' });
 
   return (
     <section data-theme="dark" className="relative overflow-hidden bg-[var(--night-800)]">

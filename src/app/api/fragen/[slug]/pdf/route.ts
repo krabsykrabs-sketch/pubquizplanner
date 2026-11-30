@@ -4,11 +4,13 @@ import { query, queryOne } from '@/lib/db';
 import { logEvent, sanitizeSessionId } from '@/lib/events';
 import { shouldTrackRequest } from '@/lib/track-guard';
 import { buildQuestionSheet, type QuestionSheetItem } from '@/lib/pdf-builder';
+import { getOutputStrings } from '@/lib/output-strings';
 import {
   SOURCE_LOCALE,
   isLocale,
   MIN_QUESTIONS_PER_CATEGORY as MIN_QUESTIONS,
 } from '@/config/locales';
+import { localizedCategorySlug } from '@/config/slugs';
 
 export const dynamic = 'force-dynamic';
 
@@ -96,7 +98,7 @@ export async function GET(
   return new NextResponse(new Uint8Array(pdf), {
     headers: {
       'Content-Type': 'application/pdf',
-      'Content-Disposition': `attachment; filename="${slug}-quizfragen.pdf"`,
+      'Content-Disposition': `attachment; filename="${localizedCategorySlug(locale, slug)}-${getOutputStrings(locale).fileNames.categoryPdf}.pdf"`,
       'Cache-Control': 'public, max-age=3600',
     },
   });

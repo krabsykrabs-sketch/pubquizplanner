@@ -1,9 +1,18 @@
 import { ImageResponse } from 'next/og';
-import { SOURCE_LOCALE, type Locale } from '@/config/locales';
+import { getTranslations } from 'next-intl/server';
+import { SOURCE_LOCALE, isLocale, type Locale } from '@/config/locales';
 
-export const alt = 'PubQuizPlanner – Dein Pub Quiz Generator';
-export const size = { width: 1200, height: 630 };
-export const contentType = 'image/png';
+import { OG_SIZE as size } from '@/lib/og';
+
+function localeOf(params?: { locale?: string }): Locale {
+  const l = params?.locale;
+  return isLocale(l) ? l : SOURCE_LOCALE;
+}
+
+// Served at a stable URL (/<locale>/og-image) instead of the opengraph-image
+// file convention: pages that set their own `openGraph` would otherwise drop
+// the inherited image, and the convention's URL carries a build hash. Every
+// page references it via `socialImageMeta()` in src/lib/og.ts.
 
 // "Tageslicht" brand: cream paper, navy ink, orange accent, yellow marker.
 const PAPER = '#FBF6EA';
@@ -52,8 +61,10 @@ function Mark({ size: s }: { size: number }) {
   );
 }
 
-export default function OpengraphImage({ params }: { params: { locale: string } }) {
-  const tagline = TAGLINES[params?.locale as Locale] ?? TAGLINES[SOURCE_LOCALE];
+export async function GET(_req: Request, { params }: { params: { locale: string } }) {
+  const locale = localeOf(params);
+  const tagline = TAGLINES[locale] ?? TAGLINES[SOURCE_LOCALE];
+  const t = await getTranslations({ locale, namespace: 'meta' });
   return new ImageResponse(
     (
       <div
@@ -110,7 +121,7 @@ export default function OpengraphImage({ params }: { params: { locale: string } 
             {tagline}
           </div>
           <div style={{ display: 'flex', fontSize: 30, color: MUTED, marginTop: 30 }}>
-            Quizfragen · Präsentation · Antwortbogen · Spickzettel
+            {t('ogFeatures')}
           </div>
         </div>
         <div

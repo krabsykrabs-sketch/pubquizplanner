@@ -17,7 +17,7 @@ export default async function SiteFooter({
     { href: `/${locale}/impressum`, label: t('impressum') },
     { href: `/${locale}/datenschutz`, label: t('privacy') },
     { href: `/${locale}/ueber-uns`, label: t('about') },
-    { href: `/${locale}/credits`, label: 'Credits' },
+    { href: `/${locale}/credits`, label: t('credits') },
   ];
 
   return (

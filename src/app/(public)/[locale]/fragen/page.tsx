@@ -1,12 +1,14 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import { query } from '@/lib/db';
 import Button from '@/components/ds/Button';
 import CategoryTile from '@/components/ds/CategoryTile';
 import SeasonalTeaser from '@/components/SeasonalTeaser';
 import { categoryIcon, categoryLook, categoryVisual } from '@/lib/category-visuals';
+import { categoryPhraseParams } from '@/lib/category-seo';
+import { overCount } from '@/lib/question-count';
 import {
   SOURCE_LOCALE,
   localeAlternates,
@@ -20,6 +22,7 @@ import {
   breadcrumbSchema,
   itemListSchema,
 } from '@/lib/structured-data';
+import { socialImageMeta } from '@/lib/og';
 
 export const dynamic = 'force-dynamic';
 
@@ -116,7 +119,7 @@ export async function generateMetadata({
   const categories = await getActiveCategories(locale);
   const totalCount = categories.reduce((sum, c) => sum + c.count, 0);
   // Round down for a stable, non-overpromising number in meta text
-  const roundedCount = Math.floor(totalCount / 50) * 50;
+  const roundedCount = overCount(totalCount);
 
   const title = t('indexMetaTitle');
   const description = t('indexMetaDescription', {
@@ -124,6 +127,7 @@ export async function generateMetadata({
     categoryCount: categories.length,
   });
 
+  const social = socialImageMeta(locale, title);
   return {
     title,
     description,
@@ -135,7 +139,9 @@ export async function generateMetadata({
       title,
       description,
       url: `${BASE_URL}${questionsIndexPath(locale as Locale)}`,
+      images: social.images,
     },
+    twitter: social.twitter,
   };
 }
 
@@ -144,10 +150,12 @@ export default async function FragenIndexPage({
 }: {
   params: { locale: string };
 }) {
+  setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'fragen' });
   const categories = await getActiveCategories(locale);
+  // Same definition as the home page (see lib/question-count.ts).
   const totalCount = categories.reduce((sum, c) => sum + c.count, 0);
-  const roundedCount = Math.floor(totalCount / 50) * 50;
+  const roundedCount = overCount(totalCount);
   const samples = await getSampleQuestions(
     categories.map((c) => c.id),
     locale
@@ -290,7 +298,10 @@ export default async function FragenIndexPage({
                 href={categoryPath(locale as Locale, cat.slug)}
                 className="mt-3 inline-flex items-center gap-[7px] text-sm font-semibold text-[var(--link)] no-underline transition-colors hover:text-[var(--link-hover)]"
               >
-                {t('sampleMoreLink', { count: cat.count, name: cat.name_de })}
+                {t('sampleMoreLink', {
+                  count: cat.count,
+                  ...categoryPhraseParams(locale, cat.slug, cat.name_de),
+                })}
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
             </section>

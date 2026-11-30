@@ -2,11 +2,12 @@ import { Metadata } from 'next';
 import SeasonalTeaser from '@/components/SeasonalTeaser';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ArrowLeft, ArrowRight, Zap } from 'lucide-react';
 import { query, queryOne } from '@/lib/db';
 import { getCategoryIntro } from '@/lib/category-intros';
-import { getCategorySeoName } from '@/lib/category-seo';
+import { categoryPhraseParams } from '@/lib/category-seo';
+import { seasonalStrings } from '@/lib/seasonal-strings';
 import Button from '@/components/ds/Button';
 import FestiveLights from '@/components/FestiveLights';
 import { FESTIVE_SLUG } from '@/lib/festive';
@@ -35,6 +36,7 @@ import {
 } from '@/lib/structured-data';
 import { QuestionList } from './question-list';
 import { CategoryPdfLink } from './pdf-link';
+import { socialImageMeta } from '@/lib/og';
 
 export const dynamic = 'force-dynamic';
 
@@ -159,14 +161,15 @@ export async function generateMetadata({
   if (!category) return {};
   const t = await getTranslations({ locale, namespace: 'fragen' });
 
-  // SEO-only name (keyword-matched to search terms); falls back to name_de.
-  const seoName = getCategorySeoName(locale, slug, category.name_de);
-  const title = t('categoryMetaTitle', { count: category.count, name: seoName });
+  // SEO-only phrasing (keyword-matched to search terms) for title/description.
+  const seoPhrase = categoryPhraseParams(locale, slug, category.name_de, { seo: true });
+  const title = t('categoryMetaTitle', { count: category.count, ...seoPhrase });
   const description = t('categoryMetaDescription', {
     count: category.count,
-    name: seoName,
+    ...seoPhrase,
   });
 
+  const social = socialImageMeta(locale, title);
   return {
     title,
     description,
@@ -181,7 +184,9 @@ export async function generateMetadata({
       title,
       description,
       url: `https://pubquizplanner.com${categoryPath(locale as Locale, slug)}`,
+      images: social.images,
     },
+    twitter: social.twitter,
   };
 }
 
@@ -190,9 +195,12 @@ export default async function CategoryQuestionsPage({
 }: {
   params: { locale: string; slug: string };
 }) {
+  setRequestLocale(locale);
   const category = await getCategoryWithCount(slug, locale);
   if (!category) notFound();
   const t = await getTranslations({ locale, namespace: 'fragen' });
+  // In-sentence forms of the category name ("over muziek", "de los años 90").
+  const phrase = categoryPhraseParams(locale, slug, category.name_de);
 
   const [questions, allCategories] = await Promise.all([
     getQuestions(category.id, locale),
@@ -201,7 +209,7 @@ export default async function CategoryQuestionsPage({
 
   const intro =
     getCategoryIntro(locale, slug) ||
-    t('categoryFallbackIntro', { count: category.count, name: category.name_de });
+    t('categoryFallbackIntro', { count: category.count, ...phrase });
 
   const categoryUrl = `${BASE_URL}${categoryPath(locale as Locale, slug)}`;
 
@@ -259,7 +267,7 @@ export default async function CategoryQuestionsPage({
             )}
             <div>
               <h1 className="mb-3 font-display text-4xl font-extrabold tracking-[-0.02em] text-white md:text-5xl">
-                {t('categoryTitle', { name: category.name_de })}
+                {t('categoryTitle', phrase)}
               </h1>
               <p className="mb-5 text-lg leading-relaxed text-[var(--text-body)]">{intro}</p>
               <Button
@@ -267,7 +275,7 @@ export default async function CategoryQuestionsPage({
                 href={quickQuizHref}
                 iconLeft={<Zap className="h-5 w-5" aria-hidden />}
               >
-                {locale === SOURCE_LOCALE ? 'Sofort-Weihnachtsquiz' : t('ctaButton')}
+                {seasonalStrings(locale)?.quickCta ?? t('ctaButton')}
               </Button>
             </div>
           </div>
@@ -288,7 +296,7 @@ export default async function CategoryQuestionsPage({
               <HeroIcon className="h-7 w-7" aria-hidden />
             )}
           </span>
-          {t('categoryTitle', { name: category.name_de })}
+          {t('categoryTitle', phrase)}
         </h1>
 
         <p className="mb-6 text-lg leading-relaxed text-[var(--text-body)]">

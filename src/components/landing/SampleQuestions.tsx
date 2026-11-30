@@ -44,12 +44,14 @@ function AnswerCoaster({ answer, label }: { answer: string; label: string }) {
 // Three real sample questions (with answers + fun facts) as content depth /
 // social proof. Renders nothing when there are none.
 export default async function SampleQuestions({
+  locale,
   questions,
 }: {
+  locale: string;
   questions: SampleQuestion[];
 }) {
   if (questions.length === 0) return null;
-  const t = await getTranslations('landing');
+  const t = await getTranslations({ locale, namespace: 'landing' });
 
   return (
     <section id="fragen" className="bg-[var(--bg-page)] py-[60px] nav:py-[92px]">

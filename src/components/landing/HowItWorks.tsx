@@ -3,8 +3,8 @@ import { getTranslations } from 'next-intl/server';
 import Card from '@/components/ds/Card';
 
 // Static "3 steps" explainer; each step illustration sits on its own marker tint.
-export default async function HowItWorks() {
-  const t = await getTranslations('landing');
+export default async function HowItWorks({ locale }: { locale: string }) {
+  const t = await getTranslations({ locale, namespace: 'landing' });
 
   const steps = [
     { num: '01', img: '/marketing/step-choose.svg', tint: 'var(--yellow-soft)', title: t('how1Title'), desc: t('how1Desc') },

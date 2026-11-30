@@ -19,6 +19,12 @@ import { getSessionId } from '@/lib/session-id';
 import { trackGenerator } from '@/lib/generator-track';
 import type { DownloadFormat } from '@/lib/generator-events';
 import { getQuizMode, DEFAULT_QUIZ_MODE } from '@/lib/quiz-modes';
+import {
+  formatQuizDate,
+  getOutputStrings,
+  labelColon,
+  pluralNoun,
+} from '@/lib/output-strings';
 import type { QuizConfig, QuizQuestion } from '@/types/quiz';
 import ModeSelector from './ModeSelector';
 import PurposePoll from './PurposePoll';
@@ -38,6 +44,9 @@ interface Props {
 
 export default function StepDownload({ config, onChange, roundsData, onBack }: Props) {
   const t = useTranslations('generator');
+  // Same locale as the generated files, so the summary matches their wording.
+  const locale = config.locale;
+  const s = getOutputStrings(locale);
   const [generatingPres, setGeneratingPres] = useState(false);
   const [generatingPdf, setGeneratingPdf] = useState(false);
   const [generatingCheat, setGeneratingCheat] = useState(false);
@@ -70,7 +79,12 @@ export default function StepDownload({ config, onChange, roundsData, onBack }: P
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `${(config.title || t('quizTitleDefault')).replace(/\s+/g, '_')}_${fileSuffix}`;
+      // Strip characters that are invalid in file names on common OSes.
+      const titlePart = (config.title || t('quizTitleDefault'))
+        .replace(/[\\/:*?"<>|]+/g, '')
+        .trim()
+        .replace(/\s+/g, '_');
+      a.download = titlePart ? `${titlePart}_${fileSuffix}` : fileSuffix;
       a.click();
       URL.revokeObjectURL(url);
     } catch (err) {
@@ -81,11 +95,26 @@ export default function StepDownload({ config, onChange, roundsData, onBack }: P
   };
 
   const handleDownloadPresentation = () =>
-    download('/api/generate-presentation', 'Praesentation.html', setGeneratingPres, 'slides');
+    download(
+      '/api/generate-presentation',
+      `${s.fileNames.presentation}.html`,
+      setGeneratingPres,
+      'slides'
+    );
   const handleDownloadAnswerSheet = () =>
-    download('/api/generate-answer-sheet', 'Antwortbogen.pdf', setGeneratingPdf, 'answer_sheet');
+    download(
+      '/api/generate-answer-sheet',
+      `${s.fileNames.answerSheet}.pdf`,
+      setGeneratingPdf,
+      'answer_sheet'
+    );
   const handleDownloadCheatSheet = () =>
-    download('/api/generate-cheat-sheet', 'Spickzettel.pdf', setGeneratingCheat, 'cheat_sheet');
+    download(
+      '/api/generate-cheat-sheet',
+      `${s.fileNames.cheatSheet}.pdf`,
+      setGeneratingCheat,
+      'cheat_sheet'
+    );
 
   const totalQuestions = roundsData.reduce(
     (sum, r) => sum + r.questions.length,
@@ -155,7 +184,7 @@ export default function StepDownload({ config, onChange, roundsData, onBack }: P
         {config.date && (
           <p className="inline-flex items-center gap-2 text-sm text-[var(--text-muted)]">
             <Calendar className="h-4 w-4" aria-hidden />
-            <span className="font-mono">{config.date}</span>
+            <span>{formatQuizDate(config.date, locale)}</span>
           </p>
         )}
         {config.venue && (
@@ -165,8 +194,10 @@ export default function StepDownload({ config, onChange, roundsData, onBack }: P
           </p>
         )}
         <p className="text-sm text-[var(--text-muted)]">
-          <span className="font-mono">{config.rounds.length}</span> Runden ·{' '}
-          <span className="font-mono">{totalQuestions}</span> Fragen
+          <span className="font-mono">{config.rounds.length}</span>{' '}
+          {pluralNoun(locale, config.rounds.length, 'round')} ·{' '}
+          <span className="font-mono">{totalQuestions}</span>{' '}
+          {pluralNoun(locale, totalQuestions, 'question')}
         </p>
         <div className="space-y-1.5 border-t border-[var(--border-subtle)] pt-3">
           {config.rounds.map((round, i) => {
@@ -175,11 +206,13 @@ export default function StepDownload({ config, onChange, roundsData, onBack }: P
               <p key={i} className="flex items-center gap-2 text-sm">
                 <RoundIcon className="h-4 w-4 flex-none text-[var(--accent-text)]" aria-hidden />
                 <span className="text-[var(--text-muted)]">
-                  Runde <span className="font-mono">{i + 1}</span>:
+                  {s.round} <span className="font-mono">{i + 1}</span>
+                  {labelColon(locale)}
                 </span>{' '}
                 <span className="text-[var(--text-strong)]">{round.categoryName}</span>
                 <span className="font-mono text-xs text-[var(--text-faint)]">
-                  ({roundsData[i]?.questions.length || 0} Fragen)
+                  ({roundsData[i]?.questions.length || 0}{' '}
+                  {pluralNoun(locale, roundsData[i]?.questions.length || 0, 'question')})
                 </span>
               </p>
             );

@@ -347,7 +347,7 @@ export default function StepBuild({
                   >
                     {loadingRounds.has(i)
                       ? t('loading')
-                      : `${count} ${t('questions')}`}
+                      : t('questionsCount', { count })}
                   </span>
                 </span>
               </button>
@@ -398,7 +398,7 @@ export default function StepBuild({
           >
             {[5, 8, 10].map((n) => (
               <option key={n} value={n}>
-                {n} {t('questions')}
+                {t('questionsCount', { count: n })}
               </option>
             ))}
           </Select>

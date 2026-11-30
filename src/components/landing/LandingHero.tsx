@@ -1,9 +1,9 @@
 import { ArrowRight, Check, Zap } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import Button from '@/components/ds/Button';
-import { SOURCE_LOCALE } from '@/config/locales';
 import { categoryPath } from '@/config/slugs';
 import { FESTIVE_SLUG } from '@/lib/festive';
+import { seasonalStrings } from '@/lib/seasonal-strings';
 import HeroStage from './HeroStage';
 
 /* Hero. The headline names the three rooms the quiz ends up in (classroom,
@@ -23,6 +23,7 @@ export default async function LandingHero({
   xmasLive?: boolean;
 }) {
   const t = await getTranslations({ locale, namespace: 'landing' });
+  const xmas = festive && xmasLive ? seasonalStrings(locale) : null;
   const mark = (color: string) => {
     const Marker = (chunks: React.ReactNode) => (
       <span className="marker" style={{ ['--mk' as string]: color }}>
@@ -41,15 +42,15 @@ export default async function LandingHero({
               <Check className="h-[17px] w-[17px] text-[var(--green)]" strokeWidth={3} aria-hidden />
               {t('badge')}
             </div>
-            {/* German-only, like the category itself, so the copy lives here. */}
-            {festive && xmasLive && (
+            {/* Seasonal; copy in src/lib/seasonal-strings.ts (needs plurals). */}
+            {xmas && (
               <a
-                href={categoryPath(SOURCE_LOCALE, FESTIVE_SLUG)}
+                href={categoryPath(xmas.locale, FESTIVE_SLUG)}
                 className="group inline-flex items-center gap-1.5 rounded-full border-2 border-[var(--edge)] bg-[var(--pine)] py-[5px] pl-1.5 pr-3 text-[0.88rem] font-semibold leading-[1.4] text-white no-underline transition-transform hover:-translate-y-px"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={`/categories/${FESTIVE_SLUG}/icon.svg`} alt="" className="h-6 w-6" />
-                Neu: Weihnachtsquiz
+                {xmas.badge}
                 <ArrowRight
                   className="h-4 w-4 text-[var(--yellow)] transition-transform group-hover:translate-x-0.5"
                   aria-hidden

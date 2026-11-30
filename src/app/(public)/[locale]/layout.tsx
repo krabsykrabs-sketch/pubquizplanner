@@ -1,7 +1,7 @@
 import '../../globals.css';
 import type { Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
-import { getMessages, getTranslations } from 'next-intl/server';
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import SiteFooter from '@/components/SiteFooter';
 import SiteHeader from '@/components/SiteHeader';
@@ -38,7 +38,12 @@ export default async function LocaleLayout({
 }) {
   if (!isLocale(locale)) notFound();
 
-  const messages = await getMessages();
+  // The locale comes from the [locale] segment, never from next-intl's request
+  // header: localized question URLs (/nl/vragen/...) are rewritten by our own
+  // middleware branch, which bypasses next-intl's middleware, so that header is
+  // missing there and next-intl would silently fall back to German.
+  setRequestLocale(locale);
+  const messages = await getMessages({ locale });
   const festive = isFestiveSeason();
 
   return (
@@ -46,7 +51,7 @@ export default async function LocaleLayout({
       <body className="antialiased min-h-screen flex flex-col">
         {/* Site-wide entities — emitted on every public page */}
         <JsonLd data={[organizationSchema(), websiteSchema(locale)]} />
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider locale={locale} messages={messages}>
           <TrackPageview />
           <SiteHeader locale={locale} festive={festive} />
           <div className="flex-1">{children}</div>

@@ -7,6 +7,18 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        // Former opengraph-image file-convention URL (cached by social sites);
+        // the share image now lives at a stable /<locale>/og-image route.
+        source: '/:locale/opengraph-image-:hash/:id*',
+        destination: '/:locale/og-image',
+        permanent: true,
+      },
+      {
+        source: '/:locale/opengraph-image-:hash',
+        destination: '/:locale/og-image',
+        permanent: true,
+      },
+      {
         source: '/en',
         destination: '/de',
         permanent: true,
