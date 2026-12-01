@@ -5,6 +5,7 @@ import {
   MIN_QUESTIONS_PER_CATEGORY as MIN_QUESTIONS,
 } from '@/config/locales';
 import { categoryPath, questionsIndexPath } from '@/config/slugs';
+import { inSourceLocale } from '@/lib/question-visibility';
 
 export const BASE_URL = 'https://pubquizplanner.com';
 
@@ -26,7 +27,7 @@ export async function getContentUrls(): Promise<string[]> {
     `SELECT c.slug
      FROM categories c
      JOIN questions q ON q.category_id = c.id
-     WHERE q.status = 'approved'
+     WHERE q.status = 'approved' AND ${inSourceLocale()}
      GROUP BY c.id, c.slug
      HAVING COUNT(q.id) >= $1
      ORDER BY c.slug`,

@@ -1,0 +1,511 @@
+[
+  {
+    "text_de": "Worüber stolpert Butler James in „Dinner for One“ bei jedem Gang aufs Neue?",
+    "answer_de": "Über den Kopf des Tigerfells",
+    "fun_fact_de": "Aufgezeichnet wurde der Sketch 1963 vom NDR in Hamburg – auf Englisch und bis heute ohne Synchronisation.",
+    "difficulty": 1,
+    "tags": [
+      "Dinner for One",
+      "Fernsehen"
+    ],
+    "locales": [
+      "de"
+    ],
+    "source": "https://de.wikipedia.org/wiki/Dinner_for_One"
+  },
+  {
+    "text_de": "Warum findet man seit 2018 kaum noch echte Bleigieß-Sets in den Läden?",
+    "answer_de": "Wegen EU-Grenzwerten für Blei",
+    "fun_fact_de": "Erlaubt sind heute höchstens 0,05 Prozent Blei – deshalb orakelt man inzwischen mit Wachs oder Zinn.",
+    "difficulty": 1,
+    "tags": [
+      "Bräuche",
+      "Orakel"
+    ],
+    "locales": [
+      "de"
+    ],
+    "source": "https://www.test.de/Bleigiessen-Besser-bleifrei-ins-Neue-Jahr-4484000-0/"
+  },
+  {
+    "text_de": "Der vierblättrige „Glücksklee“ im Blumentopf, den man zu Silvester verschenkt, ist botanisch gar kein Klee. Was ist er stattdessen?",
+    "answer_de": "Ein Sauerklee",
+    "fun_fact_de": "Er stammt aus Mexiko – seine Zwiebeln lassen sich getrocknet sogar wie Möhren zubereiten.",
+    "difficulty": 3,
+    "tags": [
+      "Glücksbringer",
+      "Pflanzen"
+    ],
+    "locales": [
+      "de"
+    ],
+    "source": "https://de.wikipedia.org/wiki/Vierblättriger_Sauerklee"
+  },
+  {
+    "text_de": "Womit ist der berüchtigte Scherz-Berliner gefüllt, der an Silvester zwischen den Marmeladen-Berlinern lauert?",
+    "answer_de": "Mit Senf",
+    "fun_fact_de": "In Bayern und Österreich heißt das Gebäck Krapfen – der Senf-Scherz funktioniert dort genauso.",
+    "difficulty": 1,
+    "tags": [
+      "Essen",
+      "Bräuche"
+    ],
+    "locales": [
+      "de"
+    ],
+    "source": "https://de.wikipedia.org/wiki/Berliner_Pfannkuchen"
+  },
+  {
+    "text_de": "Das Wiener Neujahrskonzert endet traditionell mit dem Radetzky-Marsch. Wer hat ihn komponiert?",
+    "answer_de": "Johann Strauss (Vater)",
+    "fun_fact_de": "Der Vater schrieb ihn 1848 für Feldmarschall Radetzky – Walzerkönig wurde dann der gleichnamige Sohn.",
+    "difficulty": 3,
+    "tags": [
+      "Neujahrskonzert",
+      "Musik",
+      "Österreich"
+    ],
+    "locales": [
+      "de"
+    ],
+    "source": "https://de.wikipedia.org/wiki/Radetzky-Marsch"
+  },
+  {
+    "text_de": "Welcher Walzer erklingt im österreichischen Rundfunk traditionell direkt nach den Mitternachtsschlägen der Pummerin?",
+    "answer_de": "An der schönen blauen Donau",
+    "fun_fact_de": "Auch beim Neujahrskonzert ist der Donauwalzer feste Zugabe – kurz vor dem Radetzky-Marsch.",
+    "difficulty": 2,
+    "tags": [
+      "Österreich",
+      "Musik",
+      "Mitternacht"
+    ],
+    "locales": [
+      "de"
+    ],
+    "source": "https://de.wikipedia.org/wiki/Pummerin"
+  },
+  {
+    "text_de": "In welchem Ort findet an jedem 1. Januar das Neujahrsspringen der Vierschanzentournee statt?",
+    "answer_de": "Garmisch-Partenkirchen",
+    "fun_fact_de": "Garmisch-Partenkirchen war 1936 Gastgeber der bislang einzigen Olympischen Winterspiele in Deutschland.",
+    "difficulty": 2,
+    "tags": [
+      "Skispringen",
+      "Sport"
+    ],
+    "locales": [
+      "de"
+    ],
+    "source": "https://de.wikipedia.org/wiki/Vierschanzentournee"
+  },
+  {
+    "text_de": "Was lief bei Helmut Kohls Neujahrsansprache zum Jahreswechsel 1986/87 in der ARD schief?",
+    "answer_de": "Es lief die Rede vom Vorjahr",
+    "fun_fact_de": "Kohl wünschte den Zuschauern so ein gutes Jahr 1986 – die richtige Rede wurde an Neujahr nachgereicht.",
+    "difficulty": 2,
+    "tags": [
+      "Fernsehen",
+      "Geschichte",
+      "Pannen"
+    ],
+    "locales": [
+      "de"
+    ],
+    "source": "https://www.nordkurier.de/panorama/die-ard-erinnert-sich-seit-jahrzehnten-an-diesen-einen-fehler-an-silvester-4232734"
+  },
+  {
+    "text_de": "Was steckt man sich nach altem Brauch vom Silvesterkarpfen ins Portemonnaie, damit das Geld im neuen Jahr nicht ausgeht?",
+    "answer_de": "Eine Karpfenschuppe",
+    "fun_fact_de": "Die glänzenden Schuppen erinnern an Münzen – daher der Glaube an den Geldsegen.",
+    "difficulty": 2,
+    "tags": [
+      "Bräuche",
+      "Essen",
+      "Glücksbringer"
+    ],
+    "locales": [
+      "de"
+    ],
+    "source": "https://de.wikipedia.org/wiki/Silvester"
+  },
+  {
+    "text_de": "An wie vielen Tagen im Jahr dürfen Raketen und Böller in Deutschland an Privatleute verkauft werden?",
+    "answer_de": "An drei Tagen",
+    "fun_fact_de": "Verkauft wird nur vom 29. bis 31. Dezember – fällt einer dieser Tage auf einen Sonntag, schon ab dem 28.",
+    "difficulty": 2,
+    "tags": [
+      "Feuerwerk",
+      "Recht"
+    ],
+    "locales": [
+      "de"
+    ],
+    "source": "https://www.zdfheute.de/ratgeber/silvester-boeller-verkaufsstart-feuerwerk-100.html"
+  },
+  {
+    "text_de": "An welchem Tag wird in der Schweiz neben Silvester traditionell am meisten Feuerwerk gezündet?",
+    "answer_de": "Am 1. August",
+    "fun_fact_de": "Zum Bundesfeiertag brennen zusätzlich auf vielen Hügeln große Höhenfeuer.",
+    "difficulty": 2,
+    "tags": [
+      "Schweiz",
+      "Feuerwerk"
+    ],
+    "locales": [
+      "de"
+    ],
+    "source": "https://de.wikipedia.org/wiki/Schweizer_Bundesfeiertag"
+  },
+  {
+    "text_de": "Womit machen die Silvesterchläuse im Appenzellerland ihren Lärm, wenn sie an Silvester von Hof zu Hof ziehen?",
+    "answer_de": "Mit großen Schellen (Kuhglocken)",
+    "fun_fact_de": "Kostüm und Schellen eines Chlauses wiegen zusammen 20 bis 30 Kilo.",
+    "difficulty": 2,
+    "tags": [
+      "Schweiz",
+      "Bräuche",
+      "Kalender"
+    ],
+    "locales": [
+      "de"
+    ],
+    "source": "https://de.wikipedia.org/wiki/Silvesterchlausen"
+  },
+  {
+    "text_de": "Um Mitternacht stößt man mit „Prosit Neujahr!“ an. Was bedeutet das lateinische „Prosit“ wörtlich?",
+    "answer_de": "Es möge nützen",
+    "fun_fact_de": "Als Neujahrswunsch ist „Prosit“ seit dem 19. Jahrhundert belegt – als Zuruf beim Niesen schon seit dem 18.",
+    "difficulty": 2,
+    "tags": [
+      "Sprache",
+      "Anstoßen"
+    ],
+    "locales": [
+      "de"
+    ],
+    "source": "https://www.dwds.de/wb/prosit"
+  },
+  {
+    "text_de": "Eine beliebte Erklärung führt den Wunsch „Guten Rutsch“ auf ein jüdisches Fest zurück. Auf welches?",
+    "answer_de": "Rosch ha-Schana",
+    "fun_fact_de": "Andere Forscher führen ihn schlicht aufs alte „rutschen“ im Sinn von „reisen“ zurück.",
+    "difficulty": 3,
+    "tags": [
+      "Sprache",
+      "Bräuche"
+    ],
+    "locales": [
+      "de"
+    ],
+    "source": "https://de.wikipedia.org/wiki/Guten_Rutsch"
+  },
+  {
+    "text_de": "Welches traditionsreiche Eishockeyturnier wird jedes Jahr zwischen Weihnachten und Silvester in Davos ausgetragen?",
+    "answer_de": "Der Spengler Cup",
+    "fun_fact_de": "Es läuft seit 1923 und gilt als ältestes noch ausgetragenes internationales Turnier für Eishockey-Klubs.",
+    "difficulty": 3,
+    "tags": [
+      "Eishockey",
+      "Schweiz",
+      "Sport"
+    ],
+    "locales": [
+      "de"
+    ],
+    "source": "https://de.wikipedia.org/wiki/Spengler_Cup"
+  },
+  {
+    "text_de": "Wofür wurde die deutsche Sektsteuer 1902 ursprünglich eingeführt?",
+    "answer_de": "Für die kaiserliche Kriegsflotte",
+    "fun_fact_de": "Die Flotte versenkte sich 1919 in Scapa Flow selbst – die Steuer auf den Silvestersekt gibt es bis heute.",
+    "difficulty": 2,
+    "tags": [
+      "Sekt",
+      "Geschichte",
+      "Steuern"
+    ],
+    "locales": [
+      "de"
+    ],
+    "source": "https://de.wikipedia.org/wiki/Schaumweinsteuer"
+  },
+  {
+    "text_de": "Warum gilt ausgerechnet der Schornsteinfeger als Glücksbringer?",
+    "answer_de": "Saubere Kamine verhinderten Brände",
+    "fun_fact_de": "Wer ihn an Neujahr trifft, soll ihn anfassen – am besten einen Knopf seiner Jacke.",
+    "difficulty": 2,
+    "tags": [
+      "Glücksbringer",
+      "Bräuche"
+    ],
+    "locales": [
+      "de"
+    ],
+    "source": "https://de.wikipedia.org/wiki/Schornsteinfeger"
+  },
+  {
+    "text_de": "Welcher Song stand bis einschließlich 2025 in 22 von 27 Ausgaben der Top 2000 auf Platz 1?",
+    "answer_de": "Bohemian Rhapsody",
+    "fun_fact_de": "Die Top 2000 läuft jedes Jahr vom ersten Weihnachtstag bis Mitternacht an Silvester.",
+    "difficulty": 1,
+    "tags": [
+      "Top 2000",
+      "Radio",
+      "Musik"
+    ],
+    "locales": [
+      "nl"
+    ],
+    "source": "https://nltimes.nl/2025/12/08/queens-bohemian-rhapsody-tops-npo-radio-2-top-2000-22nd-time"
+  },
+  {
+    "text_de": "Welches Lied ist bis heute die einzige niederländischsprachige Nummer 1 der Top 2000?",
+    "answer_de": "„Avond“ von Boudewijn de Groot",
+    "fun_fact_de": "Mit „Roller Coaster“ gewann 2020 noch ein Niederländer – Danny Vera sang aber auf Englisch.",
+    "difficulty": 3,
+    "tags": [
+      "Top 2000",
+      "Radio",
+      "Musik"
+    ],
+    "locales": [
+      "nl"
+    ],
+    "source": "https://nl.wikipedia.org/wiki/Top_2000_(Nederland)"
+  },
+  {
+    "text_de": "Welcher Kabarettist begründete 1954 im Radio die Tradition der Oudejaarsconference?",
+    "answer_de": "Wim Kan",
+    "fun_fact_de": "Ins Fernsehen wechselte Wim Kan erst 1973 – Seth Gaaikema war ihm dort 1969 zuvorgekommen.",
+    "difficulty": 2,
+    "tags": [
+      "Kabarett",
+      "Fernsehen",
+      "Radio"
+    ],
+    "locales": [
+      "nl"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Oudejaarsconference"
+  },
+  {
+    "text_de": "Womit wärmen sich die Teilnehmer der Unox-Nieuwjaarsduik in Scheveningen nach dem Sprung in die Nordsee auf?",
+    "answer_de": "Mit Erbsensuppe",
+    "fun_fact_de": "Unox ist seit 1998 Sponsor – daher das Meer aus orangefarbenen Mützen am Strand.",
+    "difficulty": 1,
+    "tags": [
+      "Neujahrsbaden",
+      "Bräuche",
+      "Essen"
+    ],
+    "locales": [
+      "nl"
+    ],
+    "source": "https://www.iamexpat.nl/lifestyle/lifestyle-news/diving-past-dutch-new-years-dive"
+  },
+  {
+    "text_de": "Was ging in der Neujahrsnacht 2019 beim riesigen Vreugdevuur am Strand von Scheveningen spektakulär schief?",
+    "answer_de": "Ein Funkenregen ging auf den Ort nieder",
+    "fun_fact_de": "Der Stapel war über 45 Meter hoch, erlaubt waren 35 – heute gelten viel strengere Grenzen.",
+    "difficulty": 2,
+    "tags": [
+      "Vreugdevuur",
+      "Den Haag",
+      "Pannen"
+    ],
+    "locales": [
+      "nl"
+    ],
+    "source": "https://dutchnews.nl/2019/01/scheveningen-beach-bonfire-broke-permit-rules-mayor-sets-up-inquiry"
+  },
+  {
+    "text_de": "Mit welchem Nachbarviertel lieferte sich Scheveningen jahrelang ein Wettbauen um den größten Vreugdevuur-Stapel?",
+    "answer_de": "Mit Duindorp",
+    "fun_fact_de": "Scheveningens Stapel von 2015 steht mit 8.695 Kubikmetern als größtes Lagerfeuer der Welt im Guinness-Buch.",
+    "difficulty": 2,
+    "tags": [
+      "Vreugdevuur",
+      "Den Haag",
+      "Rekorde"
+    ],
+    "locales": [
+      "nl"
+    ],
+    "source": "https://guinnessworldrecords.com/world-records/largest-bonfire"
+  },
+  {
+    "text_de": "Was dient beim Carbidschieten am Silvestertag als Kanone?",
+    "answer_de": "Eine Milchkanne",
+    "fun_fact_de": "Seit 2014 steht der Knall-Brauch auf der Liste des immateriellen Kulturerbes der Niederlande.",
+    "difficulty": 1,
+    "tags": [
+      "Carbidschieten",
+      "Bräuche"
+    ],
+    "locales": [
+      "nl"
+    ],
+    "source": "https://nieuws.nl/algemeen/carbidschieten-behoort-sinds-2014-tot-immaterieel-erfgoed"
+  },
+  {
+    "text_de": "Was ist zum Jahreswechsel 2026/27 erstmals im ganzen Land verboten?",
+    "answer_de": "Privates Feuerwerk",
+    "fun_fact_de": "Erlaubt bleibt nur leichtes Feuerwerk wie Wunderkerzen – Vereine können beim Bürgermeister eine Ausnahme beantragen.",
+    "difficulty": 1,
+    "tags": [
+      "Feuerwerk",
+      "Politik"
+    ],
+    "locales": [
+      "nl"
+    ],
+    "source": "https://ondernemersplein.overheid.nl/wetswijzigingen/verkoop-consumentenvuurwerk-stopt-door-vuurwerkverbod/"
+  },
+  {
+    "text_de": "Was tragen flämische Kinder an Neujahr feierlich ihren Eltern sowie Patentante und Patenonkel vor?",
+    "answer_de": "Einen Neujahrsbrief",
+    "fun_fact_de": "Die Briefe entstehen vorher in der Schule – ein Brauch, der bis ins 16. Jahrhundert zurückreicht.",
+    "difficulty": 3,
+    "tags": [
+      "Flandern",
+      "Bräuche",
+      "Kinder"
+    ],
+    "locales": [
+      "nl"
+    ],
+    "source": "https://nl.wikipedia.org/wiki/Nieuwjaarsbrief"
+  },
+  {
+    "text_de": "Im alten Jahr isst man Kniepertjes flach, ab Neujahr gerollt. Wofür steht die Rolle nach altem Volksglauben?",
+    "answer_de": "Für das neue, noch unbekannte Jahr",
+    "fun_fact_de": "Gebacken werden sie im Waffeleisen – zum Rollen wickelt man sie noch heiß um einen Stiel.",
+    "difficulty": 3,
+    "tags": [
+      "Essen",
+      "Bräuche"
+    ],
+    "locales": [
+      "nl"
+    ],
+    "source": "https://www.iamexpat.nl/lifestyle/lifestyle-news/video-dutch-nye-tradition-kniepertjes-and-nieuwjaarsrolletjes"
+  },
+  {
+    "text_de": "Welche Zeitung kürte jahrelang mit einem gefürchteten Test die beste Oliebol des Landes?",
+    "answer_de": "Das Algemeen Dagblad (AD)",
+    "fun_fact_de": "2018 stellte das AD den Test ein – nach Kritik an harten Verrissen, einer hatte 2016 einen Bäcker zum Weinen gebracht.",
+    "difficulty": 2,
+    "tags": [
+      "Oliebollen",
+      "Essen",
+      "Medien"
+    ],
+    "locales": [
+      "nl"
+    ],
+    "source": "https://nltimes.nl/2018/06/01/dutch-newspaper-halts-annual-herring-oliebollen-taste-tests"
+  },
+  {
+    "text_de": "Wie hoch war der Hauptgewinn der Oudejaarstrekking der Staatsloterij zum Jahreswechsel 2025/26?",
+    "answer_de": "30 Millionen Euro",
+    "fun_fact_de": "Für die Ziehung zum Jahreswechsel 2025/26 wurden über 7,9 Millionen Lose verkauft – so viele wie nie.",
+    "difficulty": 2,
+    "tags": [
+      "Lotterie",
+      "Geld"
+    ],
+    "locales": [
+      "nl"
+    ],
+    "source": "https://www.hartvannederland.nl/economie/geld/artikelen/recordaantal-van-bijna-8-miljoen-oudejaarsloten-verkocht"
+  },
+  {
+    "text_de": "Wie viele Gulden war ein Euro beim Umtausch wert?",
+    "answer_de": "2,20371 Gulden",
+    "fun_fact_de": "Schon ab dem 28. Januar 2002 war der Gulden kein gesetzliches Zahlungsmittel mehr.",
+    "difficulty": 2,
+    "tags": [
+      "Geschichte",
+      "Geld",
+      "Euro"
+    ],
+    "locales": [
+      "nl"
+    ],
+    "source": "https://nl.wikipedia.org/wiki/Nederlandse_gulden"
+  },
+  {
+    "text_de": "Wie heißt die Oliebol in Flandern, wo man sie vor allem auf der Kirmes isst?",
+    "answer_de": "Smoutebol",
+    "fun_fact_de": "„Smout“ ist Schmalz – darin wurden die Bällchen früher frittiert.",
+    "difficulty": 2,
+    "tags": [
+      "Flandern",
+      "Essen",
+      "Oliebollen"
+    ],
+    "locales": [
+      "nl"
+    ],
+    "source": "https://immaterieelerfgoed.be/nl/erfgoederen/smoutebollen-maken-in-koolzaadolie"
+  },
+  {
+    "text_de": "Einer Legende nach schützten Oliebollen vor der Wintergöttin Perchta, die Menschen mit dem Schwert den Bauch aufschlitzte. Warum?",
+    "answer_de": "Ihr Schwert glitt am Fett ab",
+    "fun_fact_de": "In den Alpen lebt Perchta bis heute weiter – in den wilden Perchtenläufen.",
+    "difficulty": 3,
+    "tags": [
+      "Oliebollen",
+      "Legenden"
+    ],
+    "locales": [
+      "nl"
+    ],
+    "source": "https://www.sbs.com.au/food/article/2021/12/15/oliebollen-history-doughy-dutch-christmas-treat"
+  },
+  {
+    "text_de": "Welches Tier hat im flämischen Neujahrslied „Nieuwjaarke zoete“ vier Füße?",
+    "answer_de": "Das Schwein",
+    "fun_fact_de": "Mit dem Lied ziehen Kinder von Tür zu Tür und bekommen Süßigkeiten oder Kleingeld.",
+    "difficulty": 2,
+    "tags": [
+      "Flandern",
+      "Lieder",
+      "Kinder"
+    ],
+    "locales": [
+      "nl"
+    ],
+    "source": "https://www.vrt.be/vrtnws/nl/2017/12/30/nieuwjaarke-zoete--ons-varken-heeft-vier-voeten-/"
+  },
+  {
+    "text_de": "Welches Cyclocross-Rennen wird jedes Jahr an Neujahr im flämischen Baal ausgetragen?",
+    "answer_de": "Der GP Sven Nys",
+    "fun_fact_de": "Mathieu van der Poel startete auch ins Jahr 2026 mit einem Sieg im Schlamm von Baal.",
+    "difficulty": 2,
+    "tags": [
+      "Radsport",
+      "Flandern",
+      "Sport"
+    ],
+    "locales": [
+      "nl"
+    ],
+    "source": "https://cyclingflash.com/news/mathieu-van-der-poel-breaks-strong-emiel-verstrynge-and-triumphs-in-gp-sven-nys"
+  },
+  {
+    "text_de": "Vor welcher Brücke stieg in Rotterdam in den letzten Jahren das große „Nationaal Vuurwerk“ zum Jahreswechsel?",
+    "answer_de": "Vor der Erasmusbrug",
+    "fun_fact_de": "2025 wäre die Show fast am Geld gescheitert – erst der Stadtrat rettete sie im November in letzter Minute.",
+    "difficulty": 1,
+    "tags": [
+      "Feuerwerk",
+      "Rotterdam"
+    ],
+    "locales": [
+      "nl"
+    ],
+    "source": "https://nos.nl/l/2590366"
+  }
+]

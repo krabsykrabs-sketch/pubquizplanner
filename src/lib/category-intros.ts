@@ -37,6 +37,10 @@ export const CATEGORY_INTROS: Partial<Record<Locale, Record<string, string>>> = 
       'Bräuche aus aller Welt, Weihnachtsfilme, Lieder und Leckereien — diese Weihnachts-Quizfragen mit Antworten sind ideal für die Weihnachtsfeier im Büro, in der Schule oder mit der Familie. Einfach ausdrucken oder als Präsentation an die Wand werfen.',
     '90er':
       'Kassetten, Boygroups, Kultserien und Samstagabend-Shows — diese 90er-Quizfragen mit Antworten holen das Jahrzehnt zurück an den Tisch. Perfekt für die Feier im Büro, das Klassentreffen oder den Quizabend mit allen, die damals dabei waren.',
+    silvester:
+      'Neujahrsbräuche aus aller Welt, Feuerwerk, Countdowns und Kultsketche — diese Silvester-Quizfragen mit Antworten bringen die Zeit bis Mitternacht im Nu herum. Ideal für die Silvesterparty, den letzten Arbeitstag vor den Feiertagen im Büro oder den Spieleabend mit der Familie. Einfach ausdrucken oder als Präsentation an die Wand werfen.',
+    'jahresrueckblick-2026':
+      'Schlagzeilen, Sport-Highlights, Hits und Kinoerfolge — diese Quizfragen zum Jahresrückblick 2026 lassen das Jahr noch einmal Revue passieren. Perfekt für die Silvesterparty, den letzten Arbeitstag vor den Feiertagen im Büro oder den Quizabend mit der Familie zwischen den Jahren.',
   },
   fr: {
     wissenschaft:
@@ -71,6 +75,10 @@ export const CATEGORY_INTROS: Partial<Record<Locale, Record<string, string>>> = 
       "Traditions, chants, films cultes et gourmandises — ces questions de quiz sur Noël mettent l'ambiance de fête autour de la table. Parfaites pour la soirée quiz de fin d'année, au bureau ou en famille.",
     '90er':
       'Cassettes, boys bands, séries cultes et tubes inoubliables — ces questions de quiz sur les années 90 font revivre toute une décennie. Idéales pour une soirée quiz avec tous ceux qui y étaient.',
+    silvester:
+      "Traditions du monde entier, feux d'artifice, compte à rebours et douze coups de minuit — ces questions de quiz sur le Nouvel An font passer l'attente jusqu'à minuit en un clin d'œil. Idéales pour le réveillon de la Saint-Sylvestre, le dernier jour au bureau avant les fêtes ou une soirée en famille.",
+    'jahresrueckblick-2026':
+      "Actualité, exploits sportifs, tubes et succès au cinéma — ces questions de quiz sur l'année 2026 font défiler les douze derniers mois. Parfaites pour le réveillon, le dernier jour au bureau avant les fêtes ou une soirée quiz en famille.",
   },
   es: {
     wissenschaft:
@@ -105,6 +113,10 @@ export const CATEGORY_INTROS: Partial<Record<Locale, Record<string, string>>> = 
       'Tradiciones, villancicos, películas y dulces: estas preguntas de Navidad llenan de ambiente festivo tu quiz de bar. Perfectas para la cena de empresa o la noche de quiz en familia.',
     '90er':
       'Casetes, boy bands, series de culto y éxitos inolvidables: estas preguntas sobre los años 90 traen de vuelta toda una década. Ideales para un quiz de bar con quienes lo vivieron.',
+    silvester:
+      'Tradiciones de todo el mundo, fuegos artificiales, la cuenta atrás y las doce uvas: estas preguntas de quiz de Nochevieja hacen que la espera hasta las campanadas se pase volando. Ideales para la fiesta de fin de año, el último día en la oficina antes de las fiestas o una noche en familia.',
+    'jahresrueckblick-2026':
+      'Noticias, momentos deportivos, canciones y estrenos de cine: estas preguntas de quiz sobre el año 2026 repasan los doce meses en una sola partida. Perfectas para Nochevieja, el último día en la oficina antes de las fiestas o la noche de quiz en familia.',
   },
   pt: {
     wissenschaft:
@@ -139,6 +151,10 @@ export const CATEGORY_INTROS: Partial<Record<Locale, Record<string, string>>> = 
       'Tradições, canções, filmes e doces — estas perguntas de quiz sobre o Natal trazem o espírito festivo para a mesa. Perfeitas para o jantar de empresa ou o quiz em família.',
     '90er':
       'Cassetes, boy bands, séries de culto e êxitos inesquecíveis — estas perguntas de quiz sobre os anos 90 trazem de volta uma década inteira. Ideais para um quiz de bar com quem a viveu.',
+    silvester:
+      'Tradições de todo o mundo, fogo de artifício, contagem decrescente e as doze passas — estas perguntas de quiz para a passagem de ano fazem a espera até à meia-noite passar num instante. Ideais para a festa de fim de ano, o último dia no escritório antes das festas ou um serão em família.',
+    'jahresrueckblick-2026':
+      'Atualidade, momentos de desporto, êxitos musicais e estreias de cinema — estas perguntas de quiz sobre o ano de 2026 revisitam os últimos doze meses. Perfeitas para a passagem de ano, o último dia no escritório antes das festas ou o serão de quiz em família.',
   },
   nl: {
     wissenschaft:
@@ -173,6 +189,10 @@ export const CATEGORY_INTROS: Partial<Record<Locale, Record<string, string>>> = 
       'Tradities, kerstliedjes, films en lekkernijen — deze kerstquizvragen brengen de feeststemming naar de cafétafel. Perfect voor de kerstborrel op het werk of de pubquiz met familie.',
     '90er':
       'Cassettebandjes, boybands, cultseries en onvergetelijke hits — deze quizvragen over de jaren 90 halen een heel decennium terug. Ideaal voor een pubquiz met iedereen die er toen bij was.',
+    silvester:
+      'Nieuwjaarstradities uit de hele wereld, vuurwerk, aftellen en oliebollen — deze quizvragen over oud en nieuw maken het wachten op middernacht een stuk korter. Ideaal voor het oudejaarsfeest, de laatste werkdag voor de feestdagen of een gezellige avond met familie.',
+    'jahresrueckblick-2026':
+      'Nieuws, sporthoogtepunten, hits en bioscoopsuccessen — deze quizvragen over het jaar 2026 laten het afgelopen jaar nog één keer de revue passeren. Perfect voor oudejaarsavond, de laatste werkdag voor de feestdagen of de quizavond met familie.',
   },
   pl: {
     wissenschaft:
@@ -207,6 +227,10 @@ export const CATEGORY_INTROS: Partial<Record<Locale, Record<string, string>>> = 
       'Zwyczaje z całego świata, świąteczne filmy, kolędy i przysmaki — te świąteczne pytania quizowe z odpowiedziami idealnie sprawdzą się na wigilii firmowej, w szkole albo w rodzinnym gronie. Wystarczy je wydrukować albo wyświetlić jako prezentację.',
     '90er':
       'Kasety, boysbandy, kultowe seriale i sobotnie teleturnieje — te pytania quizowe o latach 90. z odpowiedziami przywołują całą dekadę. Idealne na imprezę firmową, zjazd klasowy albo wieczór quizowy ze wszystkimi, którzy pamiętają tamte czasy.',
+    silvester:
+      'Noworoczne zwyczaje z całego świata, fajerwerki, odliczanie do północy i szampan — te pytania quizowe na sylwestra z odpowiedziami skrócą czekanie na Nowy Rok. Idealne na sylwestrową imprezę, ostatni dzień w pracy przed świętami albo wieczór w rodzinnym gronie.',
+    'jahresrueckblick-2026':
+      'Najważniejsze wydarzenia, sportowe emocje, przeboje i kinowe hity — te pytania quizowe o roku 2026 z odpowiedziami to podsumowanie całego roku w jednym quizie. Idealne na sylwestra, ostatni dzień w pracy przed świętami albo wieczór quizowy z rodziną.',
   },
   sv: {
     wissenschaft:
@@ -241,6 +265,10 @@ export const CATEGORY_INTROS: Partial<Record<Locale, Record<string, string>>> = 
       'Traditioner från hela världen, julfilmer, julsånger och godsaker — de här julquizfrågorna med svar passar perfekt till julfesten på jobbet, i skolan eller hemma med familjen. Skriv bara ut dem eller visa dem som bilder på storbildsskärmen.',
     '90er':
       'Kassettband, boybands, kultserier och lördagskvällens tv-underhållning — de här quizfrågorna om 90-talet med svar tar tillbaka hela decenniet. Perfekta för personalfesten, klassåterträffen eller quizkvällen med alla som var med på den tiden.',
+    silvester:
+      'Nyårstraditioner från hela världen, fyrverkerier, nedräkning och tolvslaget — de här quizfrågorna om nyår med svar får väntan på midnatt att gå i ett nafs. Perfekta till nyårsfesten, sista arbetsdagen före helgerna eller en kväll hemma med familjen.',
+    'jahresrueckblick-2026':
+      'Nyheter, idrottsögonblick, hitlåtar och biosuccéer — de här quizfrågorna om året 2026 med svar sammanfattar hela året. Perfekta till nyårsfesten, sista arbetsdagen före helgerna eller quizkvällen med familjen mellan jul och nyår.',
   },
 };
 

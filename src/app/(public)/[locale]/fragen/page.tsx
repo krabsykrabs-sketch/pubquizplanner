@@ -9,6 +9,7 @@ import SeasonalTeaser from '@/components/SeasonalTeaser';
 import { categoryIcon, categoryLook, categoryVisual } from '@/lib/category-visuals';
 import { categoryPhraseParams } from '@/lib/category-seo';
 import { overCount } from '@/lib/question-count';
+import { inSourceLocale } from '@/lib/question-visibility';
 import {
   SOURCE_LOCALE,
   localeAlternates,
@@ -50,7 +51,7 @@ async function getActiveCategories(locale: string): Promise<CategoryWithCount[]>
       `SELECT c.id, c.slug, c.name_de, c.icon, COUNT(q.id)::int as count
        FROM categories c
        JOIN questions q ON q.category_id = c.id
-       WHERE q.status = 'approved'
+       WHERE q.status = 'approved' AND ${inSourceLocale()}
        GROUP BY c.id
        HAVING COUNT(q.id) >= $1
        ORDER BY COUNT(q.id) DESC`,
@@ -85,7 +86,7 @@ async function getSampleQuestions(
        JOIN LATERAL (
          SELECT q.text_de, q.answer_de
          FROM questions q
-         WHERE q.category_id = c.id AND q.status = 'approved'
+         WHERE q.category_id = c.id AND q.status = 'approved' AND ${inSourceLocale()}
          ORDER BY RANDOM()
          LIMIT $2
        ) s ON true

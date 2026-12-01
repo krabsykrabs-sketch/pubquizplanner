@@ -50,6 +50,8 @@ const CATEGORY_SLUG_TRANSLATIONS: Partial<Record<Locale, Record<string, string>>
     'logik-mathe': 'logica-wiskunde',
     weihnachten: 'kerst',
     '90er': 'jaren-90',
+    silvester: 'oud-en-nieuw',
+    'jahresrueckblick-2026': 'jaaroverzicht-2026',
   },
   pl: {
     allgemeinwissen: 'wiedza-ogolna',
@@ -68,6 +70,8 @@ const CATEGORY_SLUG_TRANSLATIONS: Partial<Record<Locale, Record<string, string>>
     'logik-mathe': 'logika-matematyka',
     weihnachten: 'boze-narodzenie',
     '90er': 'lata-90',
+    silvester: 'sylwester',
+    'jahresrueckblick-2026': 'podsumowanie-roku-2026',
   },
   sv: {
     allgemeinwissen: 'allmanbildning',
@@ -86,6 +90,8 @@ const CATEGORY_SLUG_TRANSLATIONS: Partial<Record<Locale, Record<string, string>>
     'logik-mathe': 'logik-matematik',
     weihnachten: 'jul',
     '90er': '90-talet',
+    silvester: 'nyar',
+    'jahresrueckblick-2026': 'arskronika-2026',
   },
   fr: {
     allgemeinwissen: 'culture-generale',
@@ -104,6 +110,8 @@ const CATEGORY_SLUG_TRANSLATIONS: Partial<Record<Locale, Record<string, string>>
     'logik-mathe': 'logique-maths',
     weihnachten: 'noel',
     '90er': 'annees-90',
+    silvester: 'nouvel-an',
+    'jahresrueckblick-2026': 'retrospective-2026',
   },
   es: {
     allgemeinwissen: 'cultura-general',
@@ -122,6 +130,8 @@ const CATEGORY_SLUG_TRANSLATIONS: Partial<Record<Locale, Record<string, string>>
     'logik-mathe': 'logica-matematicas',
     weihnachten: 'navidad',
     '90er': 'anos-90',
+    silvester: 'nochevieja',
+    'jahresrueckblick-2026': 'resumen-2026',
   },
   pt: {
     allgemeinwissen: 'cultura-geral',
@@ -140,6 +150,8 @@ const CATEGORY_SLUG_TRANSLATIONS: Partial<Record<Locale, Record<string, string>>
     'logik-mathe': 'logica-matematica',
     weihnachten: 'natal',
     '90er': 'anos-90',
+    silvester: 'passagem-de-ano',
+    'jahresrueckblick-2026': 'retrospetiva-2026',
   },
 };
 

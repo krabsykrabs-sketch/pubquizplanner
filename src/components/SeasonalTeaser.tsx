@@ -1,58 +1,96 @@
 import { ArrowRight, Zap } from 'lucide-react';
 import Button from '@/components/ds/Button';
 import FestiveLights from '@/components/FestiveLights';
-import { FESTIVE_SLUG, isFestiveSeason } from '@/lib/festive';
+import { FESTIVE_SLUG, NEW_YEAR_SLUG, seasonalPromoSlug } from '@/lib/festive';
 import { seasonalStrings } from '@/lib/seasonal-strings';
+import { categoryIcon, categoryVisual } from '@/lib/category-visuals';
 import { categoryPath } from '@/config/slugs';
 
-// Seasonal call-out for the Christmas category on the home page, the
+// Seasonal call-out for the seasonal category on the home page, the
 // questions hub (full) and every other category page (compact), in every
 // locale that has copy for it (src/lib/seasonal-strings.ts). Links go to the
 // localized category URL (/de/fragen/weihnachten, /nl/vragen/kerst, ...).
 //
-// Shows only while it's relevant (1 Nov – 26 Dec: office parties, school
-// classes, family evenings) AND once the category is actually live in this
-// locale, i.e. listed among the caller's active categories (>=
+// Shows only while it's relevant (1 Nov – 26 Dec: Christmas; 27 Dec – 1 Jan:
+// New Year's Eve, see seasonalPromoSlug) AND once the category is actually
+// live in this locale, i.e. listed among the caller's active categories (>=
 // MIN_QUESTIONS_PER_CATEGORY approved, and for non-German locales translated,
 // questions). Before that it renders nothing, so it never links to a 404.
-const SLUG = FESTIVE_SLUG;
+
+// Christmas: pine with fairy lights. New Year's Eve: night sky with sparks.
+const SPARKS: Record<string, string[]> = {
+  [FESTIVE_SLUG]: [
+    'radial-gradient(circle at 6% 18%, var(--yellow) 0 3px, transparent 4px)',
+    'radial-gradient(circle at 38% 88%, #fff 0 2px, transparent 3px)',
+    'radial-gradient(circle at 58% 12%, #fff 0 2px, transparent 3px)',
+    'radial-gradient(circle at 72% 78%, var(--yellow) 0 3px, transparent 4px)',
+    'radial-gradient(circle at 96% 30%, var(--amber-500) 0 3px, transparent 4px)',
+  ],
+  [NEW_YEAR_SLUG]: [
+    'radial-gradient(circle at 6% 18%, var(--yellow) 0 3px, transparent 4px)',
+    'radial-gradient(circle at 22% 80%, #FF8FB8 0 2px, transparent 3px)',
+    'radial-gradient(circle at 38% 88%, #fff 0 2px, transparent 3px)',
+    'radial-gradient(circle at 58% 12%, #7FD6B4 0 2px, transparent 3px)',
+    'radial-gradient(circle at 72% 78%, var(--yellow) 0 3px, transparent 4px)',
+    'radial-gradient(circle at 96% 30%, var(--amber-500) 0 3px, transparent 4px)',
+    'radial-gradient(70% 140% at 85% 0%, rgba(255,207,74,0.18), transparent 60%)',
+  ],
+};
 
 export default function SeasonalTeaser({
   locale,
   categories,
   className = '',
   variant = 'full',
+  currentSlug,
 }: {
   locale: string;
   categories: { slug: string; count?: number; question_count?: number }[];
   className?: string;
+  /** The category page this renders on: never promote a page on itself. */
+  currentSlug?: string;
   /** 'compact': slim one-row strip for category pages, where the question
    *  list is what visitors came for and must stay near the top. */
   variant?: 'full' | 'compact';
 }) {
-  if (!isFestiveSeason()) return null;
-  const copy = seasonalStrings(locale);
+  const now = new Date();
+  const slug = seasonalPromoSlug(now);
+  if (!slug || slug === currentSlug) return null;
+  const copy = seasonalStrings(locale, slug);
   if (!copy) return null;
-  const cat = categories.find((c) => c.slug === SLUG);
+  const cat = categories.find((c) => c.slug === slug);
   if (!cat) return null;
   const count = cat.count ?? cat.question_count;
-  const href = categoryPath(copy.locale, SLUG);
-  const title = copy.title(new Date().getFullYear());
+  const href = categoryPath(copy.locale, slug);
+  // On 1 Jan the New Year's quiz still belongs to the year that just ended.
+  const title = copy.title(now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear());
+  const xmas = slug === FESTIVE_SLUG;
+  const bg = xmas ? 'bg-[var(--pine)]' : 'bg-[var(--night-800)]';
+  // Illustration if the category has one, else its Lucide glyph.
+  const art = categoryVisual(slug)?.iconArt;
+  const Glyph = categoryIcon(slug);
+  const artEl = (img: string, glyph: string) =>
+    art ? (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img src={art} alt="" className={`${img} shrink-0 -rotate-3 object-contain`} />
+    ) : (
+      <span
+        aria-hidden
+        className={`${img} inline-flex shrink-0 -rotate-3 items-center justify-center rounded-ds-lg bg-[var(--accent-soft)] text-[var(--yellow)]`}
+      >
+        <Glyph className={glyph} />
+      </span>
+    );
 
   if (variant === 'compact') {
     return (
       <a
         href={href}
         data-theme="dark"
-        className={`group flex items-center gap-3 rounded-ds-lg border-2 border-[var(--warm-900)] bg-[var(--pine)] px-4 py-3 no-underline shadow-hard-sm transition-transform hover:-translate-y-px ${className}`}
+        className={`group flex items-center gap-3 rounded-ds-lg border-2 border-[var(--warm-900)] ${bg} px-4 py-3 no-underline shadow-hard-sm transition-transform hover:-translate-y-px ${className}`}
         style={{ ['--edge-shadow' as string]: 'var(--warm-900)' }}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={`/categories/${SLUG}/icon.svg`}
-          alt=""
-          className="h-11 w-11 shrink-0 -rotate-3 object-contain"
-        />
+        {artEl('h-11 w-11', 'h-6 w-6')}
         <span className="min-w-0 flex-1 text-sm leading-snug text-[var(--text-body)]">
           <strong className="font-display text-base font-extrabold text-white">
             {title}
@@ -73,31 +111,20 @@ export default function SeasonalTeaser({
   return (
     <section
       data-theme="dark"
-      className={`relative overflow-hidden rounded-ds-xl border-2 border-[var(--warm-900)] bg-[var(--pine)] px-6 pb-6 pt-11 shadow-hard md:px-8 md:pb-8 md:pt-12 ${className}`}
+      className={`relative overflow-hidden rounded-ds-xl border-2 border-[var(--warm-900)] ${bg} px-6 pb-6 shadow-hard md:px-8 md:pb-8 ${xmas ? 'pt-11 md:pt-12' : 'pt-6 md:pt-8'} ${className}`}
       style={{ ['--edge-shadow' as string]: 'var(--warm-900)' }}
     >
       <div
         aria-hidden
         className="absolute inset-0"
         style={{
-          background: [
-            'radial-gradient(circle at 6% 18%, var(--yellow) 0 3px, transparent 4px)',
-            'radial-gradient(circle at 38% 88%, #fff 0 2px, transparent 3px)',
-            'radial-gradient(circle at 58% 12%, #fff 0 2px, transparent 3px)',
-            'radial-gradient(circle at 72% 78%, var(--yellow) 0 3px, transparent 4px)',
-            'radial-gradient(circle at 96% 30%, var(--amber-500) 0 3px, transparent 4px)',
-          ].join(', '),
+          background: (SPARKS[slug] ?? SPARKS[FESTIVE_SLUG]).join(', '),
         }}
       />
-      <FestiveLights onDark />
+      {xmas && <FestiveLights onDark />}
       <div className="relative flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
         <div className="flex items-start gap-4 md:items-center md:gap-5">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={`/categories/${SLUG}/icon.svg`}
-            alt=""
-            className="h-16 w-16 shrink-0 -rotate-3 object-contain md:-my-3 md:h-[124px] md:w-[124px]"
-          />
+          {artEl('h-16 w-16 md:-my-3 md:h-[124px] md:w-[124px]', 'h-8 w-8 md:h-14 md:w-14')}
           <div>
             <h2 className="mb-1 font-display text-2xl font-extrabold tracking-[-0.02em] text-white">
               {title}
@@ -108,7 +135,7 @@ export default function SeasonalTeaser({
         <div className="flex shrink-0 flex-col gap-3 sm:flex-row md:flex-col lg:flex-row">
           <Button
             size="lg"
-            href={`/${copy.locale}/generator?quick=1&cat=${SLUG}`}
+            href={`/${copy.locale}/generator?quick=1&cat=${slug}`}
             iconLeft={<Zap className="h-5 w-5" aria-hidden />}
           >
             {copy.quickCta}

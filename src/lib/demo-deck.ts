@@ -2,6 +2,7 @@ import { query, queryOne } from './db';
 import { SOURCE_LOCALE, EXTRA_LOCALES } from '@/config/locales';
 import { DEFAULT_QUIZ_MODE, type QuizMode } from './quiz-modes';
 import type { AssembledQuiz, Question, QuizQuestion, RoundConfig } from '@/types/quiz';
+import { inSourceLocale } from './question-visibility';
 
 // The saved demo deck is stored as structure only (question IDs + round
 // grouping), never baked text — so one saved deck renders in every locale when
@@ -85,7 +86,7 @@ async function getEligibleQuestions(): Promise<EligibleQuestion[]> {
     return query<EligibleQuestion>(
       `SELECT q.id, q.category_id, c.slug
        FROM questions q JOIN categories c ON c.id = q.category_id
-       WHERE q.status = 'approved'`
+       WHERE q.status = 'approved' AND ${inSourceLocale()}`
     );
   }
   return query<EligibleQuestion>(
@@ -94,7 +95,7 @@ async function getEligibleQuestions(): Promise<EligibleQuestion[]> {
      JOIN categories c ON c.id = q.category_id
      JOIN question_translations t ON t.question_id = q.id
        AND t.locale = ANY($1) AND t.status IN ('machine', 'reviewed')
-     WHERE q.status = 'approved'
+     WHERE q.status = 'approved' AND ${inSourceLocale()}
      GROUP BY q.id, q.category_id, c.slug
      HAVING COUNT(DISTINCT t.locale) = $2`,
     [EXTRA_LOCALES, EXTRA_LOCALES.length]
@@ -184,7 +185,10 @@ async function getQuestionsById(
   if (ids.length === 0) return new Map();
   const rows =
     locale === SOURCE_LOCALE
-      ? await query<Question>(`SELECT * FROM questions WHERE id = ANY($1)`, [ids])
+      ? await query<Question>(
+          `SELECT q.* FROM questions q WHERE q.id = ANY($1) AND ${inSourceLocale()}`,
+          [ids]
+        )
       : await query<Question>(
           `SELECT q.*, t.text AS text_de, t.answer AS answer_de, t.fun_fact AS fun_fact_de
            FROM questions q

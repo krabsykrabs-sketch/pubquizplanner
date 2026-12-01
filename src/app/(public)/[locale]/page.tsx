@@ -19,6 +19,7 @@ import SeasonalTeaser from '@/components/SeasonalTeaser';
 import { isDemoStorageReady } from '@/lib/demo-deck';
 import { FESTIVE_SLUG, isFestiveSeason } from '@/lib/festive';
 import { overCount } from '@/lib/question-count';
+import { inSourceLocale } from '@/lib/question-visibility';
 import type { CategoryChip, SampleQuestion } from '@/components/landing/types';
 import { socialImageMeta } from '@/lib/og';
 
@@ -70,6 +71,7 @@ async function getLandingData(locale: string) {
           `SELECT c.slug, c.name_de, c.icon, COUNT(q.id)::int AS question_count
            FROM categories c
            JOIN questions q ON q.category_id = c.id AND q.status = 'approved'
+             AND ${inSourceLocale()}
            GROUP BY c.id
            HAVING COUNT(q.id) >= $1
            ORDER BY c.sort_order`,
@@ -94,7 +96,7 @@ async function getLandingData(locale: string) {
                   c.name_de as category_name_de, c.icon as category_icon, c.slug AS category_slug
            FROM questions q
            JOIN categories c ON c.id = q.category_id
-           WHERE q.status = 'approved' AND q.fun_fact_de IS NOT NULL
+           WHERE q.status = 'approved' AND q.fun_fact_de IS NOT NULL AND ${inSourceLocale()}
            ORDER BY q.is_highlight DESC, RANDOM()
            LIMIT 3`
         ),

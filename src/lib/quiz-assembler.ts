@@ -1,6 +1,7 @@
 import { query } from './db';
 import type { Question } from '@/types/quiz';
 import { SOURCE_LOCALE } from '@/config/locales';
+import { inSourceLocale } from './question-visibility';
 
 // German serves the source columns directly. For other locales the translated
 // content is aliased onto the *_de fields so all downstream code stays
@@ -20,6 +21,10 @@ export async function fetchQuestionsForRound(
 
   let joinClause = '';
   let selectClause = 'q.*';
+  if (!translated) {
+    // Per-question allow-list; other locales filter via the translation join.
+    conditions.push(inSourceLocale());
+  }
   if (translated) {
     joinClause = `JOIN question_translations t
       ON t.question_id = q.id AND t.locale = $${paramIndex++} AND t.status IN ('machine', 'reviewed')`;

@@ -1,7 +1,8 @@
 // The seasonal "festive layer" on top of the brand: fairy lights, a hat on
 // the logo, pine-green Christmas slides. Everything seasonal asks this file
 // whether it is on, so the whole layer switches itself off after Christmas
-// without a deploy (and back on next November).
+// without a deploy (and back on next November). The teaser alone then
+// promotes New Year's Eve until 1 Jan (seasonalPromoSlug below).
 
 /** The seasonal category this layer promotes. */
 export const FESTIVE_SLUG = 'weihnachten';
@@ -10,6 +11,27 @@ export const FESTIVE_SLUG = 'weihnachten';
 export function isFestiveSeason(now: Date = new Date()): boolean {
   const m = now.getMonth(); // 0-based: 10 = Nov, 11 = Dec
   return m === 10 || (m === 11 && now.getDate() <= 26);
+}
+
+// ---- Seasonal teaser -----------------------------------------------------
+// After Christmas the decoration switches off, but SeasonalTeaser keeps going
+// with the New Year's Eve category until 1 Jan. Nothing else changes.
+
+/** The New Year's Eve category the teaser promotes after Christmas. */
+export const NEW_YEAR_SLUG = 'silvester';
+
+/** 27 Dec – 1 Jan: New Year's Eve parties and the day after. */
+export function isNewYearSeason(now: Date = new Date()): boolean {
+  const m = now.getMonth();
+  const d = now.getDate();
+  return (m === 11 && d >= 27) || (m === 0 && d === 1);
+}
+
+/** The category SeasonalTeaser promotes right now, or null out of season. */
+export function seasonalPromoSlug(now: Date = new Date()): string | null {
+  if (isFestiveSeason(now)) return FESTIVE_SLUG;
+  if (isNewYearSeason(now)) return NEW_YEAR_SLUG;
+  return null;
 }
 
 // ---- Fairy lights -------------------------------------------------------

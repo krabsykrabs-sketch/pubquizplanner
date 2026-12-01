@@ -44,6 +44,9 @@ const CATEGORY_PHRASES: Record<Locale, Record<string, CategoryPhrase>> = {
     'logik-mathe': { topic: 'zu Logik & Mathe', compound: 'Logik- & Mathe' },
     weihnachten: { topic: 'zu Weihnachten', compound: 'Weihnachts' },
     '90er': { topic: 'zu den 90ern', compound: '90er-Jahre' },
+    silvester: { topic: 'zu Silvester', compound: 'Silvester' },
+    // No natural compound: "Quizfragen zum Jahresrückblick 2026".
+    'jahresrueckblick-2026': { topic: 'zum Jahresrückblick 2026' },
   },
   nl: {
     allgemeinwissen: { topic: 'over algemene kennis' },
@@ -62,6 +65,8 @@ const CATEGORY_PHRASES: Record<Locale, Record<string, CategoryPhrase>> = {
     'logik-mathe': { topic: 'over logica & wiskunde' },
     weihnachten: { topic: 'over kerst' },
     '90er': { topic: 'over de jaren 90' },
+    silvester: { topic: 'over oud en nieuw' },
+    'jahresrueckblick-2026': { topic: 'over het jaar 2026' },
   },
   pl: {
     allgemeinwissen: { topic: 'z wiedzy ogólnej' },
@@ -80,6 +85,8 @@ const CATEGORY_PHRASES: Record<Locale, Record<string, CategoryPhrase>> = {
     'logik-mathe': { topic: 'z logiki i matematyki' },
     weihnachten: { topic: 'o Bożym Narodzeniu' },
     '90er': { topic: 'o latach 90.' },
+    silvester: { topic: 'na sylwestra' },
+    'jahresrueckblick-2026': { topic: 'o roku 2026' },
   },
   sv: {
     allgemeinwissen: { topic: 'i allmänbildning' },
@@ -98,6 +105,8 @@ const CATEGORY_PHRASES: Record<Locale, Record<string, CategoryPhrase>> = {
     'logik-mathe': { topic: 'om logik & matematik' },
     weihnachten: { topic: 'om jul' },
     '90er': { topic: 'om 90-talet' },
+    silvester: { topic: 'om nyår' },
+    'jahresrueckblick-2026': { topic: 'om året 2026' },
   },
   fr: {
     allgemeinwissen: { topic: 'de culture générale' },
@@ -116,6 +125,8 @@ const CATEGORY_PHRASES: Record<Locale, Record<string, CategoryPhrase>> = {
     'logik-mathe': { topic: 'de logique et de maths' },
     weihnachten: { topic: 'sur Noël' },
     '90er': { topic: 'sur les années 90' },
+    silvester: { topic: 'sur le Nouvel An' },
+    'jahresrueckblick-2026': { topic: "sur l'année 2026" },
   },
   es: {
     allgemeinwissen: { topic: 'de cultura general' },
@@ -134,6 +145,8 @@ const CATEGORY_PHRASES: Record<Locale, Record<string, CategoryPhrase>> = {
     'logik-mathe': { topic: 'de lógica y matemáticas' },
     weihnachten: { topic: 'de Navidad' },
     '90er': { topic: 'de los años 90' },
+    silvester: { topic: 'de Nochevieja' },
+    'jahresrueckblick-2026': { topic: 'sobre el año 2026' },
   },
   pt: {
     allgemeinwissen: { topic: 'de cultura geral' },
@@ -152,6 +165,8 @@ const CATEGORY_PHRASES: Record<Locale, Record<string, CategoryPhrase>> = {
     'logik-mathe': { topic: 'de lógica e matemática' },
     weihnachten: { topic: 'de Natal' },
     '90er': { topic: 'dos anos 90' },
+    silvester: { topic: 'para a passagem de ano' },
+    'jahresrueckblick-2026': { topic: 'sobre o ano de 2026' },
   },
 };
 
@@ -164,6 +179,14 @@ const CATEGORY_SEO_PHRASES: Partial<Record<Locale, Record<string, CategoryPhrase
     'logik-mathe': { topic: 'zu Mathematik & Logik' },
     'film-tv': { topic: 'zu Film & Fernsehen' },
     '90er': { topic: 'zu den 90ern', compound: '90er' },
+  },
+  sv: {
+    // "nyårsquiz" / "quiz till nyårsafton".
+    silvester: { topic: 'till nyårsafton' },
+  },
+  fr: {
+    // "quiz réveillon du Nouvel An".
+    silvester: { topic: 'pour le réveillon du Nouvel An' },
   },
 };
 

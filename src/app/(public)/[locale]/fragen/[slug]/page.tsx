@@ -6,6 +6,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ArrowLeft, ArrowRight, Zap } from 'lucide-react';
 import { query, queryOne } from '@/lib/db';
 import { getCategoryIntro } from '@/lib/category-intros';
+import { inSourceLocale } from '@/lib/question-visibility';
 import { categoryPhraseParams } from '@/lib/category-seo';
 import { seasonalStrings } from '@/lib/seasonal-strings';
 import Button from '@/components/ds/Button';
@@ -55,7 +56,7 @@ async function getCategoryWithCount(
       `SELECT c.*, COUNT(q.id)::int as count
        FROM categories c
        JOIN questions q ON q.category_id = c.id
-       WHERE c.slug = $1 AND q.status = 'approved'
+       WHERE c.slug = $1 AND q.status = 'approved' AND ${inSourceLocale()}
        GROUP BY c.id
        HAVING COUNT(q.id) >= $2`,
       [slug, MIN_QUESTIONS]
@@ -79,9 +80,9 @@ async function getCategoryWithCount(
 async function getQuestions(categoryId: number, locale: string): Promise<Question[]> {
   if (locale === SOURCE_LOCALE) {
     return query<Question>(
-      `SELECT * FROM questions
-       WHERE category_id = $1 AND status = 'approved'
-       ORDER BY id ASC`,
+      `SELECT q.* FROM questions q
+       WHERE q.category_id = $1 AND q.status = 'approved' AND ${inSourceLocale()}
+       ORDER BY q.id ASC`,
       [categoryId]
     );
   }
@@ -104,7 +105,7 @@ async function getCategoryLocales(slug: string): Promise<Locale[]> {
        SELECT $2::text AS loc, COUNT(q.id) AS c
        FROM categories c
        JOIN questions q ON q.category_id = c.id
-       WHERE c.slug = $1 AND q.status = 'approved'
+       WHERE c.slug = $1 AND q.status = 'approved' AND ${inSourceLocale()}
        GROUP BY c.id
        UNION ALL
        SELECT t.locale AS loc, COUNT(q.id) AS c
@@ -127,7 +128,7 @@ async function getAllActiveCategories(locale: string): Promise<CategoryWithCount
       `SELECT c.*, COUNT(q.id)::int as count
        FROM categories c
        JOIN questions q ON q.category_id = c.id
-       WHERE q.status = 'approved'
+       WHERE q.status = 'approved' AND ${inSourceLocale()}
        GROUP BY c.id
        HAVING COUNT(q.id) >= $1
        ORDER BY COUNT(q.id) DESC`,
@@ -306,14 +307,13 @@ export default async function CategoryQuestionsPage({
       )}
 
       {/* Seasonal: most visitors enter on a category page, not the hub. */}
-      {slug !== FESTIVE_SLUG && (
-        <SeasonalTeaser
-          locale={locale}
-          categories={allCategories}
-          variant="compact"
-          className="mb-6"
-        />
-      )}
+      <SeasonalTeaser
+        locale={locale}
+        categories={allCategories}
+        variant="compact"
+        currentSlug={slug}
+        className="mb-6"
+      />
 
       {/* Category navigation */}
       <nav

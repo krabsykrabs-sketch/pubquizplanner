@@ -3,6 +3,7 @@ export const dynamic = 'force-dynamic';
 import { NextRequest, NextResponse } from 'next/server';
 import { query } from '@/lib/db';
 import type { Category } from '@/types/quiz';
+import { inSourceLocale } from '@/lib/question-visibility';
 import { SOURCE_LOCALE, MIN_QUESTIONS_PER_CATEGORY as MIN_QUESTIONS } from '@/config/locales';
 
 // Only categories with enough approved (and, for non-German locales,
@@ -17,6 +18,7 @@ export async function GET(request: NextRequest) {
           `SELECT c.*, COUNT(q.id)::int AS question_count
            FROM categories c
            JOIN questions q ON q.category_id = c.id AND q.status = 'approved'
+             AND ${inSourceLocale()}
            GROUP BY c.id
            HAVING COUNT(q.id) >= $1
            ORDER BY c.sort_order, c.name_de`,

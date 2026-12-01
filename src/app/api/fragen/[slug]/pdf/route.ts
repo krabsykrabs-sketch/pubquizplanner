@@ -11,6 +11,7 @@ import {
   MIN_QUESTIONS_PER_CATEGORY as MIN_QUESTIONS,
 } from '@/config/locales';
 import { localizedCategorySlug } from '@/config/slugs';
+import { inSourceLocale } from '@/lib/question-visibility';
 
 export const dynamic = 'force-dynamic';
 
@@ -32,7 +33,7 @@ export async function GET(
           `SELECT c.name_de, COUNT(q.id)::int AS count
            FROM categories c
            JOIN questions q ON q.category_id = c.id
-           WHERE c.slug = $1 AND q.status = 'approved'
+           WHERE c.slug = $1 AND q.status = 'approved' AND ${inSourceLocale()}
            GROUP BY c.id
            HAVING COUNT(q.id) >= $2`,
           [slug, MIN_QUESTIONS]
@@ -60,7 +61,7 @@ export async function GET(
           `SELECT q.text_de, q.answer_de, q.fun_fact_de
            FROM questions q
            JOIN categories c ON c.id = q.category_id
-           WHERE c.slug = $1 AND q.status = 'approved'
+           WHERE c.slug = $1 AND q.status = 'approved' AND ${inSourceLocale()}
            ORDER BY q.id ASC`,
           [slug]
         )

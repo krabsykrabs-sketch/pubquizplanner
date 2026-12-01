@@ -1,0 +1,752 @@
+[
+ {
+  "text_de": "Welcher Staatschef wurde am 3. Januar 2026 von US-Spezialkräften in seiner eigenen Hauptstadt festgenommen und nach New York ausgeflogen?",
+  "answer_de": "Nicolás Maduro",
+  "fun_fact_de": "In New York muss er sich unter anderem wegen Drogenhandels und „Narkoterrorismus“ vor Gericht verantworten.",
+  "difficulty": 1,
+  "tags": [
+   "Weltpolitik",
+   "Venezuela",
+   "Januar"
+  ],
+  "locales": null,
+  "source": "https://www.pbs.org/newshour/world/how-u-s-forces-captured-venezuelan-leader-nicolas-maduro-in-caracas"
+ },
+ {
+  "text_de": "Um welche Insel ging es, als Donald Trump im Januar 2026 acht europäischen Ländern mit Strafzöllen drohte?",
+  "answer_de": "Grönland",
+  "fun_fact_de": "Beim Weltwirtschaftsforum in Davos zog er die Drohung nach einem Treffen mit NATO-Chef Mark Rutte wieder zurück.",
+  "difficulty": 1,
+  "tags": [
+   "Weltpolitik",
+   "USA",
+   "Januar"
+  ],
+  "locales": null,
+  "source": "https://www.npr.org/2026/01/21/nx-s1-5683078/trump-davos-speech-tariffs-greenland"
+ },
+ {
+  "text_de": "Welches Land führte am 1. Januar 2026 den Euro ein – und gewann im Mai obendrein zum ersten Mal den Eurovision Song Contest?",
+  "answer_de": "Bulgarien",
+  "fun_fact_de": "Der Kurs von 1,95583 Lew pro Euro ist exakt der der D-Mark – der Lew war einst an sie gekoppelt.",
+  "difficulty": 2,
+  "tags": [
+   "Europa",
+   "Euro",
+   "ESC"
+  ],
+  "locales": null,
+  "source": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr260101~c830245e42.en.html ; https://www.pbs.org/newshour/amp/arts/bulgaria-wins-the-70th-eurovision-song-contest-with-bangaranga"
+ },
+ {
+  "text_de": "Welche Meerenge erklärten Irans Revolutionsgarden nach den US-israelischen Angriffen Ende Februar 2026 für gesperrt?",
+  "answer_de": "Straße von Hormus",
+  "fun_fact_de": "Durch die schmale Wasserstraße fließt rund ein Fünftel des weltweiten Öls – entsprechend nervös reagierten die Ölpreise.",
+  "difficulty": 2,
+  "tags": [
+   "Weltpolitik",
+   "Iran",
+   "Februar"
+  ],
+  "locales": null,
+  "source": "https://www.aljazeera.com/economy/2026/3/2/iran-says-will-attack-any-ship-trying-to-pass-through-strait-of-hormuz"
+ },
+ {
+  "text_de": "Welcher Regierungschef verlor im April 2026 nach 16 Jahren im Amt die Parlamentswahl – gegen einen früheren Parteifreund?",
+  "answer_de": "Viktor Orbán",
+  "fun_fact_de": "Péter Magyars Tisza-Partei war bis 2024 eine unbedeutende Kleinpartei – und holte nun auf Anhieb eine Zweidrittelmehrheit.",
+  "difficulty": 1,
+  "tags": [
+   "Weltpolitik",
+   "Ungarn",
+   "Wahlen"
+  ],
+  "locales": null,
+  "source": "https://www.aljazeera.com/news/2026/4/12/hungary-election-early-results-show-magyars-tisza-ahead-of-orbans-fidesz ; https://en.wikipedia.org/wiki/Tisza_Party"
+ },
+ {
+  "text_de": "Was gelang dem norwegischen Langläufer Johannes Høsflot Klæbo in Mailand-Cortina als erstem Athleten in der Geschichte der Winterspiele?",
+  "answer_de": "Sechsmal Gold bei denselben Spielen",
+  "fun_fact_de": "Er ging sechsmal an den Start und gewann sechsmal – Eric Heidens fünf Goldmedaillen von 1980 waren damit übertroffen.",
+  "difficulty": 2,
+  "tags": [
+   "Olympia",
+   "Wintersport",
+   "Langlauf"
+  ],
+  "locales": null,
+  "source": "https://www.nbcnews.com/sports/olympics/klaebo-6-golds-winter-games-rcna260032"
+ },
+ {
+  "text_de": "Welche Sportart, bei der man mit Fellen unter den Skiern bergauf läuft, feierte 2026 in Bormio ihre olympische Premiere?",
+  "answer_de": "Skibergsteigen",
+  "fun_fact_de": "Den ersten Herren-Titel holte Oriol Cardona Coll – Spaniens erstes Winter-Gold seit 1972.",
+  "difficulty": 2,
+  "tags": [
+   "Olympia",
+   "Wintersport",
+   "Februar"
+  ],
+  "locales": null,
+  "source": "https://www.thestar.com.my/news/world/2026/02/20/cardona-coll-fatton-claim-inaugural-olympic-ski-mountaineering-golds"
+ },
+ {
+  "text_de": "Was gab es bei der Eröffnung der Winterspiele 2026 rund um das olympische Feuer zum ersten Mal in der Geschichte der Winterspiele?",
+  "answer_de": "Zwei Feuerschalen gleichzeitig",
+  "fun_fact_de": "In Mailand zündeten Alberto Tomba und Deborah Compagnoni die Schale an, in Cortina Sofia Goggia.",
+  "difficulty": 3,
+  "tags": [
+   "Olympia",
+   "Wintersport",
+   "Italien"
+  ],
+  "locales": null,
+  "source": "https://www.euronews.com/2026/02/07/winter-olympics-officially-open-in-milan-and-cortina-with-two-cauldrons-lit-to-start-the-g"
+ },
+ {
+  "text_de": "Mit welcher Verletzung startete Lindsey Vonn 2026 mit 41 Jahren trotzdem in der olympischen Abfahrt?",
+  "answer_de": "Mit einem Kreuzbandriss",
+  "fun_fact_de": "Nach nur 13 Sekunden stürzte sie schwer und brach sich das Bein – laut Vonn lag es aber an ihrer Linie, nicht am Knie.",
+  "difficulty": 2,
+  "tags": [
+   "Olympia",
+   "Ski alpin",
+   "Februar"
+  ],
+  "locales": null,
+  "source": "https://www.nbcnews.com/sports/olympics/lindsey-vonn-says-torn-acl-nothing-crash-winter-olympics-rcna258212"
+ },
+ {
+  "text_de": "Was komplettierte Carlos Alcaraz im Februar 2026 mit dem Sieg bei den Australian Open als jüngster Mann der Geschichte?",
+  "answer_de": "Den Karriere-Grand-Slam",
+  "fun_fact_de": "Im Finale schlug er Novak Djokovic, der vergeblich auf seinen 25. Grand-Slam-Titel gehofft hatte.",
+  "difficulty": 2,
+  "tags": [
+   "Tennis",
+   "Australian Open",
+   "Rekord"
+  ],
+  "locales": null,
+  "source": "https://aljazeera.com/sports/2026/2/1/alcaraz-beats-djokovic-to-win-australian-open-completes-career-slam"
+ },
+ {
+  "text_de": "Was gelang dem Kenianer Sabastian Sawe im April 2026 beim London-Marathon als erstem Menschen in einem offiziellen Rennen?",
+  "answer_de": "Ein Marathon unter zwei Stunden",
+  "fun_fact_de": "Seine 1:59:30 waren sogar schneller als Eliud Kipchoges inoffizieller Showlauf 2019 in Wien.",
+  "difficulty": 2,
+  "tags": [
+   "Leichtathletik",
+   "Marathon",
+   "Weltrekord"
+  ],
+  "locales": null,
+  "source": "https://worldathletics.org/news/report/sawe-two-hour-assefa-world-record-london-marathon"
+ },
+ {
+  "text_de": "Welcher Klub gewann im Mai 2026 in Budapest zum zweiten Mal in Folge die Champions League?",
+  "answer_de": "Paris Saint-Germain",
+  "fun_fact_de": "Finalgegner Arsenal, kurz zuvor erstmals seit 22 Jahren englischer Meister, verlor im Elfmeterschießen.",
+  "difficulty": 2,
+  "tags": [
+   "Fußball",
+   "Champions League",
+   "Mai"
+  ],
+  "locales": null,
+  "source": "https://www.euronews.com/2026/05/30/paris-saint-germain-wins-the-champions-league-after-penalty-shootout-victory-against-arsen"
+ },
+ {
+  "text_de": "Luke Littler verteidigte im Januar 2026 seinen Darts-WM-Titel. Welche Siegprämie kassierte er dafür – die höchste der Darts-Geschichte?",
+  "answer_de": "Eine Million Pfund",
+  "fun_fact_de": "Im Finale fegte er den Niederländer Gian van Veen mit 7:1 Sätzen vom Board.",
+  "difficulty": 3,
+  "tags": [
+   "Darts",
+   "Weltmeisterschaft",
+   "Januar"
+  ],
+  "locales": null,
+  "source": "https://www.skysports.com/darts/news/12288/13489993/world-darts-championship-2026-luke-littler-thrashes-gian-van-veen-in-final-to-retain-title-at-alexandra-palace"
+ },
+ {
+  "text_de": "Welches Stadion war am 11. Juni 2026 Schauplatz des WM-Eröffnungsspiels – als erstes Stadion überhaupt zum dritten Mal?",
+  "answer_de": "Das Aztekenstadion",
+  "fun_fact_de": "Gegner Mexikos war Südafrika – dieselbe Paarung wie beim Eröffnungsspiel 2010.",
+  "difficulty": 3,
+  "tags": [
+   "Fußball",
+   "WM 2026",
+   "Mexiko"
+  ],
+  "locales": null,
+  "source": "https://global.espn.com/football/story/_/id/49033183/mexico-south-africa-2026-world-cup-azetca-opening-game"
+ },
+ {
+  "text_de": "Welcher Superstar gewann im Februar 2026 als Erster mit einem spanischsprachigen Album den Grammy für das Album des Jahres – und sang eine Woche später in der Super-Bowl-Halbzeitshow?",
+  "answer_de": "Bad Bunny",
+  "fun_fact_de": "Das Spiel selbst gewannen die Seattle Seahawks mit 29:13 gegen die New England Patriots.",
+  "difficulty": 1,
+  "tags": [
+   "Musik",
+   "Grammys",
+   "Super Bowl"
+  ],
+  "locales": null,
+  "source": "https://www.npr.org/2026/02/02/nx-s1-5693043/grammys-2026-bad-bunny-album ; https://www.npr.org/2026/02/08/g-s1-109268/seahawks-super-bowl-title"
+ },
+ {
+  "text_de": "Mit welchem Film gewann Paul Thomas Anderson im März 2026 nach vielen vergeblichen Nominierungen endlich seine ersten Oscars – darunter den für den besten Film?",
+  "answer_de": "One Battle After Another",
+  "fun_fact_de": "Hauptdarsteller Leonardo DiCaprio ging leer aus – den Oscar holte Michael B. Jordan für den Vampirfilm „Sinners“.",
+  "difficulty": 3,
+  "tags": [
+   "Film",
+   "Oscars",
+   "März"
+  ],
+  "locales": null,
+  "source": "https://www.npr.org/nx-s1-5739287"
+ },
+ {
+  "text_de": "Welcher Netflix-Animationsfilm gewann 2026 den Oscar als bester Animationsfilm – und mit „Golden“ auch den für den besten Song?",
+  "answer_de": "KPop Demon Hunters",
+  "fun_fact_de": "„Golden“ ist der erste K-Pop-Song, der je einen Oscar gewonnen hat.",
+  "difficulty": 1,
+  "tags": [
+   "Film",
+   "Oscars",
+   "K-Pop"
+  ],
+  "locales": null,
+  "source": "https://www.goodmorningamerica.com/culture/story/kpop-demon-hunters-makes-history-2026-oscars-win-131031091"
+ },
+ {
+  "text_de": "Jessie Buckley gewann 2026 den Oscar als beste Hauptdarstellerin für „Hamnet“. Mit welchem berühmten Mann ist ihre Filmfigur Agnes verheiratet?",
+  "answer_de": "William Shakespeare",
+  "fun_fact_de": "Shakespeares Sohn Hamnet starb mit elf Jahren – wenige Jahre später schrieb der Vater „Hamlet“.",
+  "difficulty": 2,
+  "tags": [
+   "Film",
+   "Oscars",
+   "Literatur"
+  ],
+  "locales": null,
+  "source": "https://www.irishtimes.com/culture/film/2026/03/16/oscars-2026-full-list-of-winners-including-jessie-buckley-and-richard-baneham/"
+ },
+ {
+  "text_de": "Warum fehlten Spanien, die Niederlande, Irland, Slowenien und Island beim Eurovision Song Contest 2026 in Wien?",
+  "answer_de": "Boykott wegen Israels Teilnahme",
+  "fun_fact_de": "Spanien gehört zu den „Big Five“ – und wäre damit sogar automatisch fürs Finale gesetzt gewesen.",
+  "difficulty": 2,
+  "tags": [
+   "Musik",
+   "ESC",
+   "Mai"
+  ],
+  "locales": null,
+  "source": "https://www.aljazeera.com/news/2026/5/16/thousands-protest-at-eurovision-final-as-five-countries-boycott-over-israel"
+ },
+ {
+  "text_de": "Wer spielt im Kinohit „Michael“ von 2026 den King of Pop?",
+  "answer_de": "Sein Neffe Jaafar Jackson",
+  "fun_fact_de": "Mit rund 97 Millionen Dollar in Nordamerika legte der Film den besten Start eines Musiker-Biopics aller Zeiten hin.",
+  "difficulty": 2,
+  "tags": [
+   "Film",
+   "Musik",
+   "April"
+  ],
+  "locales": null,
+  "source": "https://www.newsweek.com/entertainment/michael-jackson-biopic-smashes-box-office-record-with-97m-debut-11880125"
+ },
+ {
+  "text_de": "Die im Januar 2026 verstorbene Kanadierin Catherine O'Hara spielte in einem Filmklassiker eine Mutter, die ihren Sohn bei der Abreise in den Urlaub vergisst. Welcher Film?",
+  "answer_de": "Kevin – Allein zu Haus",
+  "fun_fact_de": "Später gewann sie als exzentrische Moira Rose in „Schitt's Creek“ einen Emmy.",
+  "difficulty": 1,
+  "tags": [
+   "Film",
+   "Nachrufe",
+   "Januar"
+  ],
+  "locales": null,
+  "source": "https://www.npr.org/2026/01/30/nx-s1-5694218/catherine-o-hara-dead ; https://www.pbs.org/newshour/arts/catherine-ohara-emmy-winning-actor-and-comedian-of-schitts-creek-fame-dies-at-71"
+ },
+ {
+  "text_de": "Welcher Actionstar, durch unzählige Internetwitze („… kann bis unendlich zählen – zweimal“) zur Legende geworden, starb im März 2026?",
+  "answer_de": "Chuck Norris",
+  "fun_fact_de": "Gut eine Woche vor seinem Tod hatte er zum 86. Geburtstag noch ein Sparring-Video gepostet.",
+  "difficulty": 1,
+  "tags": [
+   "Film",
+   "Nachrufe",
+   "März"
+  ],
+  "locales": null,
+  "source": "https://www.pbs.org/newshour/arts/chuck-norris-martial-arts-master-and-actor-whose-toughness-became-internet-lore-dies-at-86 ; https://www.washingtontimes.com/news/2026/mar/20/chuck-norris-walker-texas-ranger-star-dead-86/"
+ },
+ {
+  "text_de": "Wie heißt das Comeback-Album von BTS vom März 2026 – benannt nach Koreas bekanntestem Volkslied?",
+  "answer_de": "Arirang",
+  "fun_fact_de": "Es war ihr erstes neues Studioalbum seit 2020 – dazwischen leisteten alle Mitglieder ihren Wehrdienst.",
+  "difficulty": 3,
+  "tags": [
+   "Musik",
+   "K-Pop",
+   "März"
+  ],
+  "locales": null,
+  "source": "https://www.rollingstone.com/music/music-news/bts-comeback-album-title-1235500483/"
+ },
+ {
+  "text_de": "Welcher Tech-Konzern feierte am 1. April 2026 seinen 50. Geburtstag?",
+  "answer_de": "Apple",
+  "fun_fact_de": "Mitgründer Ronald Wayne stieg schon nach zwölf Tagen wieder aus – und bekam dafür einen Scheck über 800 Dollar.",
+  "difficulty": 2,
+  "tags": [
+   "Technik",
+   "Jubiläum",
+   "April"
+  ],
+  "locales": null,
+  "source": "https://appleinsider.com/articles/26/03/16/the-story-about-how-the-third-apple-founder-sold-out-for-800-isnt-quite-right"
+ },
+ {
+  "text_de": "Was war das Besondere an Moltbook, dem sozialen Netzwerk, das Ende Januar 2026 viral ging?",
+  "answer_de": "Nur KI-Agenten dürfen posten",
+  "fun_fact_de": "Menschen dürfen nur zuschauen – und staunten, als die Bots eigene Religionen und Manifeste erfanden.",
+  "difficulty": 3,
+  "tags": [
+   "Technik",
+   "KI",
+   "Viral"
+  ],
+  "locales": null,
+  "source": "https://www.engadget.com/ai/what-the-hell-is-moltbook-the-social-network-for-ai-agents-140000787.html"
+ },
+ {
+  "text_de": "Wegen des KI-Booms explodierten Anfang 2026 die Preise für ein PC-Bauteil – Spötter sprachen vom „…ageddon“. Welches Bauteil?",
+  "answer_de": "Arbeitsspeicher (RAM)",
+  "fun_fact_de": "Micron stellte deshalb nach fast 30 Jahren seine Endkundenmarke Crucial ein, um lieber Rechenzentren zu beliefern.",
+  "difficulty": 2,
+  "tags": [
+   "Technik",
+   "KI",
+   "Hardware"
+  ],
+  "locales": null,
+  "source": "https://www.tomsguide.com/computing/hardware/ram-crisis-continues-to-worsen-micron-kills-crucial-consumer-memory-in-favor-of-ai-data-centers"
+ },
+ {
+  "text_de": "Woran klammerte sich das von seiner Mutter verstoßene Makakenbaby Punch, das Anfang 2026 aus einem japanischen Zoo die Herzen im Netz eroberte?",
+  "answer_de": "An einen Plüsch-Orang-Utan von IKEA",
+  "fun_fact_de": "Das 20-Dollar-Kuscheltier war danach in mehreren Ländern ausverkauft.",
+  "difficulty": 2,
+  "tags": [
+   "Viral",
+   "Tiere",
+   "Japan"
+  ],
+  "locales": null,
+  "source": "https://globalnews.ca/news/11688772/punch-the-monkey-stuffed-orangutan-ikea-sold-out"
+ },
+ {
+  "text_de": "Aus welchem Land kam das einzige Nicht-US-Crewmitglied von Artemis II, dem ersten bemannten Mondflug seit 1972?",
+  "answer_de": "Kanada",
+  "fun_fact_de": "Für Jeremy Hansen war es sein allererster Raumflug – und der ging gleich um den Mond.",
+  "difficulty": 2,
+  "tags": [
+   "Raumfahrt",
+   "Mond",
+   "April"
+  ],
+  "locales": null,
+  "source": "https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/"
+ },
+ {
+  "text_de": "Die Artemis-II-Crew flog im April 2026 weiter von der Erde weg als je ein Mensch zuvor. Welche Mission hatte diesen Rekord seit 1970 gehalten?",
+  "answer_de": "Apollo 13",
+  "fun_fact_de": "Deren Rekordweite war ungeplant: Nach der Explosion an Bord musste die Crew eine Notfall-Bahn um den Mond nehmen.",
+  "difficulty": 2,
+  "tags": [
+   "Raumfahrt",
+   "Mond",
+   "Rekord"
+  ],
+  "locales": null,
+  "source": "https://www.aljazeera.com/news/2026/4/6/artemis-ii-breaks-record-for-the-furthest-human-travel-from-earth"
+ },
+ {
+  "text_de": "Welche heikle Fracht transportierte das CERN im März 2026 erstmals per Lastwagen – und brachte sie unversehrt zurück?",
+  "answer_de": "Antimaterie",
+  "fun_fact_de": "An Bord: 92 Antiprotonen in einer Magnetfalle – Fernziel ist eine Lieferung bis nach Düsseldorf.",
+  "difficulty": 3,
+  "tags": [
+   "Wissenschaft",
+   "Physik",
+   "März"
+  ],
+  "locales": null,
+  "source": "https://www.pbs.org/newshour/science/did-you-remember-to-pack-the-antimatter-cern-takes-antiprotons-for-a-short-drive"
+ },
+ {
+  "text_de": "Welches Land wurde am 19. Juli 2026 in New Jersey zum zweiten Mal nach 2010 Fußball-Weltmeister?",
+  "answer_de": "Spanien",
+  "fun_fact_de": "Spanien kassierte im ganzen Turnier nur ein einziges Gegentor – im Viertelfinale gegen Belgien.",
+  "difficulty": 1,
+  "tags": [
+   "Fußball-WM 2026",
+   "Sport"
+  ],
+  "locales": null,
+  "source": "https://www.espn.com/soccer/story/_/id/49402253/world-cup-spain-win-lionel-messi-argentina-reaction-analysis-ferran-torres"
+ },
+ {
+  "text_de": "Was gelang Argentinien im WM-Finale 2026 gegen Spanien erst in der 115. Minute?",
+  "answer_de": "Der erste Torschuss",
+  "fun_fact_de": "Spanien kam auf 20 Schüsse, Argentinien auf ganze zwei – und verlor 0:1 nach Verlängerung.",
+  "difficulty": 2,
+  "tags": [
+   "Fußball-WM 2026",
+   "Sport"
+  ],
+  "locales": null,
+  "source": "https://www.espn.com/soccer/story/_/id/49402253/world-cup-spain-win-lionel-messi-argentina-reaction-analysis-ferran-torres"
+ },
+ {
+  "text_de": "Welches Super-Bowl-Ritual feierte beim WM-Finale 2026 Premiere – mit Madonna, Shakira und BTS?",
+  "answer_de": "Eine Halbzeitshow",
+  "fun_fact_de": "Die Pause dauerte dadurch über 27 Minuten statt der üblichen 15.",
+  "difficulty": 1,
+  "tags": [
+   "Fußball-WM 2026",
+   "Musik"
+  ],
+  "locales": null,
+  "source": "https://www.nbcnewyork.com/world-cup/2026-world-cup-final-halftime-show/6527713/"
+ },
+ {
+  "text_de": "Wem nahm Kylian Mbappé im Spiel um Platz drei der WM 2026 den Rekord für die meisten WM-Tore ab?",
+  "answer_de": "Lionel Messi",
+  "fun_fact_de": "Mbappé steht jetzt bei 22 WM-Toren, Messi bei 21 – Miroslav Kloses alte Bestmarke lag bei 16.",
+  "difficulty": 2,
+  "tags": [
+   "Fußball-WM 2026",
+   "Rekorde"
+  ],
+  "locales": null,
+  "source": "https://www.foxsports.com/articles/soccer/kylian-mbappe-passes-lionel-messi-for-career-world-cup-scoring-record-with-22-goals"
+ },
+ {
+  "text_de": "Im Spiel um Platz drei der WM 2026 führte England zur Pause 4:0 gegen Frankreich. Wie viele Tore fielen am Ende insgesamt?",
+  "answer_de": "Zehn",
+  "fun_fact_de": "England gewann 6:4 – torreichstes Spiel um Platz drei, vor Frankreichs 6:3 gegen die BRD 1958.",
+  "difficulty": 3,
+  "tags": [
+   "Fußball-WM 2026",
+   "Rekorde"
+  ],
+  "locales": null,
+  "source": "https://www.thescore.com/news/3567778"
+ },
+ {
+  "text_de": "Wer wurde zum besten Spieler der WM 2026 gewählt – ganz ohne eigenes Tor oder Torvorlage?",
+  "answer_de": "Rodri",
+  "fun_fact_de": "Der Spanier spielte die meisten Pässe und lief die weiteste Strecke aller Spieler des Turniers.",
+  "difficulty": 3,
+  "tags": [
+   "Fußball-WM 2026",
+   "Sport"
+  ],
+  "locales": null,
+  "source": "https://www.aljazeera.com/sports/2026/7/20/mbappe-takes-home-second-golden-boot-spain-sweeps-world-cup-awards"
+ },
+ {
+  "text_de": "Welcher Rekordweltmeister flog im WM-Achtelfinale 2026 durch zwei späte Tore von Erling Haaland raus?",
+  "answer_de": "Brasilien",
+  "fun_fact_de": "Norwegen feierte mit dem viralen „Wikinger-Rudern“: Spieler und Fans sitzen am Boden und rudern im Trommeltakt.",
+  "difficulty": 2,
+  "tags": [
+   "Fußball-WM 2026",
+   "Viral"
+  ],
+  "locales": null,
+  "source": "https://www.skysports.com/football/brazil-vs-norway/report/549856"
+ },
+ {
+  "text_de": "Welche Partei eroberte bei den US-Zwischenwahlen im November 2026 beide Kammern des Kongresses?",
+  "answer_de": "Die Demokraten",
+  "fun_fact_de": "Zuletzt hatte 2006 eine Oppositionspartei Repräsentantenhaus und Senat in einer einzigen Nacht gedreht.",
+  "difficulty": 1,
+  "tags": [
+   "Politik",
+   "USA"
+  ],
+  "locales": null,
+  "source": "https://www.kuow.org/npr-news/2026-11-03/democrats-win-full-control-of-congress-ushering-in-a-new-era-of-divided-government"
+ },
+ {
+  "text_de": "Wer folgte im Juli 2026 auf Keir Starmer als britischer Premierminister?",
+  "answer_de": "Andy Burnham",
+  "fun_fact_de": "Erst im Juni hatte der langjährige Bürgermeister von Greater Manchester per Nachwahl einen Sitz im Unterhaus geholt.",
+  "difficulty": 3,
+  "tags": [
+   "Politik",
+   "Großbritannien"
+  ],
+  "locales": null,
+  "source": "https://www.gov.uk/government/speeches/andy-burnhams-first-speech-as-prime-minister-20-july-2026"
+ },
+ {
+  "text_de": "Welches Land hat seit August 2026 einen König namens Haakon VIII.?",
+  "answer_de": "Norwegen",
+  "fun_fact_de": "Sein Vater Harald V. starb mit 89 Jahren – er war Europas ältester Monarch.",
+  "difficulty": 2,
+  "tags": [
+   "Königshäuser",
+   "Nachrufe"
+  ],
+  "locales": null,
+  "source": "https://www.npr.org/2026/08/28/nx-s1-5947778/norways-king-harald-v-dies-king-haakon-viii"
+ },
+ {
+  "text_de": "Welcher Inselstaat, der drittkleinste der Welt, heißt seit Sommer 2026 offiziell „Naoero“?",
+  "answer_de": "Nauru",
+  "fun_fact_de": "Naoero ist der ursprüngliche Name – die Kolonialherren hatten ihn zu Nauru verballhornt, weil er ihnen zu schwierig war.",
+  "difficulty": 2,
+  "tags": [
+   "Geographie",
+   "Kurioses"
+  ],
+  "locales": null,
+  "source": "https://www.npr.org/2026/08/04/g-s1-137261/nauru-name-change"
+ },
+ {
+  "text_de": "Gegen den Sohn welches Ex-Präsidenten gewann Brasiliens Präsident Lula im Oktober 2026 die Stichwahl um seine vierte Amtszeit?",
+  "answer_de": "Jair Bolsonaro",
+  "fun_fact_de": "Sohn Flávio hatte die erste Runde noch gewonnen – Lulas Aufholjagd war die erste in einer brasilianischen Stichwahl.",
+  "difficulty": 2,
+  "tags": [
+   "Politik",
+   "Brasilien"
+  ],
+  "locales": null,
+  "source": "https://scmp.com/news/china/article/3372099/lula-pulls-brazils-first-ever-run-comeback-beat-trump-ally-flavio-bolsonaro"
+ },
+ {
+  "text_de": "Welche Entfernung zur Erde überschritt die Raumsonde Voyager 1 im November 2026 als erstes menschengemachtes Objekt?",
+  "answer_de": "Einen Lichttag",
+  "fun_fact_de": "Ein Funkbefehl braucht jetzt einen ganzen Tag bis zur Sonde – gestartet ist sie 1977.",
+  "difficulty": 3,
+  "tags": [
+   "Raumfahrt",
+   "Wissenschaft"
+  ],
+  "locales": null,
+  "source": "https://svs.gsfc.nasa.gov/15120"
+ },
+ {
+  "text_de": "In welchem europäischen Land strömten am 12. August 2026 Millionen Menschen auf die Straßen, um die erste totale Sonnenfinsternis dort seit über 100 Jahren zu sehen?",
+  "answer_de": "Spanien",
+  "fun_fact_de": "Auch Island lag im Kernschatten – Hotelzimmer in Reykjavík kosteten in der Finsternis-Nacht im Schnitt über 1.000 Dollar.",
+  "difficulty": 2,
+  "tags": [
+   "Astronomie",
+   "Wissenschaft"
+  ],
+  "locales": null,
+  "source": "https://abcnews.com/Business/wireStory/millions-crowd-spanish-cities-countrys-total-solar-eclipse-135569462"
+ },
+ {
+  "text_de": "Was schafften die internationalen Zeitwächter im Oktober 2026 in Versailles ab – mit Wirkung ab Mai 2027?",
+  "answer_de": "Die Schaltsekunde",
+  "fun_fact_de": "Künftig darf die Weltzeit bis zu einer Stunde von der Erddrehung abweichen, bevor nachkorrigiert werden muss.",
+  "difficulty": 2,
+  "tags": [
+   "Wissenschaft",
+   "Zeit"
+  ],
+  "locales": null,
+  "source": "https://www.euronews.com/2026/10/16/global-timekeeping-rules-change-leap-second-scrapped-from-2027"
+ },
+ {
+  "text_de": "Welche Art Tier beschrieben Forscher 2026 in den Bergwäldern Boliviens – die erste neue Art ihrer Familie seit 1923?",
+  "answer_de": "Eine Wildkatze",
+  "fun_fact_de": "Die kleine Tigerkatze heißt „Tilcayo“ – so nennen sie die Einheimischen schon lange.",
+  "difficulty": 2,
+  "tags": [
+   "Natur",
+   "Wissenschaft"
+  ],
+  "locales": null,
+  "source": "https://www.aljazeera.com/news/2026/9/18/new-bolivian-cat-claws-its-way-into-species-list-what-we-meow"
+ },
+ {
+  "text_de": "Was passierte im November 2026 zum ersten Mal mit einer Starship-Oberstufe, die aus dem Orbit zurückkehrte?",
+  "answer_de": "Der Startturm fing sie auf",
+  "fun_fact_de": "Der doppelte Fang scheiterte trotzdem: Der Booster ging am Vortag im Golf von Mexiko verloren.",
+  "difficulty": 3,
+  "tags": [
+   "Raumfahrt",
+   "Technik"
+  ],
+  "locales": null,
+  "source": "https://aerospaceamerica.aiaa.org/spacex-achieves-first-starship-tower-catch/"
+ },
+ {
+  "text_de": "Welchen antiken Helden spielt Matt Damon in Christopher Nolans Kinohit des Sommers 2026?",
+  "answer_de": "Odysseus",
+  "fun_fact_de": "Mit über 1,6 Milliarden Dollar wurde der Film zum erfolgreichsten der Universal-Geschichte.",
+  "difficulty": 1,
+  "tags": [
+   "Film",
+   "Kino"
+  ],
+  "locales": null,
+  "source": "https://www.nbcuniversal.com/article/christopher-nolans-odyssey-reaches-1677-billion-global-box-office-become-universal-pictures-biggest"
+ },
+ {
+  "text_de": "Welches Videospiel erschien am 19. November 2026 nach jahrelangem Warten und mehreren Verschiebungen?",
+  "answer_de": "GTA VI",
+  "fun_fact_de": "Laut Schätzungen spielte es bis zum Erscheinungstag rund 1,8 Milliarden Dollar ein – mehr als doppelt so viel wie GTA V.",
+  "difficulty": 1,
+  "tags": [
+   "Games",
+   "Technik"
+  ],
+  "locales": null,
+  "source": "https://www.fox5dc.com/news/gta-vi-pulls-estimated-1-84-billion-release-day-more-than-double-gta-vs-launch-record"
+ },
+ {
+  "text_de": "Welcher Musikwettbewerb feierte im November 2026 in Bangkok seine Premiere?",
+  "answer_de": "Eurovision Song Contest Asia",
+  "fun_fact_de": "Gewonnen haben die Philippinen – die 19-jährige Carmelle mit „Sobra-Sobra“.",
+  "difficulty": 2,
+  "tags": [
+   "Musik",
+   "Eurovision"
+  ],
+  "locales": null,
+  "source": "https://www.eurovision.com/stories/carmelle-is-our-first-ever-eurovision-asia-champion/"
+ },
+ {
+  "text_de": "Welcher Engländer gewann 2026 als erster seit Michael Owen den Ballon d'Or?",
+  "answer_de": "Harry Kane",
+  "fun_fact_de": "Die Gala fand erstmals in London statt – im Palladium-Theater statt in Paris.",
+  "difficulty": 2,
+  "tags": [
+   "Fußball",
+   "Sport"
+  ],
+  "locales": null,
+  "source": "https://www.thescore.com/news/3635375"
+ },
+ {
+  "text_de": "Unter welchem Namen stellte Apple im September 2026 sein erstes faltbares iPhone vor?",
+  "answer_de": "iPhone Duo",
+  "fun_fact_de": "Mit einem Startpreis von 1.999 Dollar ist es das teuerste iPhone aller Zeiten.",
+  "difficulty": 2,
+  "tags": [
+   "Technik",
+   "Smartphones"
+  ],
+  "locales": null,
+  "source": "https://abc7news.com/post/apple-event-2026-new-ceo-john-ternus-unveil-latest-foldable-iphone-lineup/19810374/"
+ },
+ {
+  "text_de": "Wessen Rekord als jüngster Formel-1-Weltmeister brach Kimi Antonelli im November 2026?",
+  "answer_de": "Sebastian Vettel",
+  "fun_fact_de": "Antonelli ist der erste italienische Weltmeister seit Alberto Ascari 1953.",
+  "difficulty": 2,
+  "tags": [
+   "Formel 1",
+   "Sport"
+  ],
+  "locales": null,
+  "source": "https://www.aljazeera.com/sports/2026/11/2/kimi-antonelli-becomes-formula-ones-youngest-world-champion-in-mexico-city"
+ },
+ {
+  "text_de": "Welcher legendäre Laufrekord von Hicham El Guerrouj aus dem Jahr 1999 fiel im Juli 2026 in London?",
+  "answer_de": "Der Weltrekord über die Meile",
+  "fun_fact_de": "Josh Kerr taufte seinen Angriff „Project 222“ – nach 222 Sekunden, also 3:42. Er lief 3:42,66.",
+  "difficulty": 3,
+  "tags": [
+   "Leichtathletik",
+   "Rekorde"
+  ],
+  "locales": null,
+  "source": "https://worldathletics.org/news/report/london-athletics-meet-2026-josh-kerr-world-mile-record"
+ },
+ {
+  "text_de": "Mit wie vielen Toursiegen ist Tadej Pogačar seit Juli 2026 gemeinsamer Rekordhalter mit Merckx, Hinault, Anquetil und Induráin?",
+  "answer_de": "Fünf",
+  "fun_fact_de": "Mit 27 ist er der Jüngste in diesem exklusiven Club.",
+  "difficulty": 2,
+  "tags": [
+   "Radsport",
+   "Sport"
+  ],
+  "locales": null,
+  "source": "https://www.aljazeera.com/sports/2026/7/27/tadej-pogacar-tour-de-france-2026-cycling-record-fifth-title"
+ },
+ {
+  "text_de": "Welche walisische Sängerin starb im Juli 2026 – nur Wochen vor einer totalen Sonnenfinsternis, die perfekt zu ihrem größten Hit gepasst hätte?",
+  "answer_de": "Bonnie Tyler",
+  "fun_fact_de": "Mit „Total Eclipse of the Heart“ ist sie bis heute die einzige gebürtige Waliserin an der Spitze der US-Charts.",
+  "difficulty": 2,
+  "tags": [
+   "Musik",
+   "Nachrufe"
+  ],
+  "locales": null,
+  "source": "https://www.npr.org/2026/07/09/nx-s1-5887107/bonnie-tyler-obit"
+ },
+ {
+  "text_de": "Welche Country-Legende, Namensgeberin eines Freizeitparks in Tennessee, starb im August 2026 mit 80 Jahren?",
+  "answer_de": "Dolly Parton",
+  "fun_fact_de": "Ihre „Imagination Library“ verschenkt Bücher an Kinder – auch weil ihr Vater kaum lesen konnte.",
+  "difficulty": 1,
+  "tags": [
+   "Musik",
+   "Nachrufe"
+  ],
+  "locales": null,
+  "source": "https://npr.org/2026/08/25/nx-s1-3650175/dolly-parton-obituary"
+ },
+ {
+  "text_de": "Als welcher Raumschiff-Captain wurde der im Oktober 2026 verstorbene Shakespeare-Darsteller Patrick Stewart weltberühmt?",
+  "answer_de": "Jean-Luc Picard",
+  "fun_fact_de": "Die Rolle bekam er erst mit 47 Jahren – erst damit wurde er einem Massenpublikum bekannt.",
+  "difficulty": 2,
+  "tags": [
+   "Film & TV",
+   "Nachrufe"
+  ],
+  "locales": null,
+  "source": "https://www.itv.com/news/2026-10-29/patrick-stewart-star-trek-and-x-men-actor-dies-at-86"
+ },
+ {
+  "text_de": "In welcher Filmreihe spielte der im Juli 2026 verstorbene Sam Neill den Paläontologen Dr. Alan Grant?",
+  "answer_de": "Jurassic Park",
+  "fun_fact_de": "Neill spielte auch in „Peaky Blinders“ und „Jagd auf Roter Oktober“.",
+  "difficulty": 1,
+  "tags": [
+   "Film",
+   "Nachrufe"
+  ],
+  "locales": null,
+  "source": "https://www.npr.org/2026/07/13/nx-s1-5891505/actor-sam-neill-dies"
+ },
+ {
+  "text_de": "Anne Carson bekam 2026 den Literaturnobelpreis – als erste Person ihres Landes seit Alice Munro 2013. Aus welchem Land stammt sie?",
+  "answer_de": "Kanada",
+  "fun_fact_de": "Die Altphilologin übersetzt Sappho und Euripides – ihr bekanntestes Buch „Autobiography of Red“ ist ein Roman in Versen.",
+  "difficulty": 3,
+  "tags": [
+   "Literatur",
+   "Nobelpreis"
+  ],
+  "locales": null,
+  "source": "https://www.nobelprize.org/prizes/literature/2026/"
+ }
+]

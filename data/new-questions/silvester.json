@@ -1,0 +1,623 @@
+[
+  {
+    "text_de": "Was essen Spanier traditionell zu den zwölf Glockenschlägen um Mitternacht – möglichst eins pro Schlag?",
+    "answer_de": "Zwölf Weintrauben",
+    "fun_fact_de": "Populär machten ihn 1909 Winzer aus Alicante, die eine Rekordernte loswerden mussten.",
+    "difficulty": 1,
+    "tags": [
+      "Bräuche",
+      "Spanien",
+      "Essen"
+    ],
+    "locales": null,
+    "source": "https://en.wikipedia.org/wiki/Twelve_Grapes"
+  },
+  {
+    "text_de": "Welche Farbe sollte in Italien und Spanien die Unterwäsche haben, die man in der Silvesternacht trägt?",
+    "answer_de": "Rot",
+    "fun_fact_de": "Die roten Dessous sollen im neuen Jahr Glück in der Liebe bringen.",
+    "difficulty": 2,
+    "tags": [
+      "Bräuche",
+      "Italien",
+      "Spanien"
+    ],
+    "locales": null,
+    "source": "https://www.npr.org/sections/thesalt/2012/12/26/168092673/green-grapes-and-red-underwear-a-spanish-new-years-eve"
+  },
+  {
+    "text_de": "Welche Farbe tragen die Menschen in Rio de Janeiro traditionell, wenn sie an der Copacabana ins neue Jahr feiern?",
+    "answer_de": "Weiß",
+    "fun_fact_de": "Um Mitternacht springen viele über sieben Wellen – mit je einem Wunsch an die Meeresgöttin Iemanjá.",
+    "difficulty": 2,
+    "tags": [
+      "Bräuche",
+      "Brasilien"
+    ],
+    "locales": null,
+    "source": "https://www.npr.org/2017/01/01/507760151/if-only-for-new-years-eve-brazilians-wave-bad-luck-goodbye"
+  },
+  {
+    "text_de": "Wovon springen viele Dänen um Punkt Mitternacht herunter, um ins neue Jahr zu „hüpfen“?",
+    "answer_de": "Von einem Stuhl",
+    "fun_fact_de": "Dänen zerschmettern an Silvester auch alte Teller an den Türen von Freunden – Scherben bringen Glück.",
+    "difficulty": 2,
+    "tags": [
+      "Bräuche",
+      "Dänemark"
+    ],
+    "locales": null,
+    "source": "https://www.visitdenmark.com/denmark/highlights/history-and-culture/danish-traditions"
+  },
+  {
+    "text_de": "In der Silvesternacht schlagen viele buddhistische Tempel in Japan ihre große Glocke 108-mal. Was soll damit vertrieben werden?",
+    "answer_de": "Die 108 weltlichen Begierden",
+    "fun_fact_de": "Manche Tempel schlagen 107-mal im alten Jahr und heben sich den letzten Schlag fürs neue Jahr auf.",
+    "difficulty": 3,
+    "tags": [
+      "Bräuche",
+      "Japan",
+      "Religion"
+    ],
+    "locales": null,
+    "source": "https://en.wikipedia.org/wiki/Joya_no_Kane"
+  },
+  {
+    "text_de": "Wie sollte in Schottland der erste Besucher nach Mitternacht, der sogenannte „First Footer“, idealerweise aussehen?",
+    "answer_de": "Ein großer, dunkelhaariger Mann",
+    "fun_fact_de": "Ein blonder Fremder an der Tür erinnerte angeblich an Wikingerüberfälle und galt deshalb als Unglücksbote.",
+    "difficulty": 3,
+    "tags": [
+      "Bräuche",
+      "Schottland"
+    ],
+    "locales": null,
+    "source": "https://en.wikipedia.org/wiki/First-foot"
+  },
+  {
+    "text_de": "Wie heißt Silvester in Schottland, wo es lange Zeit größer gefeiert wurde als Weihnachten?",
+    "answer_de": "Hogmanay",
+    "fun_fact_de": "Die Calvinisten hielten Weihnachten für zu katholisch – so wurde der Jahreswechsel zum großen schottischen Fest.",
+    "difficulty": 2,
+    "tags": [
+      "Bräuche",
+      "Schottland"
+    ],
+    "locales": null,
+    "source": "https://en.wikipedia.org/wiki/Hogmanay"
+  },
+  {
+    "text_de": "Welcher schottische Dichter brachte „Auld Lang Syne“ zu Papier, das weltweit um Mitternacht gesungen wird?",
+    "answer_de": "Robert Burns",
+    "fun_fact_de": "In Japan läuft die Melodie als „Hotaru no Hikari“ in Geschäften – als Zeichen, dass gleich Ladenschluss ist.",
+    "difficulty": 2,
+    "tags": [
+      "Musik",
+      "Schottland",
+      "Japan"
+    ],
+    "locales": null,
+    "source": "https://en.wikipedia.org/wiki/Auld_Lang_Syne"
+  },
+  {
+    "text_de": "Was senkt sich in New York am Times Square in der letzten Minute des Jahres an einem Mast herab?",
+    "answer_de": "Eine leuchtende Kugel",
+    "fun_fact_de": "Nur 1942 und 1943 blieb die Kugel oben – wegen der kriegsbedingten Verdunkelung New Yorks.",
+    "difficulty": 1,
+    "tags": [
+      "Bräuche",
+      "USA"
+    ],
+    "locales": null,
+    "source": "https://www.timessquarenyc.org/nye/nye-history-times-square-ball"
+  },
+  {
+    "text_de": "Lange vor der Silvesterkugel am Times Square ließ man in Häfen täglich zu einer festen Uhrzeit eine Kugel an einem Mast fallen. Wozu?",
+    "answer_de": "Zum Stellen der Schiffsuhren",
+    "fun_fact_de": "Der Zeitball auf der Sternwarte in Greenwich fällt seit 1833 jeden Tag um 13 Uhr.",
+    "difficulty": 3,
+    "tags": [
+      "Geschichte",
+      "Zeitmessung",
+      "Seefahrt"
+    ],
+    "locales": null,
+    "source": "https://en.wikipedia.org/wiki/Time_ball"
+  },
+  {
+    "text_de": "Welche Form soll auf den Philippinen in der Silvesternacht möglichst alles haben – vom Obst auf dem Tisch bis zum Muster auf dem Kleid?",
+    "answer_de": "Rund",
+    "fun_fact_de": "Runde Dinge erinnern an Münzen und sollen Wohlstand bringen – deshalb sind Kleider mit Pünktchen so beliebt.",
+    "difficulty": 2,
+    "tags": [
+      "Bräuche",
+      "Philippinen"
+    ],
+    "locales": null,
+    "source": "https://worldstrides.com/blog/2016/12/9-new-years-traditions-cultures-around-world"
+  },
+  {
+    "text_de": "Was tragen manche Kolumbianer um Mitternacht einmal um den Block, um sich ein Jahr voller Reisen zu sichern?",
+    "answer_de": "Einen leeren Koffer",
+    "fun_fact_de": "Auch in Ecuador und Venezuela ziehen in der Silvesternacht Menschen mit leeren Koffern durch die Straßen.",
+    "difficulty": 2,
+    "tags": [
+      "Bräuche",
+      "Kolumbien"
+    ],
+    "locales": null,
+    "source": "https://worldstrides.com/blog/2016/12/9-new-years-traditions-cultures-around-world"
+  },
+  {
+    "text_de": "Warum essen Italiener an Silvester traditionell Linsen?",
+    "answer_de": "Sie sollen Geld bringen",
+    "fun_fact_de": "Die kleinen runden Linsen erinnern an Münzen – dazu gibt es oft Cotechino, eine dicke Schweinswurst.",
+    "difficulty": 2,
+    "tags": [
+      "Bräuche",
+      "Italien",
+      "Essen"
+    ],
+    "locales": null,
+    "source": "https://en.wikipedia.org/wiki/Cotechino_Modena"
+  },
+  {
+    "text_de": "Warum fällt das chinesische Neujahrsfest jedes Jahr auf ein anderes Datum zwischen dem 21. Januar und dem 20. Februar?",
+    "answer_de": "Es folgt dem Mondkalender",
+    "fun_fact_de": "Meist beginnt das Fest mit dem zweiten Neumond nach der Wintersonnenwende.",
+    "difficulty": 2,
+    "tags": [
+      "Kalender",
+      "China"
+    ],
+    "locales": null,
+    "source": "https://en.wikipedia.org/wiki/Chinese_New_Year"
+  },
+  {
+    "text_de": "Welches afrikanische Land feierte seinen Jahrtausendwechsel erst im September 2007?",
+    "answer_de": "Äthiopien",
+    "fun_fact_de": "Der äthiopische Kalender liegt rund sieben Jahre hinter unserem – und hat 13 Monate.",
+    "difficulty": 3,
+    "tags": [
+      "Kalender",
+      "Äthiopien"
+    ],
+    "locales": null,
+    "source": "https://en.wikipedia.org/wiki/Ethiopian_Millennium"
+  },
+  {
+    "text_de": "Womit bewerfen sich die Menschen in Thailand beim traditionellen Neujahrsfest Songkran im April?",
+    "answer_de": "Mit Wasser",
+    "fun_fact_de": "Ursprünglich goss man das Wasser sanft über Buddha-Statuen und die Hände älterer Menschen.",
+    "difficulty": 1,
+    "tags": [
+      "Bräuche",
+      "Thailand"
+    ],
+    "locales": null,
+    "source": "https://en.wikipedia.org/wiki/Songkran_(Thailand)"
+  },
+  {
+    "text_de": "Mit welchem Naturereignis beginnt das persische Neujahrsfest Nowruz?",
+    "answer_de": "Mit dem Frühlingsanfang",
+    "fun_fact_de": "Nowruz bedeutet auf Persisch schlicht „neuer Tag“.",
+    "difficulty": 2,
+    "tags": [
+      "Kalender",
+      "Iran"
+    ],
+    "locales": null,
+    "source": "https://en.wikipedia.org/wiki/Nowruz"
+  },
+  {
+    "text_de": "Was tunken Juden zum jüdischen Neujahrsfest in Honig, damit das neue Jahr süß wird?",
+    "answer_de": "Apfelstücke",
+    "fun_fact_de": "Auch das Festbrot Challa ist zum jüdischen Neujahr rund statt geflochten – als Zeichen für den Kreislauf des Jahres.",
+    "difficulty": 2,
+    "tags": [
+      "Bräuche",
+      "Judentum",
+      "Essen"
+    ],
+    "locales": null,
+    "source": "https://en.wikipedia.org/wiki/Rosh_Hashanah"
+  },
+  {
+    "text_de": "Was ist das Besondere am Aussehen des römischen Gottes, nach dem der Januar benannt ist?",
+    "answer_de": "Er hat zwei Gesichter",
+    "fun_fact_de": "Janus war der Gott der Türen und Anfänge – ein Gesicht blickt zurück, das andere nach vorn.",
+    "difficulty": 2,
+    "tags": [
+      "Kalender",
+      "Antike",
+      "Mythologie"
+    ],
+    "locales": null,
+    "source": "https://en.wikipedia.org/wiki/Janus"
+  },
+  {
+    "text_de": "Deutsche, Polen und Franzosen benennen den 31. Dezember nach derselben Person. Nach wem?",
+    "answer_de": "Papst Silvester I.",
+    "fun_fact_de": "Er starb am 31. Dezember 335 – sein Gedenktag gab dem letzten Tag des Jahres den Namen.",
+    "difficulty": 2,
+    "tags": [
+      "Geschichte",
+      "Sprache",
+      "Religion"
+    ],
+    "locales": null,
+    "source": "https://www.britannica.com/biography/Saint-Sylvester-I"
+  },
+  {
+    "text_de": "Viele Russen feiern Mitte Januar ein zweites Mal Neujahr, das „Alte Neujahr“. Warum?",
+    "answer_de": "Wegen des julianischen Kalenders",
+    "fun_fact_de": "Weil die Kalender immer weiter auseinanderdriften, rutscht das Alte Neujahr ab 2101 vom 14. auf den 15. Januar.",
+    "difficulty": 3,
+    "tags": [
+      "Kalender",
+      "Russland"
+    ],
+    "locales": null,
+    "source": "https://en.wikipedia.org/wiki/Old_New_Year"
+  },
+  {
+    "text_de": "Was wurde in der Silvesternacht 2016 weltweit an die letzte Minute des Jahres angehängt?",
+    "answer_de": "Eine Schaltsekunde",
+    "fun_fact_de": "Es bleibt die letzte: Im Oktober 2026 wurde beschlossen, ab Mai 2027 keine Schaltsekunden mehr einzufügen.",
+    "difficulty": 2,
+    "tags": [
+      "Wissenschaft",
+      "Zeitmessung"
+    ],
+    "locales": null,
+    "source": "https://www.euronews.com/2026/10/16/global-timekeeping-rules-change-leap-second-scrapped-from-2027"
+  },
+  {
+    "text_de": "An welchem Tag begann in England bis 1751 offiziell das neue Jahr?",
+    "answer_de": "Am 25. März",
+    "fun_fact_de": "Ein Erbe davon: Das britische Steuerjahr beginnt bis heute am 6. April.",
+    "difficulty": 3,
+    "tags": [
+      "Kalender",
+      "Geschichte",
+      "England"
+    ],
+    "locales": null,
+    "source": "https://en.wikipedia.org/wiki/Calendar_(New_Style)_Act_1750"
+  },
+  {
+    "text_de": "Welcher Inselstaat im Pazifik begrüßt als erster das neue Jahr?",
+    "answer_de": "Kiribati",
+    "fun_fact_de": "1995 verschob Kiribati die Datumsgrenze, damit alle seine Inseln auf demselben Kalendertag leben.",
+    "difficulty": 2,
+    "tags": [
+      "Zeitzonen",
+      "Geographie"
+    ],
+    "locales": null,
+    "source": "https://en.wikipedia.org/wiki/Line_Islands"
+  },
+  {
+    "text_de": "Samoa wechselte Ende 2011 auf die andere Seite der Datumsgrenze. Welcher Tag fehlte deshalb in diesem Jahr im Kalender?",
+    "answer_de": "Der 30. Dezember",
+    "fun_fact_de": "Wer an diesem Tag eigentlich hätte arbeiten müssen, bekam ihn trotzdem bezahlt.",
+    "difficulty": 3,
+    "tags": [
+      "Zeitzonen",
+      "Geographie"
+    ],
+    "locales": null,
+    "source": "https://www.aljazeera.com/news/2011/12/30/pacific-islands-lose-a-day-in-dateline-warp"
+  },
+  {
+    "text_de": "Welche Feuerwerksfarbe gilt unter Pyrotechnikern als die am schwierigsten herzustellende?",
+    "answer_de": "Blau",
+    "fun_fact_de": "Die Kupferverbindungen dafür leuchten nur in einem schmalen Temperaturfenster – zu heiß, und sie zerfallen.",
+    "difficulty": 2,
+    "tags": [
+      "Feuerwerk",
+      "Chemie"
+    ],
+    "locales": null,
+    "source": "https://en.wikipedia.org/wiki/Pyrotechnic_colorant"
+  },
+  {
+    "text_de": "Wen sollte der Lärm von Knallern ursprünglich vertreiben?",
+    "answer_de": "Böse Geister",
+    "fun_fact_de": "In China warf man dafür schon lange vor der Erfindung des Schießpulvers Bambusrohre ins Feuer, die laut zerplatzten.",
+    "difficulty": 1,
+    "tags": [
+      "Feuerwerk",
+      "China",
+      "Bräuche"
+    ],
+    "locales": null,
+    "source": "https://en.wikipedia.org/wiki/Firecracker"
+  },
+  {
+    "text_de": "Warum steigen die Bläschen im Sektglas immer an denselben Stellen auf?",
+    "answer_de": "Wegen winziger Fasern oder Unebenheiten",
+    "fun_fact_de": "Manche Sektgläser haben deshalb am Boden eine absichtlich eingeätzte Stelle: den Moussierpunkt.",
+    "difficulty": 2,
+    "tags": [
+      "Getränke",
+      "Physik",
+      "Sekt"
+    ],
+    "locales": null,
+    "source": "https://www.sciencedaily.com/releases/2006/10/061009032010.htm"
+  },
+  {
+    "text_de": "Der Mönch Dom Pérignon gilt oft als Erfinder des Champagners. Was versuchte er in Wahrheit?",
+    "answer_de": "Die Bläschen zu verhindern",
+    "fun_fact_de": "Sein angeblicher Ausruf „Ich trinke Sterne!“ stammt vermutlich aus einer Werbung des 19. Jahrhunderts.",
+    "difficulty": 3,
+    "tags": [
+      "Getränke",
+      "Champagner",
+      "Mythen"
+    ],
+    "locales": null,
+    "source": "https://en.wikipedia.org/wiki/Dom_P%C3%A9rignon_(monk)"
+  },
+  {
+    "text_de": "Nach welchem Körperteil von Marie Antoinette soll laut einer Legende die flache Champagnerschale geformt sein?",
+    "answer_de": "Nach ihrer Brust",
+    "fun_fact_de": "Stimmt nicht: Die Schale gab es in England schon um 1663 – fast 100 Jahre vor ihrer Geburt.",
+    "difficulty": 2,
+    "tags": [
+      "Getränke",
+      "Champagner",
+      "Mythen"
+    ],
+    "locales": null,
+    "source": "https://www.snopes.com/fact-check/palace-coupe/"
+  },
+  {
+    "text_de": "Welches traditionelle Neujahrsessen bringt in Japan jedes Jahr ältere Menschen ins Krankenhaus?",
+    "answer_de": "Mochi-Reiskuchen",
+    "fun_fact_de": "Japans Behörden mahnen jedes Jahr: in kleine Stücke schneiden, langsam kauen, vorher Tee oder Suppe trinken.",
+    "difficulty": 3,
+    "tags": [
+      "Essen",
+      "Japan"
+    ],
+    "locales": null,
+    "source": "https://www.cbsnews.com/news/mochi-death-hospitalizations-japan-2026"
+  },
+  {
+    "text_de": "Was passierte in Südkorea bis 2023 an jedem Neujahrstag mit allen Menschen gleichzeitig?",
+    "answer_de": "Sie wurden ein Jahr älter",
+    "fun_fact_de": "Ein Baby, das am 31. Dezember geboren wurde, galt so schon am nächsten Tag als zwei Jahre alt.",
+    "difficulty": 3,
+    "tags": [
+      "Bräuche",
+      "Südkorea",
+      "Kalender"
+    ],
+    "locales": null,
+    "source": "https://www.npr.org/2022/12/08/1141524578/south-korea-age-counting-koreans-younger"
+  },
+  {
+    "text_de": "Welche schwedische Band sang 1980 „Happy New Year“?",
+    "answer_de": "ABBA",
+    "fun_fact_de": "Der Arbeitstitel des Songs lautete „Daddy Don't Get Drunk on Christmas Day“.",
+    "difficulty": 1,
+    "tags": [
+      "Musik",
+      "Schweden"
+    ],
+    "locales": null,
+    "source": "https://en.wikipedia.org/wiki/Happy_New_Year_(ABBA_song)"
+  },
+  {
+    "text_de": "Welche irische Band hatte 1983 ihren ersten großen Hit mit „New Year's Day“?",
+    "answer_de": "U2",
+    "fun_fact_de": "Inspiriert wurde der Song von der polnischen Gewerkschaft Solidarność und Lech Wałęsa.",
+    "difficulty": 2,
+    "tags": [
+      "Musik",
+      "Irland",
+      "Polen"
+    ],
+    "locales": null,
+    "source": "https://en.wikipedia.org/wiki/New_Year%27s_Day_(U2_song)"
+  },
+  {
+    "text_de": "Welche schwedische Band lieferte 1986 mit „The Final Countdown“ den Soundtrack für unzählige Silvester-Countdowns?",
+    "answer_de": "Europe",
+    "fun_fact_de": "Bevor sie sich nach einem Kontinent benannte, hieß die Band schlicht „Force“.",
+    "difficulty": 2,
+    "tags": [
+      "Musik",
+      "Schweden"
+    ],
+    "locales": null,
+    "source": "https://en.wikipedia.org/wiki/Europe_(band)"
+  },
+  {
+    "text_de": "Welche legendäre Wüstenrallye startet traditionell um den Jahreswechsel und wird seit 2020 in Saudi-Arabien gefahren?",
+    "answer_de": "Rallye Dakar",
+    "fun_fact_de": "Die Premiere startete am 26. Dezember 1978 in Paris – und erreichte Dakar erst im neuen Jahr.",
+    "difficulty": 2,
+    "tags": [
+      "Sport",
+      "Motorsport"
+    ],
+    "locales": null,
+    "source": "https://en.wikipedia.org/wiki/Dakar_Rally"
+  },
+  {
+    "text_de": "In welcher Stadt läuft seit 1925 jeden 31. Dezember die „Corrida Internacional de São Silvestre“, der berühmteste Straßenlauf Brasiliens?",
+    "answer_de": "São Paulo",
+    "fun_fact_de": "Bis 1988 wurde spätabends gestartet – heute laufen die Profis schon tagsüber durch São Paulo.",
+    "difficulty": 2,
+    "tags": [
+      "Sport",
+      "Laufen",
+      "Brasilien"
+    ],
+    "locales": null,
+    "source": "https://en.wikipedia.org/wiki/Saint_Silvester_Road_Race"
+  },
+  {
+    "text_de": "Warum hätten viele Computer in der Silvesternacht 1999 angeblich gedacht, es sei plötzlich 1900?",
+    "answer_de": "Jahreszahlen nur zweistellig gespeichert",
+    "fun_fact_de": "Weltweit flossen Hunderte Milliarden Dollar in Updates – die große Panne blieb aus.",
+    "difficulty": 1,
+    "tags": [
+      "Technik",
+      "Geschichte"
+    ],
+    "locales": null,
+    "source": "https://en.wikipedia.org/wiki/Year_2000_problem"
+  },
+  {
+    "text_de": "In welchem Film rennt Billy Crystal an Silvester quer durch New York, um Meg Ryan vor Mitternacht seine Liebe zu gestehen?",
+    "answer_de": "Harry und Sally",
+    "fun_fact_de": "Danach singen alle „Auld Lang Syne“ – und Harry fragt, was der Text eigentlich bedeuten soll.",
+    "difficulty": 2,
+    "tags": [
+      "Film",
+      "Popkultur"
+    ],
+    "locales": null,
+    "source": "https://en.wikipedia.org/wiki/When_Harry_Met_Sally..."
+  },
+  {
+    "text_de": "Aus welchem Land floh Diktator Fulgencio Batista in der Neujahrsnacht 1959 – eine Szene, die auch „Der Pate II“ zeigt?",
+    "answer_de": "Kuba",
+    "fun_fact_de": "Eine Woche später zog Fidel Castro in Havanna ein.",
+    "difficulty": 2,
+    "tags": [
+      "Geschichte",
+      "Film",
+      "Kuba"
+    ],
+    "locales": null,
+    "source": "https://www.history.com/this-day-in-history/january-1/batista-forced-out-by-castro-led-revolution"
+  },
+  {
+    "text_de": "Was hielten Menschen in zwölf europäischen Ländern am 1. Januar 2002 zum ersten Mal in der Hand?",
+    "answer_de": "Euro-Bargeld",
+    "fun_fact_de": "Als Buchgeld gab es den Euro schon seit dem 1. Januar 1999.",
+    "difficulty": 1,
+    "tags": [
+      "Geschichte",
+      "Europa",
+      "Geld"
+    ],
+    "locales": null,
+    "source": "https://en.wikipedia.org/wiki/Euro"
+  },
+  {
+    "text_de": "Welcher europäische Staat hörte in der Silvesternacht 1992 friedlich auf zu existieren?",
+    "answer_de": "Die Tschechoslowakei",
+    "fun_fact_de": "Die Trennung in Tschechien und die Slowakei ging als „Samtene Scheidung“ in die Geschichte ein.",
+    "difficulty": 2,
+    "tags": [
+      "Geschichte",
+      "Europa"
+    ],
+    "locales": null,
+    "source": "https://en.wikipedia.org/wiki/Dissolution_of_Czechoslovakia"
+  },
+  {
+    "text_de": "Welcher Himmelskörper wurde am Neujahrstag 1801 entdeckt – als erstes Objekt im Asteroidengürtel?",
+    "answer_de": "Ceres",
+    "fun_fact_de": "Als Ceres hinter der Sonne verschwand, berechnete der junge Carl Friedrich Gauß, wo sie wieder auftauchen würde.",
+    "difficulty": 3,
+    "tags": [
+      "Wissenschaft",
+      "Astronomie"
+    ],
+    "locales": null,
+    "source": "https://en.wikipedia.org/wiki/Ceres_(dwarf_planet)"
+  },
+  {
+    "text_de": "Kurz nach Neujahr erreicht die Erde jedes Jahr einen besonderen Punkt ihrer Umlaufbahn. Welchen?",
+    "answer_de": "Den sonnennächsten Punkt",
+    "fun_fact_de": "Dass es bei uns trotzdem Winter ist, liegt an der Neigung der Erdachse, nicht am Abstand zur Sonne.",
+    "difficulty": 2,
+    "tags": [
+      "Wissenschaft",
+      "Astronomie"
+    ],
+    "locales": null,
+    "source": "https://en.wikipedia.org/wiki/Perihelion_and_aphelion"
+  },
+  {
+    "text_de": "Welche Frucht zerschmettern Griechen zum Jahreswechsel an der Haustür – je mehr Kerne herausspritzen, desto mehr Glück?",
+    "answer_de": "Einen Granatapfel",
+    "fun_fact_de": "Danach betritt man das Haus mit dem rechten Fuß zuerst – auch das soll Glück bringen.",
+    "difficulty": 2,
+    "tags": [
+      "Bräuche",
+      "Griechenland"
+    ],
+    "locales": null,
+    "source": "https://greekreporter.com/2026/01/01/pomegranate-the-ancient-greek-symbol-of-life-good-fortune-for-the-new-year/"
+  },
+  {
+    "text_de": "Wo gab es – lange vor der NASA – den ersten bekannten Countdown vor einem Raketenstart?",
+    "answer_de": "In einem Kinofilm",
+    "fun_fact_de": "Fritz Langs Stummfilm „Frau im Mond“ (1929) gilt als erster – der Countdown sollte die Spannung steigern.",
+    "difficulty": 3,
+    "tags": [
+      "Film",
+      "Raumfahrt",
+      "Countdown"
+    ],
+    "locales": null,
+    "source": "https://en.wikipedia.org/wiki/Woman_in_the_Moon"
+  },
+  {
+    "text_de": "Welche Romanheldin beginnt ihr Tagebuch mit einer langen Liste von Neujahrsvorsätzen, die sie prompt alle bricht?",
+    "answer_de": "Bridget Jones",
+    "fun_fact_de": "Jeden Eintrag beginnt sie mit einer Bilanz aus Gewicht, Zigaretten und Alkoholeinheiten.",
+    "difficulty": 2,
+    "tags": [
+      "Literatur",
+      "Film",
+      "Vorsätze"
+    ],
+    "locales": null,
+    "source": "https://en.wikipedia.org/wiki/Bridget_Jones%27s_Diary"
+  },
+  {
+    "text_de": "Welcher berühmte Bösewicht der Jugendliteratur hat an Silvester Geburtstag?",
+    "answer_de": "Lord Voldemort",
+    "fun_fact_de": "Tom Riddle kam am 31. Dezember 1926 in einem Londoner Waisenhaus zur Welt.",
+    "difficulty": 3,
+    "tags": [
+      "Literatur",
+      "Harry Potter"
+    ],
+    "locales": null,
+    "source": "https://en.wikipedia.org/wiki/Lord_Voldemort"
+  },
+  {
+    "text_de": "Wie heißt die Kampagne, die jedes Jahr dazu aufruft, den ganzen Januar vegan zu leben?",
+    "answer_de": "Veganuary",
+    "fun_fact_de": "Gestartet ist die britische Kampagne 2014 mit gerade einmal rund 3300 Teilnehmern.",
+    "difficulty": 1,
+    "tags": [
+      "Vorsätze",
+      "Essen"
+    ],
+    "locales": null,
+    "source": "https://en.wikipedia.org/wiki/Veganuary"
+  },
+  {
+    "text_de": "Welche Glocke läutet in London live im Fernsehen das neue Jahr ein?",
+    "answer_de": "Big Ben",
+    "fun_fact_de": "Big Ben ist nur die Glocke – der Turm heißt seit 2012 offiziell Elizabeth Tower.",
+    "difficulty": 1,
+    "tags": [
+      "Bräuche",
+      "England"
+    ],
+    "locales": null,
+    "source": "https://en.wikipedia.org/wiki/Big_Ben"
+  }
+]
