@@ -448,6 +448,56 @@ def neunziger():  # cassette tape (90er Jahre)
     return svg(defs, body)
 
 
+def silvester():  # two champagne flutes clinking under fireworks
+    # One flute drawn around its base (origin), placed twice with a tilt so the
+    # rims meet in the middle. Gradient and clip live in the flute's own space.
+    bowl = ('M -190 -1290 L 190 -1290 C 190 -960 150 -760 52 -672 '
+            'Q 0 -636 -52 -672 C -150 -760 -190 -960 -190 -1290 Z')
+
+    def flute(x, y, rot):
+        return f"""
+<g transform="translate({x} {y}) rotate({rot})">
+  <path d="M -220 0 Q -220 -56 -30 -104 L 30 -104 Q 220 -56 220 0 Z" fill="{WHITE}" {OUT}/>
+  <rect x="-26" y="-690" width="52" height="600" fill="{WHITE}" {THIN}/>
+  <g clip-path="url(#bowl)">
+    <rect x="-240" y="-1320" width="480" height="700" fill="{WHITE}"/>
+    <rect x="-240" y="-1080" width="480" height="460" fill="url(#g)"/>
+    <path d="M -240 -1080 Q 0 -1048 240 -1080" {DET}/>
+    <g fill="{WHITE}">
+      <circle cx="-30" cy="-840" r="18"/><circle cx="44" cy="-940" r="22"/>
+      <circle cx="-10" cy="-1010" r="14"/><circle cx="60" cy="-780" r="12"/>
+    </g>
+    <path d="M -142 -1250 C -144 -1050 -116 -880 -62 -760 C -94 -880 -110 -1050 -106 -1250 Z" fill="{WHITE}" opacity="0.9"/>
+  </g>
+  <path d="{bowl}" fill="none" {OUT}/>
+</g>"""
+
+    def burst(cx, cy, r0, r1, n, rot=0):
+        angles = [math.radians(rot + i * 360 / n) for i in range(n)]
+        rays = ' '.join(f'M {cx + r0 * math.cos(a):.0f} {cy + r0 * math.sin(a):.0f} '
+                        f'L {cx + r1 * math.cos(a):.0f} {cy + r1 * math.sin(a):.0f}' for a in angles)
+        tips = ''.join(f'<circle cx="{cx + (r1 + 46) * math.cos(a):.0f}" cy="{cy + (r1 + 46) * math.sin(a):.0f}" '
+                       f'r="22" fill="{(YEL, DEEP)[i % 2]}"/>' for i, a in enumerate(angles))
+        return (f'<path d="{rays}" fill="none" stroke="{INK}" stroke-width="58" stroke-linecap="round"/>'
+                f'<path d="{rays}" fill="none" stroke="{YEL}" stroke-width="26" stroke-linecap="round"/>'
+                f'<g {out(12)}>{tips}</g>')
+
+    body = f"""
+{burst(380, 430, 80, 220, 10, -90)}
+{burst(1650, 380, 64, 160, 8, -68)}
+<g fill="none" {out(26)}>
+  <path d="M 1024 470 L 1024 380"/>
+  <path d="M 946 492 L 900 416"/>
+  <path d="M 1102 492 L 1148 416"/>
+</g>
+{flute(566, 1840, 12)}
+{flute(1482, 1840, -12)}
+{sparkles([(250, 1120, 56), (1800, 1020, 50)], [(1290, 250, 16), (760, 230, 14), (1800, 1600, 14)])}"""
+    defs = (grad('g', -190, -1080, 190, -660)
+            + f'<clipPath id="bowl"><path d="{bowl}"/></clipPath>')
+    return svg(defs, body)
+
+
 # --------------------------------------------------------------------------
 # "How it works" steps (homepage)
 # --------------------------------------------------------------------------
@@ -521,6 +571,7 @@ ICONS = {
     'logik-mathe': logik_mathe,
     'weihnachten': weihnachten,
     '90er': neunziger,
+    'silvester': silvester,
 }
 
 if __name__ == '__main__':

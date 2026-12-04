@@ -61,7 +61,8 @@ const ICONS: Record<string, LucideIcon> = {
   weihnachten: TreePine,
   // Live since 2026-11-21 (30+ approved). Cassette drawn in build-category-icons.py.
   '90er': CassetteTape,
-  // Seasonal categories (Dec 2026). No illustration yet -> NO_ART.
+  // Seasonal categories (Dec 2026). Silvester's flutes are drawn in
+  // build-category-icons.py; the Rückblick has no illustration yet -> NO_ART.
   silvester: PartyPopper,
   'jahresrueckblick-2026': CalendarCheck,
 };
@@ -70,7 +71,7 @@ const ICONS: Record<string, LucideIcon> = {
 // fall back to CategoryTile's large Lucide glyph on the category tint instead
 // of pointing at a file that doesn't exist. Add a new category here until its
 // illustration is drawn.
-const NO_ART = new Set<string>(['silvester', 'jahresrueckblick-2026']);
+const NO_ART = new Set<string>(['jahresrueckblick-2026']);
 
 export const CATEGORY_SLUGS = Object.keys(ICONS);
 
@@ -123,6 +124,18 @@ const LOOK_OVERRIDES: Record<string, CategoryLook> = {
       dot(12, 74, '#fff', 2),
       dot(62, 86, 'var(--amber-500)'),
       'var(--pine)',
+    ].join(', '),
+    onDark: true,
+  },
+  // Night sky with a scatter of sparks.
+  silvester: {
+    tint: [
+      dot(16, 20, 'var(--yellow)'),
+      dot(84, 14, '#fff', 2),
+      dot(88, 70, 'var(--amber-400)'),
+      dot(10, 78, '#fff', 2),
+      dot(58, 90, 'var(--yellow)', 2),
+      'var(--night-700)',
     ].join(', '),
     onDark: true,
   },
