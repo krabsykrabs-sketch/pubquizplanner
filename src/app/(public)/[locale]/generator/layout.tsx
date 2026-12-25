@@ -13,10 +13,11 @@ import { socialImageMeta } from '@/lib/og';
 // canonical, Google files the locale variants under "duplicate without
 // user-selected canonical" and skips them.
 export async function generateMetadata({
-  params: { locale },
+  params,
 }: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
+  const { locale } = await params;
   const tGen = await getTranslations({ locale, namespace: 'generator' });
   const social = socialImageMeta(locale, `${tGen('title')} | PubQuizPlanner`);
   return {
@@ -39,13 +40,14 @@ export async function generateMetadata({
   };
 }
 
-export default function GeneratorLayout({
+export default async function GeneratorLayout({
   children,
-  params: { locale },
+  params,
 }: {
   children: React.ReactNode;
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }) {
+  const { locale } = await params;
   setRequestLocale(locale);
   return children;
 }

@@ -26,14 +26,14 @@ const h2Cls = 'font-display text-xl font-bold text-[var(--text-strong)]';
 const mutedCls = 'text-sm leading-relaxed text-[var(--text-muted)]';
 const bodyCls = 'text-sm leading-relaxed text-[var(--text-body)]';
 
-export function generateMetadata({ params }: { params: { locale: string } }): Metadata {
-  const locale = pageLocale(params.locale);
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const locale = pageLocale((await params).locale);
   const c = CREDITS[locale];
   return staticPageMetadata(locale, PATH, c.metaTitle, c.metaDescription);
 }
 
-export default function CreditsPage({ params }: { params: { locale: string } }) {
-  const locale = pageLocale(params.locale);
+export default async function CreditsPage({ params }: { params: Promise<{ locale: string }> }) {
+  const locale = pageLocale((await params).locale);
   setRequestLocale(locale);
   const c = CREDITS[locale];
 

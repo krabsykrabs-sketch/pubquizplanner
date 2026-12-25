@@ -9,9 +9,10 @@ const VALID_SRC = new Set<string>(Object.values(QR_SOURCES));
 
 // Landing point of the QR codes on slides and printouts: count the scan,
 // then forward to the homepage of that language.
-export async function GET(request: NextRequest, { params }: { params: { locale: string } }) {
-  const locale = (LOCALES as readonly string[]).includes(params.locale)
-    ? params.locale
+export async function GET(request: NextRequest, { params }: { params: Promise<{ locale: string }> }) {
+  const { locale: requested } = await params;
+  const locale = (LOCALES as readonly string[]).includes(requested)
+    ? requested
     : SOURCE_LOCALE;
   const src = request.nextUrl.searchParams.get('s') ?? '';
 

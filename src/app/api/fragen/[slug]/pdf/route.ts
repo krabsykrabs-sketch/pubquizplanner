@@ -22,8 +22,9 @@ export const dynamic = 'force-dynamic';
 // a page that isn't itself live.
 export async function GET(
   request: NextRequest,
-  { params: { slug } }: { params: { slug: string } }
+  { params }: { params: Promise<{ slug: string }> }
 ) {
+  const { slug } = await params;
   const localeParam = request.nextUrl.searchParams.get('locale');
   const locale = isLocale(localeParam) ? localeParam : SOURCE_LOCALE;
 

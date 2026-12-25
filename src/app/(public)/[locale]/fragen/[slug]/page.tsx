@@ -155,10 +155,11 @@ async function getAllActiveCategories(locale: string): Promise<CategoryWithCount
 }
 
 export async function generateMetadata({
-  params: { locale, slug },
+  params,
 }: {
-  params: { locale: string; slug: string };
+  params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
+  const { locale, slug } = await params;
   const [category, availableLocales] = await Promise.all([
     getCategoryWithCount(slug, locale),
     getCategoryLocales(slug),
@@ -196,10 +197,11 @@ export async function generateMetadata({
 }
 
 export default async function CategoryQuestionsPage({
-  params: { locale, slug },
+  params,
 }: {
-  params: { locale: string; slug: string };
+  params: Promise<{ locale: string; slug: string }>;
 }) {
+  const { locale, slug } = await params;
   setRequestLocale(locale);
   const category = await getCategoryWithCount(slug, locale);
   if (!category) notFound();

@@ -12,10 +12,11 @@ import { fontVariables } from '@/lib/fonts';
 import { JsonLd, organizationSchema, websiteSchema } from '@/lib/structured-data';
 
 export async function generateMetadata({
-  params: { locale },
+  params,
 }: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
+  const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'meta' });
   return {
     metadataBase: new URL('https://pubquizplanner.com'),
@@ -31,11 +32,12 @@ export async function generateMetadata({
 
 export default async function LocaleLayout({
   children,
-  params: { locale },
+  params,
 }: {
   children: React.ReactNode;
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }) {
+  const { locale } = await params;
   if (!isLocale(locale)) notFound();
 
   // The locale comes from the [locale] segment, never from next-intl's request

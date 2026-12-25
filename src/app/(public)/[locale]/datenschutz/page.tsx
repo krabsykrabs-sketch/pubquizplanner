@@ -8,14 +8,14 @@ import { BackHome, GermanBindingNote, OPERATOR, pageLocale, staticPageMetadata }
 // Each locale's page is its own canonical (the content is translated).
 const PATH = '/datenschutz';
 
-export function generateMetadata({ params }: { params: { locale: string } }): Metadata {
-  const locale = pageLocale(params.locale);
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const locale = pageLocale((await params).locale);
   const c = DATENSCHUTZ[locale];
   return staticPageMetadata(locale, PATH, c.metaTitle, c.metaDescription);
 }
 
-export default function DatenschutzPage({ params }: { params: { locale: string } }) {
-  const locale = pageLocale(params.locale);
+export default async function DatenschutzPage({ params }: { params: Promise<{ locale: string }> }) {
+  const locale = pageLocale((await params).locale);
   setRequestLocale(locale);
   const c = DATENSCHUTZ[locale];
 

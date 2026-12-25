@@ -112,10 +112,11 @@ async function getSampleQuestions(
 }
 
 export async function generateMetadata({
-  params: { locale },
+  params,
 }: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
+  const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'fragen' });
   const categories = await getActiveCategories(locale);
   const totalCount = categories.reduce((sum, c) => sum + c.count, 0);
@@ -147,10 +148,11 @@ export async function generateMetadata({
 }
 
 export default async function FragenIndexPage({
-  params: { locale },
+  params,
 }: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }) {
+  const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'fragen' });
   const categories = await getActiveCategories(locale);

@@ -24,10 +24,11 @@ import type { CategoryChip, SampleQuestion } from '@/components/landing/types';
 import { socialImageMeta } from '@/lib/og';
 
 export async function generateMetadata({
-  params: { locale },
+  params,
 }: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
+  const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'meta' });
   const social = socialImageMeta(locale, t('title'));
   return {
@@ -110,10 +111,11 @@ async function getLandingData(locale: string) {
 }
 
 export default async function LandingPage({
-  params: { locale },
+  params,
 }: {
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }) {
+  const { locale } = await params;
   setRequestLocale(locale);
   let displayCount = 1250;
   let categories: CategoryChip[] = [];

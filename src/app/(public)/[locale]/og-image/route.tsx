@@ -61,8 +61,8 @@ function Mark({ size: s }: { size: number }) {
   );
 }
 
-export async function GET(_req: Request, { params }: { params: { locale: string } }) {
-  const locale = localeOf(params);
+export async function GET(_req: Request, { params }: { params: Promise<{ locale: string }> }) {
+  const locale = localeOf(await params);
   const tagline = TAGLINES[locale] ?? TAGLINES[SOURCE_LOCALE];
   const t = await getTranslations({ locale, namespace: 'meta' });
   return new ImageResponse(
