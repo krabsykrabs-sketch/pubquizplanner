@@ -23,7 +23,11 @@ export default function AdminLoginPage() {
     if (res.ok) {
       router.push('/admin');
     } else {
-      setError('Falsches Passwort');
+      setError(
+        res.status === 429
+          ? 'Zu viele Versuche. Bitte in 15 Minuten noch einmal probieren.'
+          : 'Falsches Passwort'
+      );
     }
     setLoading(false);
   };

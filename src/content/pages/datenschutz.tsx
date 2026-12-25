@@ -71,6 +71,12 @@ export const DATENSCHUTZ: Record<Locale, DatenschutzCopy> = {
               Es werden dabei keine Informationen über Sie als Besucher gespeichert.
             </p>
             <p>
+              Damit Ihr Quiz beim Neuladen oder Schließen der Seite nicht verloren geht, wird es
+              bis zu sieben Tage im lokalen Speicher (localStorage) Ihres Browsers abgelegt. Es
+              wird nicht an uns übertragen. Über „Neues Quiz starten“ im Generator oder in den
+              Einstellungen Ihres Browsers können Sie es jederzeit löschen.
+            </p>
+            <p>
               Zur Verbesserung des Angebots erheben wir selbst gehostete, anonyme
               Nutzungsstatistiken (aufgerufene Seiten, Referrer, Anzahl erstellter Quizze und
               Downloads, die Nutzung des Quiz-Generators – z. B. welcher Schritt erreicht wurde und
@@ -191,6 +197,13 @@ export const DATENSCHUTZ: Record<Locale, DatenschutzCopy> = {
               Quizzen genereren op deze website gebeurt zonder registratie en zonder opslag van
               gebruikersgegevens. De gekozen vragen worden rechtstreeks uit een database opgehaald.
               Daarbij wordt geen informatie over u als bezoeker opgeslagen.
+            </p>
+            <p>
+              Om te voorkomen dat uw quiz verloren gaat bij het vernieuwen of sluiten van de
+              pagina, wordt deze maximaal zeven dagen bewaard in de lokale opslag (localStorage)
+              van uw browser. De quiz wordt niet naar ons verzonden. U kunt de quiz op elk moment
+              verwijderen via ‘Nieuwe quiz starten’ in de generator of via de instellingen van uw
+              browser.
             </p>
             <p>
               Om ons aanbod te verbeteren, verzamelen wij zelf gehoste, anonieme
@@ -318,6 +331,12 @@ export const DATENSCHUTZ: Record<Locale, DatenschutzCopy> = {
               zapisywane żadne informacje o Państwu jako odwiedzających.
             </p>
             <p>
+              Aby quiz nie przepadł po odświeżeniu lub zamknięciu strony, jest on przechowywany
+              przez maksymalnie siedem dni w pamięci lokalnej (localStorage) Państwa przeglądarki.
+              Nie jest do nas przesyłany. Można go w każdej chwili usunąć przyciskiem „Zacznij
+              nowy quiz” w generatorze lub w ustawieniach przeglądarki.
+            </p>
+            <p>
               Aby ulepszać nasz serwis, zbieramy anonimowe statystyki użytkowania na własnym
               serwerze (odwiedzane strony, strona odsyłająca, liczba utworzonych quizów i pobrań,
               korzystanie z generatora quizów – np. do którego kroku doszło i jak długo strona była
@@ -441,6 +460,12 @@ export const DATENSCHUTZ: Record<Locale, DatenschutzCopy> = {
               besökare lagras.
             </p>
             <p>
+              För att ditt quiz inte ska gå förlorat när sidan laddas om eller stängs sparas det i
+              upp till sju dagar i webbläsarens lokala lagring (localStorage). Det överförs inte
+              till oss. Du kan när som helst radera det via ”Starta ett nytt quiz” i generatorn
+              eller i webbläsarens inställningar.
+            </p>
+            <p>
               För att förbättra tjänsten samlar vi in anonym användningsstatistik på vår egen
               server (besökta sidor, hänvisande webbplats, antal skapade quiz och nedladdningar,
               användningen av quizgeneratorn – t.ex. vilket steg som nåddes och hur länge sidan var
@@ -559,6 +584,13 @@ export const DATENSCHUTZ: Record<Locale, DatenschutzCopy> = {
               données d’utilisateur. Les questions choisies sont récupérées directement dans une
               base de données. Aucune information vous concernant en tant que visiteur n’est
               enregistrée.
+            </p>
+            <p>
+              Afin que votre quiz ne soit pas perdu lorsque la page est rechargée ou fermée, il
+              est conservé pendant sept jours au maximum dans le stockage local (localStorage) de
+              votre navigateur. Il ne nous est pas transmis. Vous pouvez le supprimer à tout
+              moment avec « Commencer un nouveau quiz » dans le générateur ou dans les paramètres
+              de votre navigateur.
             </p>
             <p>
               Afin d’améliorer notre service, nous collectons des statistiques d’utilisation
@@ -688,6 +720,12 @@ export const DATENSCHUTZ: Record<Locale, DatenschutzCopy> = {
               datos. No se almacena ninguna información sobre usted como visitante.
             </p>
             <p>
+              Para que su quiz no se pierda al recargar o cerrar la página, se guarda durante un
+              máximo de siete días en el almacenamiento local (localStorage) de su navegador. No
+              se nos transmite. Puede borrarlo en cualquier momento con «Empezar un quiz nuevo» en
+              el generador o en los ajustes de su navegador.
+            </p>
+            <p>
               Para mejorar nuestro servicio, recogemos estadísticas de uso anónimas en servidor
               propio (páginas visitadas, sitio de referencia, número de quizzes creados y de
               descargas, el uso del generador de quizzes —p. ej., qué paso se alcanzó y cuánto
@@ -811,6 +849,12 @@ export const DATENSCHUTZ: Record<Locale, DatenschutzCopy> = {
               A geração de quizzes neste site é feita sem registo e sem armazenamento de dados de
               utilizadores. As perguntas escolhidas são obtidas diretamente de uma base de dados.
               Não é armazenada qualquer informação sobre si enquanto visitante.
+            </p>
+            <p>
+              Para que o seu quiz não se perca ao recarregar ou fechar a página, é guardado
+              durante um máximo de sete dias no armazenamento local (localStorage) do seu
+              navegador. Não nos é transmitido. Pode apagá-lo a qualquer momento através de
+              «Começar um novo quiz» no gerador ou nas definições do seu navegador.
             </p>
             <p>
               Para melhorar o nosso serviço, recolhemos estatísticas de utilização anónimas,

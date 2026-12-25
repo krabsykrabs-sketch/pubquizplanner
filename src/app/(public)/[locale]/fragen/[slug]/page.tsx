@@ -6,7 +6,11 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ArrowLeft, ArrowRight, Zap } from 'lucide-react';
 import { query, queryOne } from '@/lib/db';
 import { getCategoryIntro } from '@/lib/category-intros';
-import { inSourceLocale } from '@/lib/question-visibility';
+import {
+  inSourceLocale,
+  PUBLIC_QUESTION_DE,
+  PUBLIC_QUESTION_TRANSLATED,
+} from '@/lib/question-visibility';
 import { categoryPhraseParams } from '@/lib/category-seo';
 import { seasonalStrings } from '@/lib/seasonal-strings';
 import Button from '@/components/ds/Button';
@@ -26,7 +30,7 @@ import {
   questionsSegment,
   localizedCategorySlug,
 } from '@/config/slugs';
-import type { Category, Question } from '@/types/quiz';
+import type { Category, PublicQuestion } from '@/types/quiz';
 import {
   BASE_URL,
   JsonLd,
@@ -77,17 +81,17 @@ async function getCategoryWithCount(
   );
 }
 
-async function getQuestions(categoryId: number, locale: string): Promise<Question[]> {
+async function getQuestions(categoryId: number, locale: string): Promise<PublicQuestion[]> {
   if (locale === SOURCE_LOCALE) {
-    return query<Question>(
-      `SELECT q.* FROM questions q
+    return query<PublicQuestion>(
+      `SELECT ${PUBLIC_QUESTION_DE} FROM questions q
        WHERE q.category_id = $1 AND q.status = 'approved' AND ${inSourceLocale()}
        ORDER BY q.id ASC`,
       [categoryId]
     );
   }
-  return query<Question>(
-    `SELECT q.*, t.text AS text_de, t.answer AS answer_de, t.fun_fact AS fun_fact_de
+  return query<PublicQuestion>(
+    `SELECT ${PUBLIC_QUESTION_TRANSLATED}
      FROM questions q
      JOIN question_translations t ON t.question_id = q.id
        AND t.locale = $2 AND t.status IN ('machine', 'reviewed')

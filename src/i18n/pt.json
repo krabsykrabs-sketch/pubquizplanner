@@ -145,11 +145,17 @@
     "purpose_work": "Empresa / equipa",
     "purpose_pub": "Bar / associação",
     "purpose_private": "Privado / família",
-    "purposeThanks": "Obrigado pela tua resposta!"
+    "purposeThanks": "Obrigado pela tua resposta!",
+    "restored": "O teu último quiz está de volta.",
+    "startNew": "Começar um novo quiz",
+    "downloadError": "O download falhou. Tenta novamente.",
+    "loadError": "Não foi possível carregar as perguntas.",
+    "retry": "Tentar novamente",
+    "metaDescription": "Cria o teu próprio quiz em poucos minutos: escolhe categorias, troca perguntas e descarrega a apresentação e a folha de respostas. Grátis e sem registo."
   },
   "fragen": {
     "indexTitle": "Perguntas de quiz com respostas – grátis",
-    "indexMetaTitle": "Perguntas de quiz com respostas – grátis | Quiz de bar | PubQuizPlanner",
+    "indexMetaTitle": "Perguntas de quiz com respostas – grátis | Quiz de bar",
     "indexMetaDescription": "Mais de {count, number} perguntas de quiz grátis com respostas em {categoryCount, plural, one {# categoria} other {# categorias}} — música, geografia, cultura geral e mais. Escolhidas a dedo para o teu quiz de bar.",
     "indexIntro1": "Estás a planear um quiz de bar e procuras boas perguntas? Vieste ao sítio certo: o PubQuizPlanner reúne mais de {count, number} perguntas de quiz de bar grátis com respostas — escolhidas a dedo e feitas para noites de quiz a sério. Cada pergunta é verificada pela redação, e muitas trazem uma curiosidade que podes contar como apresentador depois de dares a resposta.",
     "indexIntro2": "A coleção cobre {categoryCount, plural, one {# categoria} other {# categorias}} — de cultura geral a história, geografia e ciência, passando por cinema, música e cultura pop. Cada categoria mostra o número atual de perguntas disponíveis, e a coleção continua a crescer. Quer estejas a montar um quiz de bar completo para o teu bar habitual, a planear uma noite de quiz com amigos ou colegas ou simplesmente à procura de inspiração: podes explorar livremente todas as perguntas e respostas e usá-las no teu próprio quiz.",
@@ -164,7 +170,7 @@
     "countLine": "{count, plural, one {# pergunta} other {# perguntas}} em {categoryCount, plural, one {# categoria} other {# categorias}}",
     "questionsLabel": "{count, plural, one {# pergunta} other {# perguntas}}",
     "categoryTitle": "Perguntas de quiz {topic}",
-    "categoryMetaTitle": "{count, number} perguntas de quiz {topic} com respostas | PubQuizPlanner",
+    "categoryMetaTitle": "{count, number} perguntas de quiz {topic} com respostas",
     "categoryMetaDescription": "{count, number} perguntas de quiz {topic}, grátis e com respostas — escolhidas a dedo para o teu quiz de bar. Com curiosidades.",
     "categoryFallbackIntro": "Descobre {count, number} perguntas de quiz {topic} para a tua próxima noite de quiz. Com respostas e curiosidades.",
     "questionsAvailable": "{count, plural, one {# pergunta disponível} other {# perguntas disponíveis}}",

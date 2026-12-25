@@ -1,19 +1,16 @@
 'use client';
 
 import { Suspense, useEffect, useRef, useState } from 'react';
-import { Dices } from 'lucide-react';
+import { Dices, RotateCcw } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
-import type { Category, QuizConfig, QuizQuestion } from '@/types/quiz';
+import type { Category, QuizConfig } from '@/types/quiz';
+import Button from '@/components/ds/Button';
 import { DEFAULT_QUIZ_MODE } from '@/lib/quiz-modes';
 import StepBuild, { makeRound } from '@/components/quiz-builder/StepBuild';
 import StepDownload from '@/components/quiz-builder/StepDownload';
 import { trackGenerator } from '@/lib/generator-track';
-
-interface RoundQuestions {
-  questions: QuizQuestion[];
-  expanded: boolean;
-}
+import { clearQuiz, loadQuiz, saveQuiz, type RoundQuestions } from '@/lib/saved-quiz';
 
 const DEFAULT_ROUNDS = 5;
 // "Überrasch mich": a small, snappy quiz from randomly picked real
@@ -44,7 +41,11 @@ function GeneratorFlow() {
   // comes from that one category (questions never repeat across rounds).
   const quickCat = params.get('cat');
   const [step, setStep] = useState(1);
-  const [quickReady, setQuickReady] = useState(!quick);
+  // False until we know what to show: a saved quiz, a quick quiz or a new one.
+  const [ready, setReady] = useState(false);
+  const [restored, setRestored] = useState(false);
+  // Bumped by "start a new quiz" to remount StepBuild with fresh questions.
+  const [quizKey, setQuizKey] = useState(0);
   const [config, setConfig] = useState<QuizConfig>(() => makeConfig(locale));
   const [roundsData, setRoundsData] = useState<RoundQuestions[]>([]);
 
@@ -83,7 +84,16 @@ function GeneratorFlow() {
   };
 
   useEffect(() => {
-    if (!quick) return;
+    if (!quick) {
+      const saved = loadQuiz(locale);
+      if (saved) {
+        setConfig(saved.config);
+        setRoundsData(saved.rounds);
+        setRestored(true);
+      }
+      setReady(true);
+      return;
+    }
     fetch(`/api/questions/categories?locale=${locale}`)
       .then((res) => res.json())
       .then((cats: Category[]) => {
@@ -104,10 +114,26 @@ function GeneratorFlow() {
             questionsPerRound: QUICK_QUESTIONS_PER_ROUND,
           })),
         }));
-        setQuickReady(true);
+        setReady(true);
+        // Drop ?quick=1: a click on a quick-quiz link always means a new quiz,
+        // but reloading this page should bring back the one already on screen.
+        window.history.replaceState(null, '', window.location.pathname);
       })
-      .catch(() => setQuickReady(true)); // fall back to default rounds
+      .catch(() => setReady(true)); // fall back to default rounds
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (ready) saveQuiz(config, roundsData);
+  }, [ready, config, roundsData]);
+
+  const startNew = () => {
+    clearQuiz();
+    setConfig(makeConfig(locale));
+    setRoundsData([]);
+    setRestored(false);
+    setStep(1);
+    setQuizKey((k) => k + 1);
+  };
 
   const stepLabels = [t('step1'), t('step2')];
   const hasQuiz = roundsData.length > 0 && roundsData.some((r) => r.questions.length > 0);
@@ -165,14 +191,28 @@ function GeneratorFlow() {
       </div>
 
       {/* Steps */}
-      {!quickReady && (
+      {ready && restored && (
+        <div className="mx-auto mb-6 flex max-w-3xl flex-wrap items-center justify-between gap-3 rounded-ds-lg border border-[var(--border-subtle)] bg-[var(--surface-card)] px-4 py-3">
+          <p className="m-0 text-sm text-[var(--text-body)]">{t('restored')}</p>
+          <Button
+            size="sm"
+            variant="secondary"
+            onClick={startNew}
+            iconLeft={<RotateCcw className="h-4 w-4" aria-hidden />}
+          >
+            {t('startNew')}
+          </Button>
+        </div>
+      )}
+      {!ready && (
         <div className="py-20 text-center">
           <Dices className="mx-auto mb-4 h-10 w-10 animate-pulse text-[var(--accent)]" aria-hidden />
           <p className="text-[var(--text-muted)]">{t('loading')}</p>
         </div>
       )}
-      {quickReady && step === 1 && (
+      {ready && step === 1 && (
         <StepBuild
+          key={quizKey}
           config={config}
           onChange={setConfig}
           roundsData={roundsData}
@@ -180,7 +220,7 @@ function GeneratorFlow() {
           onNext={() => setStep(2)}
         />
       )}
-      {quickReady && step === 2 && (
+      {ready && step === 2 && (
         <StepDownload
           config={config}
           onChange={setConfig}

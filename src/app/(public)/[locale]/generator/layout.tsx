@@ -18,18 +18,17 @@ export async function generateMetadata({
   params: { locale: string };
 }): Promise<Metadata> {
   const tGen = await getTranslations({ locale, namespace: 'generator' });
-  const tMeta = await getTranslations({ locale, namespace: 'meta' });
   const social = socialImageMeta(locale, `${tGen('title')} | PubQuizPlanner`);
   return {
     title: `${tGen('title')} | PubQuizPlanner`,
-    description: tMeta('description'),
+    description: tGen('metaDescription'),
     alternates: {
       canonical: `/${locale}/generator`,
       languages: localeAlternates('/generator'),
     },
     openGraph: {
       title: `${tGen('title')} | PubQuizPlanner`,
-      description: tMeta('description'),
+      description: tGen('metaDescription'),
       url: `/${locale}/generator`,
       siteName: 'PubQuizPlanner',
       locale: OG_LOCALE[locale as Locale] ?? OG_LOCALE[SOURCE_LOCALE],

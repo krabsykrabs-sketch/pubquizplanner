@@ -1,3 +1,5 @@
+import { SLIDE_FONT_FACES } from './slide-fonts-data';
+
 // Design tokens for the HTML slide presentation.
 //
 // The slide markup and layout live in presentation-builder.ts; everything
@@ -8,11 +10,9 @@
 
 export interface SlideTheme {
   name: string;
-  // A single Google Fonts (or other) stylesheet URL, imported at the top of the
-  // slide CSS. Must be self-contained; the deck has to work offline once opened,
-  // but the font import is the one allowed remote fetch (falls back to the
-  // generic families below if the network is unavailable).
-  fontImportUrl: string;
+  // Families must be embedded (scripts/build-slide-fonts.py) or generic: the
+  // deck works offline and never contacts a font server — the Datenschutz page
+  // promises that no third-party fonts are loaded.
   fontDisplay: string; // headings
   fontBody: string; // body copy
   fontMono: string; // meta / counters / timer
@@ -48,8 +48,6 @@ export interface SlideTheme {
 // Bricolage Grotesque (display) / Instrument Sans (body) / DM Mono (numbers).
 export const defaultSlideTheme: SlideTheme = {
   name: 'tageslicht-navy',
-  fontImportUrl:
-    'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap',
   fontDisplay: "'Bricolage Grotesque', system-ui, sans-serif",
   fontBody: "'Instrument Sans', system-ui, sans-serif",
   fontMono: "'DM Mono', ui-monospace, monospace",
@@ -78,13 +76,11 @@ export const defaultSlideTheme: SlideTheme = {
   colorNeutralChip: '#C9CCD6',
 };
 
-// Renders the font import + the :root custom-property block for a theme. The
+// Renders the :root custom-property block for a theme. The
 // slide CSS references these via var(--slide-*), so swapping the theme reskins
 // the whole deck.
 export function renderThemeCss(theme: SlideTheme): string {
-  return `@import url('${theme.fontImportUrl}');
-
-:root {
+  return `:root {
   --slide-font-display: ${theme.fontDisplay};
   --slide-font-body: ${theme.fontBody};
   --slide-font-mono: ${theme.fontMono};
@@ -110,4 +106,22 @@ export function renderThemeCss(theme: SlideTheme): string {
   --pill-bg: ${theme.colorPillBg};
   --chip-neutral: ${theme.colorNeutralChip};
 }`;
+}
+
+// Embedded @font-face rules. The Latin-Extended files (Polish, some names) add
+// ~80 KB, so they are only included when the deck's text needs them.
+export function renderFontCss(deckText: string): string {
+  const needsExt = /[\u0100-\u02ff\u1e00-\u1eff]/.test(deckText);
+  return SLIDE_FONT_FACES.filter((f) => f.subset === 'latin' || needsExt)
+    .map(
+      (f) => `@font-face {
+  font-family: '${f.family}';
+  font-style: normal;
+  font-weight: ${f.weight};
+  font-display: block;
+  src: url(data:font/woff2;base64,${f.data}) format('woff2');
+  unicode-range: ${f.unicodeRange};
+}`
+    )
+    .join('\n');
 }

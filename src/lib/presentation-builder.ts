@@ -1,15 +1,32 @@
+import { readFileSync } from 'fs';
+import path from 'path';
 import { countLabel, formatQuizDate, getOutputStrings } from './output-strings';
 import { getQuizMode } from './quiz-modes';
 import { SOURCE_LOCALE } from '@/config/locales';
-import { defaultSlideTheme, renderThemeCss, type SlideTheme } from './slide-theme';
+import { defaultSlideTheme, renderFontCss, renderThemeCss, type SlideTheme } from './slide-theme';
 import { CATEGORY_BACKGROUNDS } from './category-backgrounds';
 import { FESTIVE_SLUG, fairyLights } from './festive';
 import { qrSvg, qrTargetUrl, QR_SOURCES } from './qr';
 import type { AssembledQuiz } from '@/types/quiz';
 
 // The generated deck is a standalone HTML file that may be opened offline or
-// on another machine, so background images need an absolute URL.
+// on another machine (a pub, a classroom), so the category pictures are embedded
+// as data URIs. The live URL is only the fallback if a file can't be read.
 const BASE_URL = 'https://pubquizplanner.com';
+const artCache = new Map<string, string>();
+
+function artUrl(publicPath: string): string {
+  const cached = artCache.get(publicPath);
+  if (cached) return cached;
+  try {
+    const svg = readFileSync(path.join(process.cwd(), 'public', publicPath));
+    const uri = `data:image/svg+xml;base64,${svg.toString('base64')}`;
+    artCache.set(publicPath, uri);
+    return uri;
+  } catch {
+    return `${BASE_URL}${publicPath}`;
+  }
+}
 
 // The brand mark (a ticked answer box, tilted like a sticker) as an inline
 // SVG — no emoji, no external asset, works offline. Yellow box, ink tick.
@@ -179,6 +196,7 @@ export function buildPresentation(
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${escapeHtml(config.title)}</title>
 <style>
+${renderFontCss(slides.join(''))}
 ${renderThemeCss(theme)}
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -211,7 +229,7 @@ body {
 }
 
 /* Category background artwork (see src/lib/category-backgrounds.ts) */
-${renderCategoryBackgroundCss()}
+${renderCategoryBackgroundCss(new Set(rounds.map((r) => r.config.categorySlug)))}
 
 /* Festive slides (see src/lib/festive.ts): pine green, a speckle of snow and
    a string of fairy lights along the top. Both layers sit behind the content. */
@@ -766,26 +784,27 @@ function categoryClass(slug: string): string {
   return `cat-${slug}`;
 }
 
-// Emits the CSS rules per registered category artwork. The art is the square,
+// Emits the CSS rules for the artwork of the categories this deck uses. The art is the square,
 // transparent subject illustration; each rule stacks three layers on the navy
 // slide: a veil (top), the illustration, and a soft glow behind it.
 // - Round intros: big subject right-of-center, a bottom veil keeps the
 //   low-left category lockup legible.
 // - Question/answer slides: the subject stands to the right of the quiz-card.
-function renderCategoryBackgroundCss(): string {
+function renderCategoryBackgroundCss(slugs: Set<string>): string {
   return Object.entries(CATEGORY_BACKGROUNDS)
-    .filter((entry): entry is [string, string] => Boolean(entry[1]))
-    .map(([slug, path]) => {
+    .filter((entry): entry is [string, string] => Boolean(entry[1]) && slugs.has(entry[0]))
+    .map(([slug, artPath]) => {
       // The bottom veil takes the slide's own colour (pine on festive slides).
       const veil = slug === FESTIVE_SLUG ? '10,46,38' : '20,27,46';
-      return `.slide.round-title.cat-${slug} {
-  background-image: linear-gradient(180deg, rgba(${veil},0) 62%, rgba(${veil},0.55) 100%), url('${BASE_URL}${path}'), radial-gradient(circle at 76% 40%, rgba(255,207,74,0.22), transparent 40%);
+      return `.slide.cat-${slug} { --art: url('${artUrl(artPath)}'); }
+.slide.round-title.cat-${slug} {
+  background-image: linear-gradient(180deg, rgba(${veil},0) 62%, rgba(${veil},0.55) 100%), var(--art), radial-gradient(circle at 76% 40%, rgba(255,207,74,0.22), transparent 40%);
   background-size: cover, auto 70%, cover;
   background-position: center, 92% 30%, center;
   background-repeat: no-repeat;
 }
 .slide.question.cat-${slug}, .slide.answer.cat-${slug} {
-  background-image: url('${BASE_URL}${path}'), radial-gradient(circle at 82% 56%, rgba(255,207,74,0.18), transparent 34%);
+  background-image: var(--art), radial-gradient(circle at 82% 56%, rgba(255,207,74,0.18), transparent 34%);
   background-size: auto 58%, cover;
   background-position: 96% 60%, center;
   background-repeat: no-repeat;

@@ -25,15 +25,11 @@ import {
   labelColon,
   pluralNoun,
 } from '@/lib/output-strings';
-import type { QuizConfig, QuizQuestion } from '@/types/quiz';
+import type { RoundQuestions } from '@/lib/saved-quiz';
+import type { QuizConfig } from '@/types/quiz';
 import ModeSelector from './ModeSelector';
 import PurposePoll from './PurposePoll';
 import TimerSelector from './TimerSelector';
-
-interface RoundQuestions {
-  questions: QuizQuestion[];
-  expanded: boolean;
-}
 
 interface Props {
   config: QuizConfig;
@@ -50,6 +46,7 @@ export default function StepDownload({ config, onChange, roundsData, onBack }: P
   const [generatingPres, setGeneratingPres] = useState(false);
   const [generatingPdf, setGeneratingPdf] = useState(false);
   const [generatingCheat, setGeneratingCheat] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   const download = async (
     endpoint: string,
@@ -58,6 +55,8 @@ export default function StepDownload({ config, onChange, roundsData, onBack }: P
     format: DownloadFormat
   ) => {
     setGenerating(true);
+    setFailed(false);
+    let status = 0; // 0 = network error
     trackGenerator('download_click', { format });
     try {
       const res = await fetch(endpoint, {
@@ -74,7 +73,11 @@ export default function StepDownload({ config, onChange, roundsData, onBack }: P
           })),
         }),
       });
-      if (!res.ok) trackGenerator('download_error', { format, status: res.status });
+      if (!res.ok) {
+        // Never save the server's error page as if it were the file.
+        status = res.status;
+        throw new Error(`${endpoint}: ${res.status}`);
+      }
       const blob = await res.blob();
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -89,7 +92,8 @@ export default function StepDownload({ config, onChange, roundsData, onBack }: P
       URL.revokeObjectURL(url);
     } catch (err) {
       console.error(err);
-      trackGenerator('download_error', { format, status: 0 });
+      setFailed(true);
+      trackGenerator('download_error', { format, status });
     }
     setGenerating(false);
   };
@@ -222,6 +226,11 @@ export default function StepDownload({ config, onChange, roundsData, onBack }: P
 
       {/* Download buttons */}
       <div className="space-y-4">
+        {failed && (
+          <p role="alert" className="m-0 text-center text-sm font-medium text-[var(--danger)]">
+            {t('downloadError')}
+          </p>
+        )}
         {outputs.presentation && (
           <Button
             size="lg"

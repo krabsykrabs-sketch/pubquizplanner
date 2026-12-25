@@ -4,6 +4,9 @@ const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // next/image is not used anywhere. This also takes the public /_next/image
+  // optimizer endpoint offline (recurring critical advisories, 2026).
+  images: { unoptimized: true },
   async redirects() {
     return [
       {

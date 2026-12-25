@@ -8,9 +8,8 @@
 // presentation-builder.ts.
 //
 // Path convention: an absolute path under /public. presentation-builder.ts
-// prefixes it with the site's BASE_URL, because the generated slide deck is a
-// standalone HTML file that may be opened offline / on another machine — it
-// can't rely on a relative path resolving.
+// embeds the file into the deck as a data URI, because the deck is a standalone
+// HTML file that has to work offline.
 //
 // NB: public/categories/<slug>/projector.png and background.png are the
 // previous design's pre-composed dark backgrounds. Nothing in the app uses

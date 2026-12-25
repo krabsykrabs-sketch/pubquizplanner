@@ -3,7 +3,13 @@ import { NextResponse } from 'next/server';
 const COOKIE_NAME = 'admin_token';
 const MAX_AGE = 60 * 60 * 24; // 24 hours
 
-export function generateToken(password: string): string {
+function sessionToken(password: string): string {
+  // Mix in a value only the server knows, so that the cookie can't be used to
+  // guess the password past the login route's attempt limit.
+  return generateToken(`${password}|${process.env.DATABASE_URL ?? ''}`);
+}
+
+function generateToken(password: string): string {
   // Simple hash: we XOR-fold a basic hash of the password into a hex string.
   // For edge runtime compatibility we avoid Node crypto and use Web Crypto approach.
   // Since we just need a deterministic token from the password, we use a simple
@@ -26,7 +32,7 @@ export function verifyToken(token: string): boolean {
   const password = process.env.ADMIN_PASSWORD;
   if (!password || !token) return false;
 
-  const expected = generateToken(password);
+  const expected = sessionToken(password);
   if (expected.length !== token.length) return false;
 
   // Constant-time comparison
@@ -41,7 +47,7 @@ export function setAdminCookie(response: NextResponse): NextResponse {
   const password = process.env.ADMIN_PASSWORD;
   if (!password) return response;
 
-  response.cookies.set(COOKIE_NAME, generateToken(password), {
+  response.cookies.set(COOKIE_NAME, sessionToken(password), {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
     sameSite: 'lax',

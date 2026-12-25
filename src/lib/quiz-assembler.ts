@@ -1,7 +1,11 @@
 import { query } from './db';
-import type { Question } from '@/types/quiz';
+import type { PublicQuestion } from '@/types/quiz';
 import { SOURCE_LOCALE } from '@/config/locales';
-import { inSourceLocale } from './question-visibility';
+import {
+  inSourceLocale,
+  PUBLIC_QUESTION_DE,
+  PUBLIC_QUESTION_TRANSLATED,
+} from './question-visibility';
 
 // German serves the source columns directly. For other locales the translated
 // content is aliased onto the *_de fields so all downstream code stays
@@ -13,14 +17,14 @@ export async function fetchQuestionsForRound(
   count: number,
   excludeIds: number[],
   locale: string = SOURCE_LOCALE
-): Promise<Question[]> {
+): Promise<PublicQuestion[]> {
   const translated = locale !== SOURCE_LOCALE;
   const conditions: string[] = [`q.status = 'approved'`];
   const params: unknown[] = [count];
   let paramIndex = 2;
 
   let joinClause = '';
-  let selectClause = 'q.*';
+  let selectClause = PUBLIC_QUESTION_DE;
   if (!translated) {
     // Per-question allow-list; other locales filter via the translation join.
     conditions.push(inSourceLocale());
@@ -29,8 +33,7 @@ export async function fetchQuestionsForRound(
     joinClause = `JOIN question_translations t
       ON t.question_id = q.id AND t.locale = $${paramIndex++} AND t.status IN ('machine', 'reviewed')`;
     params.push(locale);
-    // Aliases after q.* override the source columns in the result object.
-    selectClause = 'q.*, t.text AS text_de, t.answer AS answer_de, t.fun_fact AS fun_fact_de';
+    selectClause = PUBLIC_QUESTION_TRANSLATED;
   }
 
   if (categoryId > 0) {
@@ -44,7 +47,7 @@ export async function fetchQuestionsForRound(
     params.push(...excludeIds);
   }
 
-  const rows = await query<Question>(
+  const rows = await query<PublicQuestion>(
     `SELECT ${selectClause} FROM questions q
      ${joinClause}
      WHERE ${conditions.join(' AND ')}
@@ -87,7 +90,7 @@ export async function fetchSwapQuestion(
   categoryId: number,
   excludeIds: number[],
   locale?: string
-): Promise<Question | null> {
+): Promise<PublicQuestion | null> {
   const questions = await fetchQuestionsForRound(categoryId, 1, excludeIds, locale);
   return questions[0] || null;
 }

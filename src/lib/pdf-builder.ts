@@ -34,136 +34,132 @@ function drawQrInvite(
   doc.setTextColor(0, 0, 0);
 }
 
+/** Sets the largest font size (<= `size`) at which `text` fits into `maxWidth`. */
+function fitFontSize(doc: jsPDF, text: string, size: number, maxWidth: number): void {
+  doc.setFontSize(size);
+  const width = doc.getTextWidth(text);
+  if (width > maxWidth) doc.setFontSize((size * maxWidth) / width);
+}
+
+// Two rounds side by side: four rounds of ten questions fit on one page and
+// the maximum of eight on two, i.e. one double-sided sheet per team.
 export function buildAnswerSheet(quiz: AssembledQuiz): Buffer {
   const locale = quiz.config.locale;
   const s = getOutputStrings(locale);
   const pdf = renderPdf(locale, { unit: 'mm', format: 'a4' }, (doc, FONT) => {
     const pageWidth = doc.internal.pageSize.getWidth();
-    const margin = 20;
-    const contentWidth = pageWidth - margin * 2;
-    let y = margin;
+    const pageHeight = doc.internal.pageSize.getHeight();
+    const margin = 18;
+    const right = pageWidth - margin;
+    const columnGap = 10;
+    const columnWidth = (right - margin - columnGap) / 2;
+    const headerHeight = 15; // round name down to the first answer line
+    const lineHeight = 8;
+    const blockGap = 5;
+    // The QR invite and the footer sit below this line on the last page.
+    const bottom = pageHeight - 15 - QR_MM - 2;
+    let y = 20;
 
     // Title
     doc.setFont(FONT, 'bold');
-    doc.setFontSize(22);
+    fitFontSize(doc, quiz.config.title, 22, right - margin);
     doc.text(quiz.config.title, pageWidth / 2, y, { align: 'center' });
-    y += 10;
 
     if (quiz.config.date || quiz.config.venue) {
+      y += 8;
       doc.setFont(FONT, 'normal');
-      doc.setFontSize(12);
       const info = [quiz.config.date && formatQuizDate(quiz.config.date, locale), quiz.config.venue]
         .filter(Boolean)
         .join(' · ');
+      fitFontSize(doc, info, 12, right - margin);
       doc.text(info, pageWidth / 2, y, { align: 'center' });
-      y += 10;
     }
 
-    // Team name field
-    y += 5;
+    // Team name and total score share one line, so the total never needs a
+    // page of its own.
+    y += 16;
     doc.setFont(FONT, 'bold');
-    doc.setFontSize(14);
+    doc.setFontSize(12);
+    doc.setLineWidth(0.5);
+    const totalBoxX = right - 22;
+    doc.rect(totalBoxX, y - 7, 22, 10);
+    const totalLabel = withColon(locale, s.totalScore);
+    doc.text(totalLabel, totalBoxX - 2, y, { align: 'right' });
     const teamLabel = withColon(locale, s.teamName);
     doc.text(teamLabel, margin, y);
-    doc.setLineWidth(0.5);
-    // Write-in line starts after the label (longer in e.g. fr/pl than "Teamname:").
-    const teamLineStart = margin + Math.max(30, doc.getTextWidth(teamLabel) + 3);
-    doc.line(teamLineStart, y, margin + contentWidth, y);
-    y += 15;
+    doc.line(
+      margin + doc.getTextWidth(teamLabel) + 3,
+      y + 1,
+      totalBoxX - doc.getTextWidth(totalLabel) - 7,
+      y + 1
+    );
+    y += 14;
 
-    // Rounds
-    quiz.rounds.forEach((round, roundIndex) => {
-      // Check if we need a new page
-      const estimatedHeight = 15 + round.questions.length * 10 + 15;
-      if (y + estimatedHeight > doc.internal.pageSize.getHeight() - margin) {
-        doc.addPage();
-        y = margin;
-      }
+    const drawRound = (round: AssembledQuiz['rounds'][number], index: number, x: number) => {
+      const end = x + columnWidth;
+      const boxX = end - 15;
 
-      // Round header
-      doc.setFont(FONT, 'bold');
-      doc.setFontSize(14);
-      doc.text(
-        `${s.round} ${roundIndex + 1}${labelColon(locale)} ${round.config.categoryName}`,
-        margin,
-        y
-      );
-      y += 3;
+      // Header: "Runde 1" over the category name, points box on the right
+      doc.setFont(FONT, 'normal');
+      doc.setFontSize(9);
+      doc.setTextColor(90, 90, 90);
+      doc.text(`${s.round} ${index + 1}`, x, y - 1);
+      const pointsLabel = withColon(locale, s.points);
+      doc.text(pointsLabel, boxX - 2, y + 3, { align: 'right' });
+      const nameWidth = boxX - 5 - doc.getTextWidth(pointsLabel) - x;
+      doc.setTextColor(0, 0, 0);
       doc.setLineWidth(0.3);
-      doc.line(margin, y, margin + contentWidth, y);
-      y += 8;
+      doc.rect(boxX, y - 3.5, 15, 8);
+      doc.setFont(FONT, 'bold');
+      fitFontSize(doc, round.config.categoryName, 13, nameWidth);
+      doc.text(round.config.categoryName, x, y + 4);
+      doc.line(x, y + 6.5, end, y + 6.5);
 
       // Answer lines — numbers in mono for the brand's "scoreboard" feel
       // (courier is jsPDF-built-in, so this stays embedded-font-free).
-      doc.setFontSize(11);
       round.questions.forEach((q, i) => {
-        if (y > doc.internal.pageSize.getHeight() - margin - 10) {
-          doc.addPage();
-          y = margin;
-        }
+        const lineY = y + headerHeight + i * lineHeight;
         doc.setFont('courier', 'bold');
-        doc.text(`${i + 1}.`, margin, y);
-        doc.setFont(FONT, 'normal');
+        doc.setFontSize(11);
+        doc.text(`${i + 1}.`, x, lineY);
         doc.setLineWidth(0.2);
-        let lineEnd = margin + contentWidth - 30;
-        // Mark estimation questions so teams know to write a number. Right-
-        // aligned to the margin; the answer line stops short of it, since the
-        // label is wider than the 30 mm gap in some locales.
+        let lineEnd = end;
+        // Mark estimation questions so teams know to write a number.
         if (q.question_type === 'estimation') {
           doc.setFont(FONT, 'italic');
-          doc.setFontSize(8);
+          doc.setFontSize(7.5);
           doc.setTextColor(130, 130, 130);
           const label = `(${s.estimationLabel})`;
-          doc.text(label, margin + contentWidth, y, { align: 'right' });
-          lineEnd = Math.min(lineEnd, margin + contentWidth - doc.getTextWidth(label) - 2);
+          doc.text(label, end, lineY, { align: 'right' });
+          lineEnd = end - doc.getTextWidth(label) - 2;
           doc.setTextColor(0, 0, 0);
-          doc.setFont(FONT, 'normal');
-          doc.setFontSize(11);
         }
-        doc.line(margin + 8, y, lineEnd, y);
-        y += 9;
+        doc.line(x + 9, lineY + 0.5, lineEnd, lineY + 0.5);
       });
+    };
 
-      // Points box
-      y += 2;
-      doc.setFont(FONT, 'bold');
-      doc.setFontSize(11);
-      // Label right-aligned against the score box so longer labels grow leftwards.
-      const boxX = margin + contentWidth - 23;
-      doc.text(withColon(locale, s.points), boxX - 2, y, { align: 'right' });
-      doc.rect(boxX, y - 5, 23, 8);
-      y += 12;
-    });
-
-    // Total score (+ room below it for the QR invite)
-    if (y + 25 + QR_MM + 8 > doc.internal.pageSize.getHeight() - margin) {
-      doc.addPage();
-      y = margin;
+    for (let i = 0; i < quiz.rounds.length; i += 2) {
+      const pair = quiz.rounds.slice(i, i + 2);
+      const lines = Math.max(...pair.map((r) => r.questions.length));
+      const height = headerHeight + lines * lineHeight;
+      if (i > 0 && y + height - lineHeight > bottom) {
+        doc.addPage();
+        y = 20;
+      }
+      pair.forEach((round, k) => drawRound(round, i + k, margin + k * (columnWidth + columnGap)));
+      y += height + blockGap;
     }
-    y += 5;
-    doc.setLineWidth(0.5);
-    doc.line(margin, y, margin + contentWidth, y);
-    y += 10;
-    doc.setFont(FONT, 'bold');
-    doc.setFontSize(16);
-    doc.text(withColon(locale, s.totalScore), margin, y);
-    doc.rect(margin + contentWidth - 35, y - 7, 35, 12);
 
     drawQrInvite(
       doc, FONT, locale || 'de', QR_SOURCES.answerSheet, s.qrCta,
-      margin, doc.internal.pageSize.getHeight() - 15
+      margin, pageHeight - 15
     );
 
     // Footer
     doc.setFont(FONT, 'normal');
     doc.setFontSize(8);
     doc.setTextColor(150, 150, 150);
-    doc.text(
-      s.madeWith,
-      pageWidth / 2,
-      doc.internal.pageSize.getHeight() - 10,
-      { align: 'center' }
-    );
+    doc.text(s.madeWith, pageWidth / 2, pageHeight - 10, { align: 'center' });
   });
 
   const arrayBuffer = pdf.output('arraybuffer');

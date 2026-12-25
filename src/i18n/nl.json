@@ -145,11 +145,17 @@
     "purpose_work": "Bedrijf / team",
     "purpose_pub": "Café / vereniging",
     "purpose_private": "Privé / familie",
-    "purposeThanks": "Bedankt voor je antwoord!"
+    "purposeThanks": "Bedankt voor je antwoord!",
+    "restored": "Je laatste quiz staat weer klaar.",
+    "startNew": "Nieuwe quiz starten",
+    "downloadError": "Het downloaden is niet gelukt. Probeer het nog eens.",
+    "loadError": "De vragen konden niet worden geladen.",
+    "retry": "Opnieuw proberen",
+    "metaDescription": "Stel in een paar minuten je eigen pubquiz samen: kies categorieën, wissel vragen en download de presentatie en het antwoordformulier. Gratis en zonder registratie."
   },
   "fragen": {
     "indexTitle": "Pubquizvragen en antwoorden – gratis",
-    "indexMetaTitle": "Pubquizvragen en antwoorden gratis | Kroegquiz | PubQuizPlanner",
+    "indexMetaTitle": "Pubquizvragen en antwoorden gratis | Kroegquiz",
     "indexMetaDescription": "Ruim {count, number} gratis pubquizvragen met antwoorden in {categoryCount, plural, one {# categorie} other {# categorieën}} — zorgvuldig geselecteerd voor jouw kroegquiz. Bladeren, kopiëren of direct je eigen quiz maken.",
     "indexIntro1": "Plan je een pubquiz of kroegquiz en zoek je goede vragen? Dan zit je hier goed: PubQuizPlanner verzamelt ruim {count, number} gratis pubquizvragen met antwoorden — zorgvuldig geselecteerd en gemaakt voor echte quizavonden. Elke vraag is redactioneel gecontroleerd, en veel vragen hebben een fun fact die je als quizmaster na het antwoord kunt vertellen.",
     "indexIntro2": "De collectie beslaat {categoryCount, plural, one {# categorie} other {# categorieën}} — van algemene kennis via geschiedenis, geografie en wetenschap tot film, muziek en popcultuur. Elke categorie toont het actuele aantal beschikbare vragen, en de collectie groeit gestaag door. Of je nu een complete kroegquiz voor je stamkroeg samenstelt, een quizavond met vrienden of collega's plant of gewoon inspiratie zoekt: alle vragen en antwoorden kun je vrij doorbladeren en voor je eigen quiz gebruiken.",
@@ -164,7 +170,7 @@
     "countLine": "{count, plural, one {# vraag} other {# vragen}} in {categoryCount, plural, one {# categorie} other {# categorieën}}",
     "questionsLabel": "{count, plural, one {# vraag} other {# vragen}}",
     "categoryTitle": "Quizvragen {topic}",
-    "categoryMetaTitle": "{count, number} quizvragen {topic} met antwoorden | PubQuizPlanner",
+    "categoryMetaTitle": "{count, number} quizvragen {topic} met antwoorden",
     "categoryMetaDescription": "Test je kennis met {count, number} vragen {topic} voor je volgende pubquiz. Met antwoorden en fun facts.",
     "categoryFallbackIntro": "Ontdek {count, number} quizvragen {topic} voor je volgende pubquiz. Met antwoorden en fun facts.",
     "questionsAvailable": "{count, plural, one {# vraag beschikbaar} other {# vragen beschikbaar}}",

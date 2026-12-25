@@ -145,11 +145,17 @@
     "purpose_work": "Firma / Team",
     "purpose_pub": "Kneipe / Verein",
     "purpose_private": "Privat / Familie",
-    "purposeThanks": "Danke für deine Antwort!"
+    "purposeThanks": "Danke für deine Antwort!",
+    "restored": "Dein letztes Quiz ist wieder da.",
+    "startNew": "Neues Quiz starten",
+    "downloadError": "Der Download hat nicht geklappt. Bitte versuch es noch einmal.",
+    "loadError": "Die Fragen konnten nicht geladen werden.",
+    "retry": "Erneut versuchen",
+    "metaDescription": "Stell in wenigen Minuten dein Pub Quiz zusammen: Kategorien wählen, Fragen tauschen, Präsentation und Antwortbogen herunterladen. Kostenlos und ohne Anmeldung."
   },
   "fragen": {
     "indexTitle": "Quizfragen mit Antworten & Lösungen – kostenlos",
-    "indexMetaTitle": "Quizfragen mit Antworten & Lösungen – kostenlos | Pub Quiz & Kneipenquiz | PubQuizPlanner",
+    "indexMetaTitle": "Quizfragen mit Antworten & Lösungen | Pub Quiz & Kneipenquiz",
     "indexMetaDescription": "Über {count, number} kostenlose Quizfragen mit Antworten & Lösungen in {categoryCount, plural, one {# Kategorie} other {# Kategorien}} — Musik, Geographie, Allgemeinwissen und mehr. Handverlesen für dein Pub Quiz oder Kneipenquiz.",
     "indexIntro1": "Du planst ein Pub Quiz oder Kneipenquiz und suchst gute Fragen? Hier bist du richtig: PubQuizPlanner sammelt über {count, number} kostenlose Pub Quiz Fragen mit Antworten — handverlesen, auf Deutsch und für echte Quizabende gemacht. Jede Frage ist redaktionell geprüft, und viele bringen einen Fun Fact mit, den du als Quizmaster nach der Auflösung erzählen kannst.",
     "indexIntro2": "Die Sammlung deckt {categoryCount, plural, one {# Kategorie} other {# Kategorien}} ab — von Allgemeinwissen über Geschichte, Geographie und Wissenschaft bis Film, Musik und Popkultur. Jede Kategorie zeigt die aktuelle Anzahl verfügbarer Fragen, und die Sammlung wächst laufend weiter. Ob du ein komplettes Kneipenquiz für deine Stammkneipe zusammenstellst, einen Quizabend mit Freunden oder Kollegen planst oder einfach Inspiration suchst: Alle Fragen und Antworten kannst du frei durchstöbern und für dein eigenes Quiz verwenden.",
@@ -164,7 +170,7 @@
     "countLine": "{count, plural, one {# Frage} other {# Fragen}} in {categoryCount, plural, one {# Kategorie} other {# Kategorien}}",
     "questionsLabel": "{count, plural, one {# Frage} other {# Fragen}}",
     "categoryTitle": "{compound, select, none {Quizfragen {topic}} other {{compound}-Quizfragen}}",
-    "categoryMetaTitle": "{count, number} {compound, select, none {Quizfragen {topic}} other {{compound}-Quizfragen}} mit Antworten & Lösungen | PubQuizPlanner",
+    "categoryMetaTitle": "{count, number} {compound, select, none {Quizfragen {topic}} other {{compound}-Quizfragen}} mit Antworten & Lösungen",
     "categoryMetaDescription": "{count, number} kostenlose {compound, select, none {Quizfragen {topic}} other {{compound}-Quizfragen}} mit Antworten & Lösungen — handverlesen für dein Pub Quiz oder Kneipenquiz. Inklusive Fun Facts.",
     "categoryFallbackIntro": "Entdecke {count, number} {compound, select, none {Quizfragen {topic}} other {{compound}-Quizfragen}} für dein nächstes Kneipenquiz. Mit Antworten und Fun Facts.",
     "questionsAvailable": "{count, plural, one {# Frage verfügbar} other {# Fragen verfügbar}}",

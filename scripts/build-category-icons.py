@@ -498,6 +498,34 @@ def silvester():  # two champagne flutes clinking under fireworks
     return svg(defs, body)
 
 
+def jahresrueckblick_2026():  # the year's calendar, twelve months, highlights marked
+    two = 'M {0} 640 Q {0} 540 {1} 540 Q {2} 540 {2} 630 Q {2} 690 {0} 800 L {2} 800'
+    digits = ' '.join([  # 2026, one digit every 288
+        two.format(512, 592, 672),
+        'M 880 540 Q 960 540 960 670 Q 960 800 880 800 Q 800 800 800 670 Q 800 540 880 540 Z',
+        two.format(1088, 1168, 1248),
+        'M 1514 545 Q 1376 590 1376 710',
+        'M 1456 640 Q 1536 640 1536 720 Q 1536 800 1456 800 Q 1376 800 1376 720 Q 1376 640 1456 640 Z',
+    ])
+    marks = {1: YEL, 4: DEEP, 6: 'url(#g)', 9: YEL}
+    months = ''.join(
+        f'<rect x="{470 + (i % 4) * 292}" y="{1010 + (i // 4) * 234}" width="232" height="174" rx="34" '
+        f'fill="{marks.get(i, WHITE)}"/>' for i in range(12))
+    rings = ''.join(f'<rect x="{x}" y="230" width="84" height="220" rx="42" fill="{WHITE}"/>'
+                    for x in (610, 982, 1354))
+    body = f"""
+<g {OUT}>
+  <rect x="350" y="370" width="1348" height="1390" rx="110" fill="{WHITE}"/>
+  <path d="M 350 900 L 350 480 Q 350 370 460 370 L 1588 370 Q 1698 370 1698 480 L 1698 900 Z" fill="url(#g)"/>
+</g>
+<g {THIN}>{rings}{months}</g>
+<path d="{digits}" fill="none" stroke="{INK}" stroke-width="92" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="{digits}" fill="none" stroke="{WHITE}" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="{star(1462, 1565, 200, 92)}" fill="{YEL}" {OUT}/>
+{sparkles([(210, 640, 60), (1840, 1080, 54)], [(1800, 300, 18), (220, 1500, 16)])}"""
+    return svg(grad('g', 350, 370, 1698, 1000), body)
+
+
 # --------------------------------------------------------------------------
 # "How it works" steps (homepage)
 # --------------------------------------------------------------------------
@@ -572,6 +600,7 @@ ICONS = {
     'weihnachten': weihnachten,
     '90er': neunziger,
     'silvester': silvester,
+    'jahresrueckblick-2026': jahresrueckblick_2026,
 }
 
 if __name__ == '__main__':

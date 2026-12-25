@@ -1,7 +1,7 @@
 import { ArrowRight, Zap } from 'lucide-react';
 import Button from '@/components/ds/Button';
 import FestiveLights from '@/components/FestiveLights';
-import { FESTIVE_SLUG, NEW_YEAR_SLUG, seasonalPromoSlug } from '@/lib/festive';
+import { FESTIVE_SLUG, NEW_YEAR_SLUG, seasonalPromoSlugs } from '@/lib/festive';
 import { seasonalStrings } from '@/lib/seasonal-strings';
 import { categoryIcon, categoryVisual } from '@/lib/category-visuals';
 import { categoryPath } from '@/config/slugs';
@@ -11,11 +11,13 @@ import { categoryPath } from '@/config/slugs';
 // locale that has copy for it (src/lib/seasonal-strings.ts). Links go to the
 // localized category URL (/de/fragen/weihnachten, /nl/vragen/kerst, ...).
 //
-// Shows only while it's relevant (1 Nov – 26 Dec: Christmas; 27 Dec – 1 Jan:
-// New Year's Eve, see seasonalPromoSlug) AND once the category is actually
+// Shows only while it's relevant (Christmas, New Year's Eve, year in review;
+// dates in seasonalPromoSlugs) AND once the category is actually
 // live in this locale, i.e. listed among the caller's active categories (>=
 // MIN_QUESTIONS_PER_CATEGORY approved, and for non-German locales translated,
 // questions). Before that it renders nothing, so it never links to a 404.
+// When two promotions overlap, 'full' puts the second one below as a strip and
+// 'compact' shows only the first.
 
 // Christmas: pine with fairy lights. New Year's Eve: night sky with sparks.
 const SPARKS: Record<string, string[]> = {
@@ -37,13 +39,7 @@ const SPARKS: Record<string, string[]> = {
   ],
 };
 
-export default function SeasonalTeaser({
-  locale,
-  categories,
-  className = '',
-  variant = 'full',
-  currentSlug,
-}: {
+interface Props {
   locale: string;
   categories: { slug: string; count?: number; question_count?: number }[];
   className?: string;
@@ -52,17 +48,48 @@ export default function SeasonalTeaser({
   /** 'compact': slim one-row strip for category pages, where the question
    *  list is what visitors came for and must stay near the top. */
   variant?: 'full' | 'compact';
-}) {
+}
+
+export default function SeasonalTeaser({
+  currentSlug,
+  variant = 'full',
+  className = '',
+  ...props
+}: Props) {
+  const slugs = seasonalPromoSlugs().filter(
+    (slug) =>
+      slug !== currentSlug &&
+      seasonalStrings(props.locale, slug) &&
+      props.categories.some((c) => c.slug === slug)
+  );
+  if (slugs.length === 0) return null;
+  if (variant === 'compact' || slugs.length === 1) {
+    return <Promo {...props} slug={slugs[0]} variant={variant} className={className} />;
+  }
+  return (
+    <div className={`space-y-4 ${className}`}>
+      {slugs.map((slug, i) => (
+        <Promo key={slug} {...props} slug={slug} variant={i === 0 ? 'full' : 'compact'} className="" />
+      ))}
+    </div>
+  );
+}
+
+function Promo({
+  locale,
+  categories,
+  className,
+  variant,
+  slug,
+}: Required<Pick<Props, 'locale' | 'categories' | 'className' | 'variant'>> & { slug: string }) {
   const now = new Date();
-  const slug = seasonalPromoSlug(now);
-  if (!slug || slug === currentSlug) return null;
   const copy = seasonalStrings(locale, slug);
   if (!copy) return null;
   const cat = categories.find((c) => c.slug === slug);
   if (!cat) return null;
   const count = cat.count ?? cat.question_count;
   const href = categoryPath(copy.locale, slug);
-  // On 1 Jan the New Year's quiz still belongs to the year that just ended.
+  // In January the quiz still belongs to the year that just ended.
   const title = copy.title(now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear());
   const xmas = slug === FESTIVE_SLUG;
   const bg = xmas ? 'bg-[var(--pine)]' : 'bg-[var(--night-800)]';
@@ -118,7 +145,7 @@ export default function SeasonalTeaser({
         aria-hidden
         className="absolute inset-0"
         style={{
-          background: (SPARKS[slug] ?? SPARKS[FESTIVE_SLUG]).join(', '),
+          background: (SPARKS[slug] ?? SPARKS[NEW_YEAR_SLUG]).join(', '),
         }}
       />
       {xmas && <FestiveLights onDark />}

@@ -1,9 +1,9 @@
 import { isLocale, type Locale } from '@/config/locales';
-import { FESTIVE_SLUG, NEW_YEAR_SLUG } from '@/lib/festive';
+import { FESTIVE_SLUG, NEW_YEAR_SLUG, YEAR_REVIEW_SLUG } from '@/lib/festive';
 
 // Copy for the seasonal promotions: Christmas (hero badge, SeasonalTeaser on
-// the home page, the questions hub and every category page) and, from 27 Dec
-// to 1 Jan, New Year's Eve (SeasonalTeaser only). It lives here rather
+// the home page, the questions hub and every category page), New Year's Eve and
+// the year in review (both SeasonalTeaser only). It lives here rather
 // than in the message files because it only appears for a few weeks a year
 // and needs real plural forms (Polish: 32 pytania / 35 pytań).
 //
@@ -259,9 +259,93 @@ const NEW_YEAR: Partial<Record<Locale, SeasonalCopy>> = {
   },
 };
 
+// 20 Dec – 15 Jan: the year in review.
+const YEAR_REVIEW: Partial<Record<Locale, SeasonalCopy>> = {
+  de: {
+    title: 'Jahresrückblick-Quiz {year}',
+    compactLine: COMPACT_LINE.de,
+    body: {
+      none: 'Quizfragen mit Antworten zu den Ereignissen des Jahres — für den Jahresausklang mit Freunden, Familie oder Kollegen. Kostenlos als PDF oder fertige Präsentation.',
+      one: '{n} Quizfrage mit Antwort zu den Ereignissen des Jahres — für den Jahresausklang mit Freunden, Familie oder Kollegen. Kostenlos als PDF oder fertige Präsentation.',
+      other: '{n} Quizfragen mit Antworten zu den Ereignissen des Jahres — für den Jahresausklang mit Freunden, Familie oder Kollegen. Kostenlos als PDF oder fertige Präsentation.',
+    },
+    quickCta: 'Sofort-Jahresrückblick',
+    browseCta: 'Fragen ansehen',
+  },
+  nl: {
+    title: 'Jaaroverzichtquiz {year}',
+    compactLine: COMPACT_LINE.nl,
+    body: {
+      none: "Quizvragen met antwoorden over de gebeurtenissen van het jaar — voor de jaarwisseling met vrienden, familie of collega's. Gratis als pdf of kant-en-klare presentatie.",
+      one: "{n} quizvraag met antwoord over de gebeurtenissen van het jaar — voor de jaarwisseling met vrienden, familie of collega's. Gratis als pdf of kant-en-klare presentatie.",
+      other: "{n} quizvragen met antwoorden over de gebeurtenissen van het jaar — voor de jaarwisseling met vrienden, familie of collega's. Gratis als pdf of kant-en-klare presentatie.",
+    },
+    quickCta: 'Direct een jaaroverzichtquiz',
+    browseCta: 'Vragen bekijken',
+  },
+  pl: {
+    title: 'Quiz: podsumowanie roku {year}',
+    compactLine: COMPACT_LINE.pl,
+    body: {
+      none: 'Pytania quizowe z odpowiedziami o wydarzeniach minionego roku — na przełom roku ze znajomymi, rodziną albo współpracownikami. Za darmo jako PDF lub gotowa prezentacja.',
+      one: '{n} pytanie quizowe z odpowiedzią o wydarzeniach minionego roku — na przełom roku ze znajomymi, rodziną albo współpracownikami. Za darmo jako PDF lub gotowa prezentacja.',
+      few: '{n} pytania quizowe z odpowiedziami o wydarzeniach minionego roku — na przełom roku ze znajomymi, rodziną albo współpracownikami. Za darmo jako PDF lub gotowa prezentacja.',
+      many: '{n} pytań quizowych z odpowiedziami o wydarzeniach minionego roku — na przełom roku ze znajomymi, rodziną albo współpracownikami. Za darmo jako PDF lub gotowa prezentacja.',
+      other: '{n} pytań quizowych z odpowiedziami o wydarzeniach minionego roku — na przełom roku ze znajomymi, rodziną albo współpracownikami. Za darmo jako PDF lub gotowa prezentacja.',
+    },
+    quickCta: 'Quiz o minionym roku od ręki',
+    browseCta: 'Zobacz pytania',
+  },
+  sv: {
+    title: 'Årskrönikequiz {year}',
+    compactLine: COMPACT_LINE.sv,
+    body: {
+      none: 'Quizfrågor med svar om årets händelser — till årsskiftet med vänner, familj eller kollegor. Gratis som PDF eller färdig presentation.',
+      one: '{n} quizfråga med svar om årets händelser — till årsskiftet med vänner, familj eller kollegor. Gratis som PDF eller färdig presentation.',
+      other: '{n} quizfrågor med svar om årets händelser — till årsskiftet med vänner, familj eller kollegor. Gratis som PDF eller färdig presentation.',
+    },
+    quickCta: 'Årskrönikequiz direkt',
+    browseCta: 'Visa frågorna',
+  },
+  fr: {
+    title: 'Quiz rétrospective {year}',
+    compactLine: COMPACT_LINE.fr,
+    body: {
+      none: "Des questions de quiz avec réponses sur les événements de l'année — pour finir l'année entre amis, en famille ou entre collègues. À télécharger gratuitement en PDF ou en présentation prête à l'emploi.",
+      one: "{n} question de quiz avec réponse sur les événements de l'année — pour finir l'année entre amis, en famille ou entre collègues. À télécharger gratuitement en PDF ou en présentation prête à l'emploi.",
+      other: "{n} questions de quiz avec réponses sur les événements de l'année — pour finir l'année entre amis, en famille ou entre collègues. À télécharger gratuitement en PDF ou en présentation prête à l'emploi.",
+    },
+    quickCta: 'Quiz rétrospective instantané',
+    browseCta: 'Voir les questions',
+  },
+  es: {
+    title: 'Quiz resumen del año {year}',
+    compactLine: COMPACT_LINE.es,
+    body: {
+      none: 'Preguntas de quiz con respuestas sobre los acontecimientos del año, para despedirlo con amigos, familia o compañeros de trabajo. Gratis en PDF o como presentación lista para usar.',
+      one: '{n} pregunta de quiz con respuesta sobre los acontecimientos del año, para despedirlo con amigos, familia o compañeros de trabajo. Gratis en PDF o como presentación lista para usar.',
+      other: '{n} preguntas de quiz con respuestas sobre los acontecimientos del año, para despedirlo con amigos, familia o compañeros de trabajo. Gratis en PDF o como presentación lista para usar.',
+    },
+    quickCta: 'Quiz del año al instante',
+    browseCta: 'Ver preguntas',
+  },
+  pt: {
+    title: 'Quiz retrospetiva {year}',
+    compactLine: COMPACT_LINE.pt,
+    body: {
+      none: 'Perguntas de quiz com respostas sobre os acontecimentos do ano — para fechar o ano com amigos, família ou colegas. Grátis em PDF ou como apresentação pronta a usar.',
+      one: '{n} pergunta de quiz com resposta sobre os acontecimentos do ano — para fechar o ano com amigos, família ou colegas. Grátis em PDF ou como apresentação pronta a usar.',
+      other: '{n} perguntas de quiz com respostas sobre os acontecimentos do ano — para fechar o ano com amigos, família ou colegas. Grátis em PDF ou como apresentação pronta a usar.',
+    },
+    quickCta: 'Quiz do ano imediato',
+    browseCta: 'Ver perguntas',
+  },
+};
+
 const COPY: Record<string, Partial<Record<Locale, SeasonalCopy>>> = {
   [FESTIVE_SLUG]: CHRISTMAS,
   [NEW_YEAR_SLUG]: NEW_YEAR,
+  [YEAR_REVIEW_SLUG]: YEAR_REVIEW,
 };
 
 // BCP 47 tags for Intl: 'pt' is European Portuguese on this site.

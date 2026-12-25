@@ -3,10 +3,10 @@
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { ArrowRight, ChevronDown, Lightbulb } from 'lucide-react';
-import type { Question } from '@/types/quiz';
+import type { PublicQuestion } from '@/types/quiz';
 
 interface Props {
-  questions: Question[];
+  questions: PublicQuestion[];
   locale: string;
 }
 
@@ -20,7 +20,7 @@ export function QuestionList({ questions, locale }: Props) {
   );
 }
 
-function QuestionItem({ question: q, index, locale }: { question: Question; index: number; locale: string }) {
+function QuestionItem({ question: q, index, locale }: { question: PublicQuestion; index: number; locale: string }) {
   const t = useTranslations('fragen');
   // CTA box after every 10 questions
   const showCta = (index + 1) % 10 === 0;

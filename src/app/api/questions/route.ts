@@ -4,14 +4,17 @@ import { shouldTrackRequest } from '@/lib/track-guard';
 import { logEvent } from '@/lib/events';
 import { SOURCE_LOCALE } from '@/config/locales';
 
+const MAX_COUNT = 20;
+const MAX_EXCLUDED = 1000;
+
 export async function POST(request: NextRequest) {
   const body = await request.json();
   const { categoryId, count, excludeIds, locale } = body;
 
   const questions = await fetchQuestionsForRound(
     categoryId,
-    count || 10,
-    excludeIds || [],
+    Math.min(Math.max(Math.floor(Number(count)) || 10, 1), MAX_COUNT),
+    Array.isArray(excludeIds) ? excludeIds.slice(0, MAX_EXCLUDED) : [],
     locale || SOURCE_LOCALE
   );
 

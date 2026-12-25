@@ -1,8 +1,8 @@
 // The seasonal "festive layer" on top of the brand: fairy lights, a hat on
 // the logo, pine-green Christmas slides. Everything seasonal asks this file
 // whether it is on, so the whole layer switches itself off after Christmas
-// without a deploy (and back on next November). The teaser alone then
-// promotes New Year's Eve until 1 Jan (seasonalPromoSlug below).
+// without a deploy (and back on next November). The teaser alone then goes on
+// with New Year's Eve and the year in review (seasonalPromoSlugs below).
 
 /** The seasonal category this layer promotes. */
 export const FESTIVE_SLUG = 'weihnachten';
@@ -15,7 +15,8 @@ export function isFestiveSeason(now: Date = new Date()): boolean {
 
 // ---- Seasonal teaser -----------------------------------------------------
 // After Christmas the decoration switches off, but SeasonalTeaser keeps going
-// with the New Year's Eve category until 1 Jan. Nothing else changes.
+// with the New Year's Eve category until 1 Jan, and with the year-in-review quiz
+// from 20 Dec to 15 Jan. Nothing else changes.
 
 /** The New Year's Eve category the teaser promotes after Christmas. */
 export const NEW_YEAR_SLUG = 'silvester';
@@ -27,11 +28,24 @@ export function isNewYearSeason(now: Date = new Date()): boolean {
   return (m === 11 && d >= 27) || (m === 0 && d === 1);
 }
 
-/** The category SeasonalTeaser promotes right now, or null out of season. */
-export function seasonalPromoSlug(now: Date = new Date()): string | null {
-  if (isFestiveSeason(now)) return FESTIVE_SLUG;
-  if (isNewYearSeason(now)) return NEW_YEAR_SLUG;
-  return null;
+/** The year-in-review quiz. One category per year: update both for the next. */
+export const YEAR_REVIEW_SLUG = 'jahresrueckblick-2026';
+const YEAR_REVIEW_YEAR = 2026;
+
+/** 20 Dec of that year – 15 Jan of the next. */
+export function isYearReviewSeason(now: Date = new Date()): boolean {
+  return (
+    now >= new Date(YEAR_REVIEW_YEAR, 11, 20) && now < new Date(YEAR_REVIEW_YEAR + 1, 0, 16)
+  );
+}
+
+/** The categories SeasonalTeaser promotes right now, most important first. */
+export function seasonalPromoSlugs(now: Date = new Date()): string[] {
+  const slugs: string[] = [];
+  if (isFestiveSeason(now)) slugs.push(FESTIVE_SLUG);
+  if (isNewYearSeason(now)) slugs.push(NEW_YEAR_SLUG);
+  if (isYearReviewSeason(now)) slugs.push(YEAR_REVIEW_SLUG);
+  return slugs;
 }
 
 // ---- Fairy lights -------------------------------------------------------

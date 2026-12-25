@@ -1,8 +1,12 @@
 import { query, queryOne } from './db';
 import { SOURCE_LOCALE, EXTRA_LOCALES } from '@/config/locales';
 import { DEFAULT_QUIZ_MODE, type QuizMode } from './quiz-modes';
-import type { AssembledQuiz, Question, QuizQuestion, RoundConfig } from '@/types/quiz';
-import { inSourceLocale } from './question-visibility';
+import type { AssembledQuiz, PublicQuestion, QuizQuestion, RoundConfig } from '@/types/quiz';
+import {
+  inSourceLocale,
+  PUBLIC_QUESTION_DE,
+  PUBLIC_QUESTION_TRANSLATED,
+} from './question-visibility';
 
 // The saved demo deck is stored as structure only (question IDs + round
 // grouping), never baked text — so one saved deck renders in every locale when
@@ -181,16 +185,16 @@ async function getCategoryMeta(
 async function getQuestionsById(
   ids: number[],
   locale: string
-): Promise<Map<number, Question>> {
+): Promise<Map<number, PublicQuestion>> {
   if (ids.length === 0) return new Map();
   const rows =
     locale === SOURCE_LOCALE
-      ? await query<Question>(
-          `SELECT q.* FROM questions q WHERE q.id = ANY($1) AND ${inSourceLocale()}`,
+      ? await query<PublicQuestion>(
+          `SELECT ${PUBLIC_QUESTION_DE} FROM questions q WHERE q.id = ANY($1) AND ${inSourceLocale()}`,
           [ids]
         )
-      : await query<Question>(
-          `SELECT q.*, t.text AS text_de, t.answer AS answer_de, t.fun_fact AS fun_fact_de
+      : await query<PublicQuestion>(
+          `SELECT ${PUBLIC_QUESTION_TRANSLATED}
            FROM questions q
            JOIN question_translations t ON t.question_id = q.id
              AND t.locale = $2 AND t.status IN ('machine', 'reviewed')

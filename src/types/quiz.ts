@@ -47,6 +47,13 @@ export interface Question {
   updated_at: string;
 }
 
+/** What public pages, the generator and the downloads get to see of a question
+ *  (see PUBLIC_QUESTION_DE in lib/question-visibility.ts). */
+export type PublicQuestion = Pick<
+  Question,
+  'id' | 'category_id' | 'question_type' | 'text_de' | 'answer_de' | 'fun_fact_de'
+>;
+
 export interface RoundConfig {
   roundNumber: number;
   categoryId: number;
@@ -76,7 +83,7 @@ export interface QuizConfig {
   rounds: RoundConfig[];
 }
 
-export interface QuizQuestion extends Question {
+export interface QuizQuestion extends PublicQuestion {
   roundNumber: number;
   questionNumber: number;
 }

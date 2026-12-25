@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Brain, Dices, Plus, X } from 'lucide-react';
+import { ArrowRight, Brain, Dices, Plus, RefreshCw, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import type { Category, QuizConfig, QuizQuestion, RoundConfig } from '@/types/quiz';
 import CategorySelector from '@/components/CategorySelector';
@@ -12,6 +12,7 @@ import Select from '@/components/ds/Select';
 import { categoryIcon } from '@/lib/category-visuals';
 import { getSessionId } from '@/lib/session-id';
 import { trackGenerator } from '@/lib/generator-track';
+import type { RoundQuestions } from '@/lib/saved-quiz';
 
 const MIN_ROUNDS = 3;
 const MAX_ROUNDS = 8;
@@ -25,11 +26,6 @@ export function makeRound(roundNumber: number): RoundConfig {
     categoryIcon: '',
     questionsPerRound: 10,
   };
-}
-
-interface RoundQuestions {
-  questions: QuizQuestion[];
-  expanded: boolean;
 }
 
 interface Props {
@@ -52,6 +48,7 @@ export default function StepBuild({
   const t = useTranslations('generator');
   const [categories, setCategories] = useState<Category[]>([]);
   const [initializing, setInitializing] = useState(roundsData.length === 0);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [loadingRounds, setLoadingRounds] = useState<Set<number>>(new Set());
   const [swapping, setSwapping] = useState<string | null>(null);
   // One round is shown at a time; the switcher above the panel navigates.
@@ -82,6 +79,7 @@ export default function StepBuild({
         locale: config.locale,
       }),
     });
+    if (!res.ok) throw new Error(`questions: ${res.status}`);
     return res.json();
   };
 
@@ -90,44 +88,48 @@ export default function StepBuild({
 
   // Mount: load categories, prefill unconfigured rounds with distinct
   // categories, and fetch questions for every round that has none yet.
-  useEffect(() => {
-    (async () => {
-      try {
-        const cats: Category[] = await (
-          await fetch(`/api/questions/categories?locale=${config.locale}`)
-        ).json();
-        setCategories(cats);
+  const loadQuestions = async () => {
+    setLoadFailed(false);
+    setInitializing(roundsData.length === 0);
+    try {
+      const res = await fetch(`/api/questions/categories?locale=${config.locale}`);
+      if (!res.ok) throw new Error(`categories: ${res.status}`);
+      const cats: Category[] = await res.json();
+      setCategories(cats);
 
-        let rounds = config.rounds;
-        if (cats.length > 0 && rounds.every((r) => r.categoryId === 0)) {
-          rounds = rounds.map((round, i) => {
-            const cat = cats[i % cats.length];
-            return {
-              ...round,
-              categoryId: cat.id,
-              categorySlug: cat.slug,
-              categoryName: cat.name_de,
-              categoryIcon: cat.icon || '',
-            };
-          });
-          onChange({ ...config, rounds });
-        }
-
-        if (roundsData.length === 0) {
-          const data: RoundQuestions[] = [];
-          const excludeIds: number[] = [];
-          for (let i = 0; i < rounds.length; i++) {
-            const qs = await fetchQuestions(rounds[i], excludeIds);
-            excludeIds.push(...qs.map((q) => q.id));
-            data.push({ questions: numberQuestions(qs, i), expanded: true });
-          }
-          setRoundsData(data);
-        }
-      } catch {
-        // keep whatever loaded
+      let rounds = config.rounds;
+      if (cats.length > 0 && rounds.every((r) => r.categoryId === 0)) {
+        rounds = rounds.map((round, i) => {
+          const cat = cats[i % cats.length];
+          return {
+            ...round,
+            categoryId: cat.id,
+            categorySlug: cat.slug,
+            categoryName: cat.name_de,
+            categoryIcon: cat.icon || '',
+          };
+        });
+        onChange({ ...config, rounds });
       }
-      setInitializing(false);
-    })();
+
+      if (roundsData.length === 0) {
+        const data: RoundQuestions[] = [];
+        const excludeIds: number[] = [];
+        for (let i = 0; i < rounds.length; i++) {
+          const qs = await fetchQuestions(rounds[i], excludeIds);
+          excludeIds.push(...qs.map((q) => q.id));
+          data.push({ questions: numberQuestions(qs, i), expanded: true });
+        }
+        setRoundsData(data);
+      }
+    } catch {
+      // A restored quiz still works without the category list.
+      setLoadFailed(roundsData.length === 0);
+    }
+    setInitializing(false);
+  };
+  useEffect(() => {
+    loadQuestions();
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const setRoundLoading = (i: number, on: boolean) =>
@@ -282,6 +284,17 @@ export default function StepBuild({
     );
   }
 
+  if (loadFailed) {
+    return (
+      <div role="alert" className="py-20 text-center">
+        <p className="mb-5 text-[var(--text-body)]">{t('loadError')}</p>
+        <Button onClick={loadQuestions} iconLeft={<RefreshCw className="h-4 w-4" aria-hidden />}>
+          {t('retry')}
+        </Button>
+      </div>
+    );
+  }
+
   const ready =
     roundsData.length > 0 &&
     roundsData.every((r) => r.questions.length > 0) &&
@@ -295,9 +308,19 @@ export default function StepBuild({
 
   return (
     <div className="mx-auto max-w-3xl space-y-5">
-      <h2 className="font-display text-[1.75rem] font-extrabold tracking-[-0.02em] text-[var(--text-strong)]">
-        {t('step1')}
-      </h2>
+      {/* The quiz is usable as it is: offer the way out before the long list. */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="font-display text-[1.75rem] font-extrabold tracking-[-0.02em] text-[var(--text-strong)]">
+          {t('step1')}
+        </h2>
+        <Button
+          onClick={onNext}
+          disabled={!ready}
+          iconRight={<ArrowRight className="h-4 w-4" aria-hidden />}
+        >
+          {t('toDownload')}
+        </Button>
+      </div>
 
       {/* Round switcher — one round is shown at a time. Sticky below the site
           header so orientation survives long question lists. */}

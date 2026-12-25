@@ -145,7 +145,13 @@
     "purpose_work": "Firma / zespół",
     "purpose_pub": "Pub / klub",
     "purpose_private": "Prywatnie / rodzina",
-    "purposeThanks": "Dziękujemy za odpowiedź!"
+    "purposeThanks": "Dziękujemy za odpowiedź!",
+    "restored": "Twój ostatni quiz został przywrócony.",
+    "startNew": "Zacznij nowy quiz",
+    "downloadError": "Pobieranie się nie powiodło. Spróbuj jeszcze raz.",
+    "loadError": "Nie udało się wczytać pytań.",
+    "retry": "Spróbuj ponownie",
+    "metaDescription": "Ułóż własny pub quiz w kilka minut: wybierz kategorie, wymień pytania i pobierz prezentację oraz kartę odpowiedzi. Za darmo i bez rejestracji."
   },
   "fragen": {
     "indexTitle": "Pytania i odpowiedzi do pub quizu – za darmo",
@@ -164,7 +170,7 @@
     "countLine": "{count, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytania}} w {categoryCount, plural, one {# kategorii} other {# kategoriach}}",
     "questionsLabel": "{count, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytania}}",
     "categoryTitle": "Pytania quizowe {topic}",
-    "categoryMetaTitle": "{count, plural, one {# pytanie quizowe} few {# pytania quizowe} many {# pytań quizowych} other {# pytania quizowego}} {topic} z odpowiedziami | PubQuizPlanner",
+    "categoryMetaTitle": "{count, plural, one {# pytanie quizowe} few {# pytania quizowe} many {# pytań quizowych} other {# pytania quizowego}} {topic} z odpowiedziami",
     "categoryMetaDescription": "Sprawdź swoją wiedzę: {count, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytania}} {topic} na Twój następny pub quiz. Z odpowiedziami i ciekawostkami.",
     "categoryFallbackIntro": "Odkryj {count, plural, one {# pytanie quizowe} few {# pytania quizowe} many {# pytań quizowych} other {# pytania quizowego}} {topic} na Twój następny pub quiz. Z odpowiedziami i ciekawostkami.",
     "questionsAvailable": "Dostępnych pytań: {count, number}",

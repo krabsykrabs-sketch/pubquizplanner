@@ -145,7 +145,13 @@
     "purpose_work": "Företag / team",
     "purpose_pub": "Pub / förening",
     "purpose_private": "Privat / familj",
-    "purposeThanks": "Tack för ditt svar!"
+    "purposeThanks": "Tack för ditt svar!",
+    "restored": "Ditt senaste quiz är tillbaka.",
+    "startNew": "Starta ett nytt quiz",
+    "downloadError": "Nedladdningen misslyckades. Försök igen.",
+    "loadError": "Frågorna kunde inte laddas.",
+    "retry": "Försök igen",
+    "metaDescription": "Sätt ihop ditt eget pubquiz på några minuter: välj kategorier, byt frågor och ladda ner presentation och svarsblankett. Gratis och utan registrering."
   },
   "fragen": {
     "indexTitle": "Pubquizfrågor och svar – gratis",
@@ -164,7 +170,7 @@
     "countLine": "{count, plural, one {# fråga} other {# frågor}} i {categoryCount, plural, one {# kategori} other {# kategorier}}",
     "questionsLabel": "{count, plural, one {# fråga} other {# frågor}}",
     "categoryTitle": "Quizfrågor {topic}",
-    "categoryMetaTitle": "{count, number} quizfrågor {topic} med svar | PubQuizPlanner",
+    "categoryMetaTitle": "{count, number} quizfrågor {topic} med svar",
     "categoryMetaDescription": "Testa dina kunskaper med {count, number} frågor {topic} inför din nästa quizkväll. Med svar och kul fakta.",
     "categoryFallbackIntro": "Upptäck {count, number} quizfrågor {topic} till din nästa quizkväll. Med svar och kul fakta.",
     "questionsAvailable": "{count, plural, one {# fråga tillgänglig} other {# frågor tillgängliga}}",

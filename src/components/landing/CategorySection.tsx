@@ -1,7 +1,4 @@
-'use client';
-
 import { ArrowRight, Database } from 'lucide-react';
-import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import Button from '@/components/ds/Button';
 import CategoryTile from '@/components/ds/CategoryTile';
@@ -31,13 +28,12 @@ export default function CategorySection({
   locale: string;
   categories: CategoryChip[];
   displayCount: number;
-  /** Seasonal: a category to show first and pre-select (if it is live). */
+  /** Seasonal: a category to show first and highlight (if it is live). */
   leadSlug?: string;
 }) {
   const t = useTranslations('landing');
   const bySlug = new Map(categories.map((c) => [c.slug, c]));
   const lead = leadSlug && bySlug.has(leadSlug) ? leadSlug : undefined;
-  const [activeCat, setActiveCat] = useState<string>(lead ?? 'kunst-kultur');
 
   const picks = lead ? [lead, ...FEATURED_PICKS] : FEATURED_PICKS;
   const featured = picks.slice(0, 6).map((slug) => bySlug.get(slug)).filter(
@@ -79,8 +75,8 @@ export default function CategorySection({
               {categories.map((c) => (
                 <Tag
                   key={c.slug}
-                  selected={c.slug === activeCat}
-                  onClick={() => setActiveCat(c.slug)}
+                  selected={c.slug === lead}
+                  href={categoryPath(locale as Locale, c.slug)}
                 >
                   {c.name_de}
                 </Tag>
@@ -100,7 +96,7 @@ export default function CategorySection({
                     icon={<Icon className="h-20 w-20" strokeWidth={1.4} />}
                     tint={look.tint}
                     onDark={look.onDark}
-                    selected={c.slug === activeCat}
+                    selected={c.slug === lead}
                     href={categoryPath(locale as Locale, c.slug)}
                     ratio="16 / 10"
                   />
