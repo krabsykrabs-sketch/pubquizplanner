@@ -151,7 +151,18 @@
     "downloadError": "Pobieranie się nie powiodło. Spróbuj jeszcze raz.",
     "loadError": "Nie udało się wczytać pytań.",
     "retry": "Spróbuj ponownie",
-    "metaDescription": "Ułóż własny pub quiz w kilka minut: wybierz kategorie, wymień pytania i pobierz prezentację oraz kartę odpowiedzi. Za darmo i bez rejestracji."
+    "metaDescription": "Ułóż własny pub quiz w kilka minut: wybierz kategorie, wymień pytania i pobierz prezentację oraz kartę odpowiedzi. Za darmo i bez rejestracji.",
+    "quizReady": "Twój quiz jest gotowy",
+    "presentNow": "Prezentuj teraz",
+    "presentHint": "Otwiera slajdy od razu w przeglądarce, bez pobierania.",
+    "pickQuestions": "Wybierz pytania samodzielnie",
+    "pickSearch": "Szukaj pytań",
+    "pickSelected": "Wybrano {count} z maksymalnie {max}",
+    "pickClear": "Wyczyść wybór",
+    "pickApply": "Zastosuj",
+    "pickUsed": "Już w rundzie {round}",
+    "pickNone": "Nie znaleziono pasującego pytania.",
+    "cancel": "Anuluj"
   },
   "fragen": {
     "indexTitle": "Pytania i odpowiedzi do pub quizu – za darmo",

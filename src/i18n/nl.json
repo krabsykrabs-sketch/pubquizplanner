@@ -151,7 +151,18 @@
     "downloadError": "Het downloaden is niet gelukt. Probeer het nog eens.",
     "loadError": "De vragen konden niet worden geladen.",
     "retry": "Opnieuw proberen",
-    "metaDescription": "Stel in een paar minuten je eigen pubquiz samen: kies categorieën, wissel vragen en download de presentatie en het antwoordformulier. Gratis en zonder registratie."
+    "metaDescription": "Stel in een paar minuten je eigen pubquiz samen: kies categorieën, wissel vragen en download de presentatie en het antwoordformulier. Gratis en zonder registratie.",
+    "quizReady": "Je quiz is klaar",
+    "presentNow": "Nu presenteren",
+    "presentHint": "Opent de dia's direct in je browser, zonder downloaden.",
+    "pickQuestions": "Zelf vragen kiezen",
+    "pickSearch": "Vragen doorzoeken",
+    "pickSelected": "{count} van maximaal {max} gekozen",
+    "pickClear": "Selectie wissen",
+    "pickApply": "Overnemen",
+    "pickUsed": "Al in ronde {round}",
+    "pickNone": "Geen passende vraag gevonden.",
+    "cancel": "Annuleren"
   },
   "fragen": {
     "indexTitle": "Pubquizvragen en antwoorden – gratis",

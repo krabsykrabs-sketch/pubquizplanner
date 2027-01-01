@@ -240,6 +240,15 @@ export function allLocalesWithLocalizedSlugs(): Locale[] {
   return LOCALES.filter((l) => l !== SOURCE_LOCALE && !!CATEGORY_SLUG_TRANSLATIONS[l]);
 }
 
+/** Canonical German slug of the category page at `pathname`, or null elsewhere. */
+export function categorySlugFromPath(pathname: string): string | null {
+  const parts = pathname.split('/').filter(Boolean);
+  if (parts.length !== 3 || !isLocale(parts[0])) return null;
+  const locale = parts[0] as Locale;
+  if (parts[1] === SOURCE_SEGMENT) return parts[2];
+  return parts[1] === questionsSegment(locale) ? canonicalCategorySlug(locale, parts[2]) : null;
+}
+
 // Map a current public pathname to its equivalent in another locale (for the
 // language switcher). Question routes are fully re-localized (segment + slug);
 // every other path just swaps the locale prefix. Query/hash are not part of

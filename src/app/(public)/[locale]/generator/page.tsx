@@ -10,6 +10,7 @@ import { DEFAULT_QUIZ_MODE } from '@/lib/quiz-modes';
 import StepBuild, { makeRound } from '@/components/quiz-builder/StepBuild';
 import StepDownload from '@/components/quiz-builder/StepDownload';
 import { trackGenerator } from '@/lib/generator-track';
+import { takeGeneratorSource } from '@/lib/generator-source';
 import { clearQuiz, loadQuiz, saveQuiz, type RoundQuestions } from '@/lib/saved-quiz';
 
 const DEFAULT_ROUNDS = 5;
@@ -37,9 +38,11 @@ function GeneratorFlow() {
   const locale = useLocale();
   const params = useSearchParams();
   const quick = params.get('quick') === '1';
-  // Optional themed quick quiz, e.g. ?quick=1&cat=weihnachten: every round
-  // comes from that one category (questions never repeat across rounds).
-  const quickCat = params.get('cat');
+  // Optional topic, e.g. ?cat=weihnachten: every round comes from that one
+  // category (questions never repeat across rounds). With quick=1 it always
+  // starts a new quiz; without, a quiz the visitor has worked on comes first.
+  // Kept in state because the address bar is cleaned up below.
+  const [topic] = useState(() => params.get('cat'));
   const [step, setStep] = useState(1);
   // False until we know what to show: a saved quiz, a quick quiz or a new one.
   const [ready, setReady] = useState(false);
@@ -48,6 +51,8 @@ function GeneratorFlow() {
   const [quizKey, setQuizKey] = useState(0);
   const [config, setConfig] = useState<QuizConfig>(() => makeConfig(locale));
   const [roundsData, setRoundsData] = useState<RoundQuestions[]>([]);
+  // Changed by the visitor? Decides whether a topic link may replace it.
+  const [edited, setEdited] = useState(false);
 
   // Funnel instrumentation (see lib/generator-events.ts): reaching step 2,
   // copying text, and leaving (last step + seconds on the page). 'exit' can
@@ -56,6 +61,12 @@ function GeneratorFlow() {
   const startedAt = useRef(Date.now());
   const stepRef = useRef(step);
   const copiedSteps = useRef(new Set<number>());
+  const openLogged = useRef(false);
+  useEffect(() => {
+    if (openLogged.current) return;
+    openLogged.current = true;
+    trackGenerator('open', { src: takeGeneratorSource() });
+  }, []);
   useEffect(() => {
     if (step === 2 && stepRef.current !== 2) trackGenerator('to_download');
     stepRef.current = step;
@@ -83,56 +94,76 @@ function GeneratorFlow() {
     trackGenerator('copy', { step });
   };
 
+  // Short quiz: three rounds of the topic, or three random categories without
+  // one. Falls back to the default rounds if the categories can't be loaded.
+  const startShortQuiz = async (slug: string | null) => {
+    try {
+      const res = await fetch(`/api/questions/categories?locale=${locale}`);
+      const cats: Category[] = await res.json();
+      const themed = slug ? cats.find((c) => c.slug === slug) : undefined;
+      const picked = themed
+        ? Array.from({ length: QUICK_ROUNDS }, () => themed)
+        : [...cats].sort(() => Math.random() - 0.5).slice(0, QUICK_ROUNDS);
+      if (picked.length === 0) throw new Error('no categories');
+      setConfig({
+        ...makeConfig(locale),
+        numberOfRounds: picked.length,
+        rounds: picked.map((cat, i) => ({
+          roundNumber: i + 1,
+          categoryId: cat.id,
+          categorySlug: cat.slug,
+          categoryName: cat.name_de,
+          categoryIcon: cat.icon || '',
+          questionsPerRound: QUICK_QUESTIONS_PER_ROUND,
+        })),
+      });
+    } catch {
+      setConfig(makeConfig(locale));
+    }
+    setReady(true);
+  };
+
   useEffect(() => {
+    // Drop ?quick / ?cat: the links decide how a visit starts, but reloading
+    // this page should bring back the quiz already on screen.
+    const cleanUrl = () => window.history.replaceState(null, '', window.location.pathname);
     if (!quick) {
       const saved = loadQuiz(locale);
-      if (saved) {
+      const sameTopic = saved?.config.rounds.every((r) => r.categorySlug === topic);
+      if (saved && (!topic || saved.edited || sameTopic)) {
         setConfig(saved.config);
         setRoundsData(saved.rounds);
+        setEdited(saved.edited);
         setRestored(true);
-      }
-      setReady(true);
-      return;
-    }
-    fetch(`/api/questions/categories?locale=${locale}`)
-      .then((res) => res.json())
-      .then((cats: Category[]) => {
-        const themed = quickCat ? cats.find((c) => c.slug === quickCat) : undefined;
-        const picked = themed
-          ? Array.from({ length: QUICK_ROUNDS }, () => themed)
-          : [...cats].sort(() => Math.random() - 0.5).slice(0, QUICK_ROUNDS);
-        if (picked.length === 0) throw new Error('no categories');
-        setConfig((c) => ({
-          ...c,
-          numberOfRounds: picked.length,
-          rounds: picked.map((cat, i) => ({
-            roundNumber: i + 1,
-            categoryId: cat.id,
-            categorySlug: cat.slug,
-            categoryName: cat.name_de,
-            categoryIcon: cat.icon || '',
-            questionsPerRound: QUICK_QUESTIONS_PER_ROUND,
-          })),
-        }));
         setReady(true);
-        // Drop ?quick=1: a click on a quick-quiz link always means a new quiz,
-        // but reloading this page should bring back the one already on screen.
-        window.history.replaceState(null, '', window.location.pathname);
-      })
-      .catch(() => setReady(true)); // fall back to default rounds
+        if (topic) cleanUrl();
+        return;
+      }
+      if (!topic) {
+        setReady(true);
+        return;
+      }
+    }
+    startShortQuiz(topic).then(cleanUrl);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-    if (ready) saveQuiz(config, roundsData);
-  }, [ready, config, roundsData]);
+    if (ready) saveQuiz(config, roundsData, edited);
+  }, [ready, config, roundsData, edited]);
 
   const startNew = () => {
     clearQuiz();
-    setConfig(makeConfig(locale));
     setRoundsData([]);
     setRestored(false);
+    setEdited(false);
     setStep(1);
     setQuizKey((k) => k + 1);
+    if (topic) {
+      setReady(false);
+      startShortQuiz(topic);
+    } else {
+      setConfig(makeConfig(locale));
+    }
   };
 
   const stepLabels = [t('step1'), t('step2')];
@@ -217,13 +248,17 @@ function GeneratorFlow() {
           onChange={setConfig}
           roundsData={roundsData}
           setRoundsData={setRoundsData}
+          onEdit={() => setEdited(true)}
           onNext={() => setStep(2)}
         />
       )}
       {ready && step === 2 && (
         <StepDownload
           config={config}
-          onChange={setConfig}
+          onChange={(c) => {
+            setEdited(true);
+            setConfig(c);
+          }}
           roundsData={roundsData}
           onBack={() => setStep(1)}
         />

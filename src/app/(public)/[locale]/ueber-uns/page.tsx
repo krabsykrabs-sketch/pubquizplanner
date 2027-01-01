@@ -183,7 +183,7 @@ export default async function UeberUnsPage({ params }: { params: Promise<{ local
               {c.allQuestions}
             </Link>{' '}
             ·{' '}
-            <Link href={`/${locale}/generator`} className={linkCls}>
+            <Link href={`/${locale}/generator`} data-gen-src="about" className={linkCls}>
               {c.createQuiz}
             </Link>
           </p>

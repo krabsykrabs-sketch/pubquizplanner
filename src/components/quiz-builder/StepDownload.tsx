@@ -7,6 +7,7 @@ import {
   FileText,
   Loader2,
   MapPin,
+  Play,
   Presentation,
 } from 'lucide-react';
 import { useState } from 'react';
@@ -46,16 +47,11 @@ export default function StepDownload({ config, onChange, roundsData, onBack }: P
   const [generatingPres, setGeneratingPres] = useState(false);
   const [generatingPdf, setGeneratingPdf] = useState(false);
   const [generatingCheat, setGeneratingCheat] = useState(false);
+  const [opening, setOpening] = useState(false);
   const [failed, setFailed] = useState(false);
 
-  const download = async (
-    endpoint: string,
-    fileSuffix: string,
-    setGenerating: (v: boolean) => void,
-    format: DownloadFormat
-  ) => {
-    setGenerating(true);
-    setFailed(false);
+  // Builds one file on the server. Throws on failure, after reporting it.
+  const build = async (endpoint: string, format: DownloadFormat): Promise<Blob> => {
     let status = 0; // 0 = network error
     trackGenerator('download_click', { format });
     try {
@@ -64,6 +60,7 @@ export default function StepDownload({ config, onChange, roundsData, onBack }: P
         headers: {
           'Content-Type': 'application/json',
           'x-quiz-session': getSessionId() ?? '',
+          ...(format === 'present' ? { 'x-quiz-output': 'present' } : {}),
         },
         body: JSON.stringify({
           config: { ...config, title: config.title || t('quizTitleDefault') },
@@ -74,12 +71,27 @@ export default function StepDownload({ config, onChange, roundsData, onBack }: P
         }),
       });
       if (!res.ok) {
-        // Never save the server's error page as if it were the file.
+        // Never use the server's error page as if it were the file.
         status = res.status;
         throw new Error(`${endpoint}: ${res.status}`);
       }
-      const blob = await res.blob();
-      const url = URL.createObjectURL(blob);
+      return await res.blob();
+    } catch (err) {
+      trackGenerator('download_error', { format, status });
+      throw err;
+    }
+  };
+
+  const download = async (
+    endpoint: string,
+    fileSuffix: string,
+    setGenerating: (v: boolean) => void,
+    format: DownloadFormat
+  ) => {
+    setGenerating(true);
+    setFailed(false);
+    try {
+      const url = URL.createObjectURL(await build(endpoint, format));
       const a = document.createElement('a');
       a.href = url;
       // Strip characters that are invalid in file names on common OSes.
@@ -93,9 +105,31 @@ export default function StepDownload({ config, onChange, roundsData, onBack }: P
     } catch (err) {
       console.error(err);
       setFailed(true);
-      trackGenerator('download_error', { format, status });
     }
     setGenerating(false);
+  };
+
+  // Show the slides right here in the browser. The tab has to open inside the
+  // click itself — after the fetch, pop-up blockers would stop it.
+  const handlePresent = async () => {
+    const tab = window.open('', '_blank');
+    if (tab) {
+      tab.document.title = t('loading');
+      tab.document.body.textContent = t('loading');
+    }
+    setOpening(true);
+    setFailed(false);
+    try {
+      // Not revoked: the tab needs the address when it is reloaded.
+      const url = URL.createObjectURL(await build('/api/generate-presentation', 'present'));
+      // Without a new tab, show it in this one (Back returns to the saved quiz).
+      (tab ?? window).location.href = url;
+    } catch (err) {
+      console.error(err);
+      tab?.close();
+      setFailed(true);
+    }
+    setOpening(false);
   };
 
   const handleDownloadPresentation = () =>
@@ -131,12 +165,98 @@ export default function StepDownload({ config, onChange, roundsData, onBack }: P
   const labelCls = 'mb-1 block text-sm font-medium text-[var(--text-muted)]';
 
   return (
-    <div className="mx-auto max-w-xl space-y-8">
+    <div className="mx-auto max-w-5xl space-y-6">
       <h2 className="font-display text-[1.75rem] font-extrabold tracking-[-0.02em] text-[var(--text-strong)]">
         {t('step2')}
       </h2>
 
-      {/* Event details — only needed for the generated files */}
+      <div className="grid items-start gap-6 nav:grid-cols-[minmax(0,1fr)_384px]">
+      {/* What people came for goes first: beside the details on wide screens,
+          above them on phones. */}
+      <Card padding="lg" elevation="raised" className="space-y-3 nav:sticky nav:top-[94px] nav:col-start-2 nav:row-start-1">
+        <h3 className="font-display text-[1.15rem] font-bold text-[var(--text-strong)]">
+          {t('quizReady')}
+        </h3>
+        {failed && (
+          <p role="alert" className="m-0 text-sm font-medium text-[var(--danger)]">
+            {t('downloadError')}
+          </p>
+        )}
+        {outputs.presentation && (
+          <>
+            <Button
+              size="lg"
+              fullWidth
+              onClick={handlePresent}
+              disabled={opening}
+              iconLeft={
+                opening ? (
+                  <Loader2 className="h-5 w-5 animate-spin" aria-hidden />
+                ) : (
+                  <Play className="h-5 w-5" aria-hidden />
+                )
+              }
+            >
+              {opening ? t('generating') : t('presentNow')}
+            </Button>
+            <p className="m-0 pb-2 text-center text-xs text-[var(--text-muted)]">{t('presentHint')}</p>
+          </>
+        )}
+        {outputs.presentation && (
+          <Button
+            fullWidth
+            variant="secondary"
+            onClick={handleDownloadPresentation}
+            disabled={generatingPres}
+            iconLeft={
+              generatingPres ? (
+                <Loader2 className="h-5 w-5 animate-spin" aria-hidden />
+              ) : (
+                <Presentation className="h-5 w-5" aria-hidden />
+              )
+            }
+          >
+            {generatingPres ? t('generating') : t('downloadPresentation')}
+          </Button>
+        )}
+        {outputs.answerSheet && (
+          <Button
+            fullWidth
+            variant="secondary"
+            onClick={handleDownloadAnswerSheet}
+            disabled={generatingPdf}
+            iconLeft={
+              generatingPdf ? (
+                <Loader2 className="h-5 w-5 animate-spin" aria-hidden />
+              ) : (
+                <FileText className="h-5 w-5" aria-hidden />
+              )
+            }
+          >
+            {generatingPdf ? t('generating') : t('downloadAnswerSheet')}
+          </Button>
+        )}
+        {outputs.cheatSheet && (
+          <Button
+            fullWidth
+            variant="secondary"
+            onClick={handleDownloadCheatSheet}
+            disabled={generatingCheat}
+            iconLeft={
+              generatingCheat ? (
+                <Loader2 className="h-5 w-5 animate-spin" aria-hidden />
+              ) : (
+                <ClipboardList className="h-5 w-5" aria-hidden />
+              )
+            }
+          >
+            {generatingCheat ? t('generating') : t('downloadCheatSheet')}
+          </Button>
+        )}
+      </Card>
+
+      <div className="space-y-6 nav:col-start-1 nav:row-start-1">
+      {/* Event details — optional, they end up in the files */}
       <Card padding="lg" className="space-y-4">
         <h3 className="font-display text-[1.15rem] font-bold text-[var(--text-strong)]">
           {t('eventDetails')}
@@ -224,70 +344,6 @@ export default function StepDownload({ config, onChange, roundsData, onBack }: P
         </div>
       </Card>
 
-      {/* Download buttons */}
-      <div className="space-y-4">
-        {failed && (
-          <p role="alert" className="m-0 text-center text-sm font-medium text-[var(--danger)]">
-            {t('downloadError')}
-          </p>
-        )}
-        {outputs.presentation && (
-          <Button
-            size="lg"
-            fullWidth
-            onClick={handleDownloadPresentation}
-            disabled={generatingPres}
-            iconLeft={
-              generatingPres ? (
-                <Loader2 className="h-5 w-5 animate-spin" aria-hidden />
-              ) : (
-                <Presentation className="h-5 w-5" aria-hidden />
-              )
-            }
-          >
-            {generatingPres ? t('generating') : t('downloadPresentation')}
-          </Button>
-        )}
-
-        {outputs.answerSheet && (
-          <Button
-            size="lg"
-            fullWidth
-            variant="secondary"
-            onClick={handleDownloadAnswerSheet}
-            disabled={generatingPdf}
-            iconLeft={
-              generatingPdf ? (
-                <Loader2 className="h-5 w-5 animate-spin" aria-hidden />
-              ) : (
-                <FileText className="h-5 w-5" aria-hidden />
-              )
-            }
-          >
-            {generatingPdf ? t('generating') : t('downloadAnswerSheet')}
-          </Button>
-        )}
-
-        {outputs.cheatSheet && (
-          <Button
-            size="lg"
-            fullWidth
-            variant="secondary"
-            onClick={handleDownloadCheatSheet}
-            disabled={generatingCheat}
-            iconLeft={
-              generatingCheat ? (
-                <Loader2 className="h-5 w-5 animate-spin" aria-hidden />
-              ) : (
-                <ClipboardList className="h-5 w-5" aria-hidden />
-              )
-            }
-          >
-            {generatingCheat ? t('generating') : t('downloadCheatSheet')}
-          </Button>
-        )}
-      </div>
-
       <PurposePoll />
 
       <Button
@@ -298,6 +354,8 @@ export default function StepDownload({ config, onChange, roundsData, onBack }: P
       >
         {t('back')}
       </Button>
+      </div>
+      </div>
     </div>
   );
 }

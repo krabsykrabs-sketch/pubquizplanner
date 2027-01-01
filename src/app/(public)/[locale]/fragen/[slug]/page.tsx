@@ -280,6 +280,7 @@ export default async function CategoryQuestionsPage({
               <Button
                 size="lg"
                 href={quickQuizHref}
+                data-gen-src="category_top"
                 iconLeft={<Zap className="h-5 w-5" aria-hidden />}
               >
                 {seasonalStrings(locale)?.quickCta ?? t('ctaButton')}
@@ -356,7 +357,7 @@ export default async function CategoryQuestionsPage({
         {t('pdfHint', { count: category.count })}
       </p>
 
-      <QuestionList questions={questions} locale={locale} />
+      <QuestionList questions={questions} locale={locale} slug={slug} />
 
       {/* Licence (CC BY-SA 4.0) right where people copy questions. */}
       <p className="mt-6 text-sm text-[var(--text-muted)]">
@@ -405,6 +406,7 @@ export default async function CategoryQuestionsPage({
           <Button
             size="lg"
             href={quickQuizHref}
+            data-gen-src="category_bottom"
             iconRight={<ArrowRight className="h-5 w-5" aria-hidden />}
           >
             {t('ctaButton')}

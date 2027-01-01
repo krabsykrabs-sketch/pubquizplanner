@@ -492,6 +492,22 @@ h1, h2 {
   z-index: 100;
 }
 
+/* Fullscreen button: gone once the deck fills the screen */
+#fullscreen {
+  position: fixed;
+  bottom: 16px;
+  left: 20px;
+  z-index: 100;
+  padding: 8px;
+  border: 0;
+  background: none;
+  color: var(--slide-faint);
+  cursor: pointer;
+}
+#fullscreen:hover { color: var(--slide-accent); }
+#fullscreen svg { display: block; }
+#fullscreen[hidden], :fullscreen #fullscreen { display: none; }
+
 /* Question countdown timer (host-controlled; only on question slides) */
 #qtimer {
   display: none;
@@ -546,6 +562,7 @@ ${slides.join('\n')}
 
 <div id="progress"></div>
 <div id="counter"></div>
+<button id="fullscreen" type="button" aria-label="Fullscreen (F)" title="F" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
 ${timerEnabled ? `<div id="qtimer">
   <div id="qtimer-time"></div>
   <div id="qtimer-controls">
@@ -691,19 +708,28 @@ ${timerEnabled ? `<div id="qtimer">
 
   showSlide(0);
 
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+    else document.exitFullscreen();
+  }
+  // Not offered where the browser can't do it (iPhone).
+  const fullscreenButton = document.getElementById('fullscreen');
+  fullscreenButton.hidden = !document.fullscreenEnabled;
+  fullscreenButton.addEventListener('click', function() {
+    toggleFullscreen();
+    fullscreenButton.blur(); // or the space bar would press it again
+  });
+
   document.addEventListener('keydown', function(e) {
     if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); showSlide(current + 1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); showSlide(current - 1); }
     if (e.key === 't' || e.key === 'T') toggleTimer();
-    if (e.key === 'f' || e.key === 'F') {
-      if (!document.fullscreenElement) document.documentElement.requestFullscreen();
-      else document.exitFullscreen();
-    }
+    if (e.key === 'f' || e.key === 'F') toggleFullscreen();
   });
 
   // Clicks on the timer widget control the timer, not slide navigation.
   document.addEventListener('click', function(e) {
-    if (e.target.closest('#qtimer')) return;
+    if (e.target.closest('#qtimer, #fullscreen')) return;
     if (e.clientX > window.innerWidth / 2) showSlide(current + 1);
     else showSlide(current - 1);
   });

@@ -71,6 +71,30 @@ export async function fetchQuestionsForRound(
   return rows;
 }
 
+/** Every question of a category a visitor can pick from — the same set, in the
+ *  same order, as the public category page. Doesn't touch times_served. */
+export async function fetchCategoryQuestions(
+  categoryId: number,
+  locale: string = SOURCE_LOCALE
+): Promise<PublicQuestion[]> {
+  if (locale === SOURCE_LOCALE) {
+    return query<PublicQuestion>(
+      `SELECT ${PUBLIC_QUESTION_DE} FROM questions q
+       WHERE q.category_id = $1 AND q.status = 'approved' AND ${inSourceLocale()}
+       ORDER BY q.id`,
+      [categoryId]
+    );
+  }
+  return query<PublicQuestion>(
+    `SELECT ${PUBLIC_QUESTION_TRANSLATED} FROM questions q
+     JOIN question_translations t
+       ON t.question_id = q.id AND t.locale = $2 AND t.status IN ('machine', 'reviewed')
+     WHERE q.category_id = $1 AND q.status = 'approved'
+     ORDER BY q.id`,
+    [categoryId, locale]
+  );
+}
+
 // Quality signal (since 2026-11-21, see scripts/migrate-add-swap-tracking.mjs):
 // shown_count = how often a question appeared in a generator preview,
 // swap_count = how often a visitor swapped it out. Callers only count tracked

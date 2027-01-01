@@ -4,6 +4,7 @@
 // actions split the journey into steps. Shared by the client tracker, the API
 // allow-list and the admin dashboard.
 export const GENERATOR_ACTIONS = [
+  'open', // generator opened: meta.src = the link that led here (since 2026-12-31)
   'customize', // changed the quiz: meta.kind
   'round_view', // opened another round in the preview: meta.round
   'to_download', // reached step 2
@@ -14,11 +15,28 @@ export const GENERATOR_ACTIONS = [
 ] as const;
 export type GeneratorAction = (typeof GENERATOR_ACTIONS)[number];
 
-export const CUSTOMIZE_KINDS = ['category', 'count', 'add_round', 'remove_round', 'reroll', 'swap'] as const;
+export const CUSTOMIZE_KINDS = ['category', 'count', 'add_round', 'remove_round', 'reroll', 'swap', 'pick'] as const;
 export type CustomizeKind = (typeof CUSTOMIZE_KINDS)[number];
 
-export const DOWNLOAD_FORMATS = ['slides', 'answer_sheet', 'cheat_sheet'] as const;
+/** 'present' = slides opened in a browser tab instead of downloaded. */
+export const DOWNLOAD_FORMATS = ['present', 'slides', 'answer_sheet', 'cheat_sheet'] as const;
 export type DownloadFormat = (typeof DOWNLOAD_FORMATS)[number];
+
+/** Links into the generator, set as data-gen-src on the link itself (see
+ *  lib/generator-source.ts). 'direct' = no marked link was clicked. */
+export const GENERATOR_SOURCES = [
+  'header',
+  'home_quick',
+  'home_build',
+  'category_top',
+  'category_inline',
+  'category_bottom',
+  'questions_index',
+  'seasonal_teaser',
+  'about',
+  'direct',
+] as const;
+export type GeneratorSource = (typeof GENERATOR_SOURCES)[number];
 
 /** Only generator sessions from this day on carry the actions above. */
 export const GENERATOR_TRACKING_SINCE = '2026-11-14';
@@ -53,6 +71,9 @@ export function cleanGeneratorEvent(
   const m = meta ?? {};
   const out: Record<string, string | number> = { action };
   switch (action) {
+    case 'open':
+      out.src = isOneOf(GENERATOR_SOURCES, m.src) ? m.src : 'direct';
+      break;
     case 'customize':
       if (!isOneOf(CUSTOMIZE_KINDS, m.kind)) return null;
       out.kind = m.kind;

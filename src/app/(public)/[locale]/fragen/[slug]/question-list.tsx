@@ -8,19 +8,31 @@ import type { PublicQuestion } from '@/types/quiz';
 interface Props {
   questions: PublicQuestion[];
   locale: string;
+  /** Canonical category slug: the generator links below keep this topic. */
+  slug: string;
 }
 
-export function QuestionList({ questions, locale }: Props) {
+export function QuestionList({ questions, locale, slug }: Props) {
   return (
     <div className="space-y-3">
       {questions.map((q, index) => (
-        <QuestionItem key={q.id} question={q} index={index} locale={locale} />
+        <QuestionItem key={q.id} question={q} index={index} locale={locale} slug={slug} />
       ))}
     </div>
   );
 }
 
-function QuestionItem({ question: q, index, locale }: { question: PublicQuestion; index: number; locale: string }) {
+function QuestionItem({
+  question: q,
+  index,
+  locale,
+  slug,
+}: {
+  question: PublicQuestion;
+  index: number;
+  locale: string;
+  slug: string;
+}) {
   const t = useTranslations('fragen');
   // CTA box after every 10 questions
   const showCta = (index + 1) % 10 === 0;
@@ -59,7 +71,8 @@ function QuestionItem({ question: q, index, locale }: { question: PublicQuestion
             {t('inlineCtaText')}
           </p>
           <Link
-            href={`/${locale}/generator`}
+            href={`/${locale}/generator?cat=${slug}`}
+            data-gen-src="category_inline"
             className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--link)] no-underline transition-colors hover:text-[var(--link-hover)]"
           >
             {t('ctaButton')}

@@ -18,12 +18,18 @@ export async function GET(request: NextRequest) {
       ? `date_trunc('day', ${since})`
       : `date_trunc('day', (SELECT coalesce(min(created_at), now()) FROM events))`;
 
-  const [totals, daily, topPages, entryPages, referrers, countries, devices, locales, transitions, funnel, reports, purposes, qrScans, genFunnel, swapByCat, swapByDiff, swapTop] =
+  // Previews only count for visits that also have a page view. Until 2026-12-31
+  // 'quiz_generated' was logged for bots and test runs too (103 on the
+  // afternoon of 2026-12-15 alone); they never sent anything else.
+  const isVisit = `session_id IN (SELECT session_id FROM events WHERE event_type = 'page_view' AND session_id IS NOT NULL)`;
+
+  const [totals, daily, topPages, entryPages, referrers, countries, devices, locales, transitions, funnel, reports, purposes, qrScans, genFunnel, genSources, swapByCat, swapByDiff, swapTop] =
     await Promise.all([
       query<{
         pageviews: string;
         sessions: string;
         generated: string;
+        presented: string;
         dl_slides: string;
         dl_sheet: string;
         dl_cheat: string;
@@ -38,7 +44,8 @@ export async function GET(request: NextRequest) {
         `SELECT
            count(*) FILTER (WHERE event_type = 'page_view') AS pageviews,
            count(DISTINCT session_id) FILTER (WHERE event_type = 'page_view' AND session_id IS NOT NULL) AS sessions,
-           count(*) FILTER (WHERE event_type = 'quiz_generated') AS generated,
+           count(*) FILTER (WHERE event_type = 'quiz_generated' AND ${isVisit}) AS generated,
+           count(*) FILTER (WHERE event_type = 'present_slides' AND session_id IS NOT NULL) AS presented,
            count(*) FILTER (WHERE event_type = 'download_slides' AND session_id IS NOT NULL) AS dl_slides,
            count(*) FILTER (WHERE event_type = 'download_answer_sheet' AND session_id IS NOT NULL) AS dl_sheet,
            count(*) FILTER (WHERE event_type = 'download_cheat_sheet' AND session_id IS NOT NULL) AS dl_cheat,
@@ -51,7 +58,7 @@ export async function GET(request: NextRequest) {
            SELECT date_trunc('day', created_at) AS day,
                   count(*) FILTER (WHERE event_type = 'page_view') AS pageviews,
                   count(DISTINCT session_id) FILTER (WHERE event_type = 'page_view' AND session_id IS NOT NULL) AS sessions,
-                  count(*) FILTER (WHERE event_type = 'quiz_generated') AS generated,
+                  count(*) FILTER (WHERE event_type = 'quiz_generated' AND ${isVisit}) AS generated,
                   count(*) FILTER (WHERE event_type LIKE 'download%' AND session_id IS NOT NULL) AS downloads
            FROM events WHERE created_at >= ${since}
            GROUP BY 1
@@ -93,15 +100,21 @@ export async function GET(request: NextRequest) {
            AND referrer !~* '//(localhost|127\\.0\\.0\\.1|0\\.0\\.0\\.0|\\[::1\\])([:/]|$)'
          GROUP BY 1 ORDER BY count(*) DESC LIMIT 200`
       ),
-      // Visitor countries, approximated from the Accept-Language region that
-      // /api/track stores in meta. Only events since that deploy carry it.
+      // Visitor countries. Every view gets the visit's latest known country:
+      // until 2026-12-31 the first view of a visit carried only a guess from
+      // the browser language (Dutch visitor, English browser -> "GB").
       query<{ country: string; views: string; sessions: string }>(
-        `SELECT upper(meta->>'country') AS country,
-                count(*) AS views,
-                count(DISTINCT session_id) AS sessions
-         FROM events
-         WHERE event_type = 'page_view' AND created_at >= ${since}
-           AND meta->>'country' ~* '^[a-z]{2}$'
+        `SELECT country, count(*) AS views, count(DISTINCT session_id) AS sessions
+         FROM (
+           SELECT session_id,
+                  upper(first_value(meta->>'country') OVER (
+                    PARTITION BY coalesce(session_id, id::text)
+                    ORDER BY (meta->>'country') IS NULL, created_at DESC, id DESC
+                  )) AS country
+           FROM events
+           WHERE event_type = 'page_view' AND created_at >= ${since}
+         ) v
+         WHERE country ~ '^[A-Z]{2}$'
          GROUP BY 1 ORDER BY count(*) DESC LIMIT 200`
       ),
       // Device split, from the coarse class /api/track stores in meta. Only
@@ -140,8 +153,8 @@ export async function GET(request: NextRequest) {
         `SELECT
            count(DISTINCT session_id) FILTER (WHERE event_type = 'page_view') AS sessions,
            count(DISTINCT session_id) FILTER (WHERE event_type = 'page_view' AND path LIKE '%/generator%') AS generator_sessions,
-           count(DISTINCT session_id) FILTER (WHERE event_type = 'quiz_generated') AS generated_sessions,
-           count(DISTINCT session_id) FILTER (WHERE event_type LIKE 'download%') AS download_sessions
+           count(DISTINCT session_id) FILTER (WHERE event_type = 'quiz_generated' AND ${isVisit}) AS generated_sessions,
+           count(DISTINCT session_id) FILTER (WHERE event_type LIKE 'download%' OR event_type = 'present_slides') AS download_sessions
          FROM events
          WHERE session_id IS NOT NULL AND created_at >= ${since}`
       ),
@@ -173,7 +186,8 @@ export async function GET(request: NextRequest) {
       ),
       // Generator journey per visit, only for visits since the funnel
       // instrumentation shipped (older visits have no 'generator_action').
-      // Base = visits whose preview loaded ('quiz_generated').
+      // Base = visits whose preview loaded ('quiz_generated'). 'Got' includes
+      // slides opened in the browser.
       query<{
         base: string;
         customized: string;
@@ -191,7 +205,7 @@ export async function GET(request: NextRequest) {
         `WITH win AS (SELECT GREATEST(${since}, '${GENERATOR_TRACKING_SINCE}'::timestamptz) AS t),
          base AS (
            SELECT DISTINCT session_id FROM events, win
-           WHERE event_type = 'quiz_generated' AND session_id IS NOT NULL AND created_at >= win.t
+           WHERE event_type = 'quiz_generated' AND created_at >= win.t AND ${isVisit}
          ),
          acts AS (
            SELECT session_id,
@@ -208,7 +222,7 @@ export async function GET(request: NextRequest) {
          ),
          dl AS (
            SELECT DISTINCT session_id FROM events, win
-           WHERE event_type IN ('download_slides', 'download_answer_sheet', 'download_cheat_sheet')
+           WHERE event_type IN ('present_slides', 'download_slides', 'download_answer_sheet', 'download_cheat_sheet')
              AND session_id IS NOT NULL AND created_at >= win.t
          ),
          j AS (
@@ -230,6 +244,29 @@ export async function GET(request: NextRequest) {
                 percentile_cont(0.5) WITHIN GROUP (ORDER BY seconds) FILTER (WHERE NOT got_download) AS no_dl_median_s,
                 percentile_cont(0.5) WITHIN GROUP (ORDER BY seconds) FILTER (WHERE got_download) AS dl_median_s
          FROM j`
+      ),
+      // Which link led into the generator, and what came of it. First source per
+      // visit; recorded since 2026-12-31.
+      query<{ src: string; visits: string; got: string; quick_exits: string }>(
+        `WITH o AS (
+           SELECT DISTINCT ON (session_id) session_id, meta->>'src' AS src
+           FROM events
+           WHERE event_type = 'generator_action' AND meta->>'action' = 'open' AND created_at >= ${since}
+           ORDER BY session_id, created_at
+         ),
+         r AS (
+           SELECT session_id,
+                  bool_or(event_type IN ('present_slides', 'download_slides', 'download_answer_sheet', 'download_cheat_sheet')) AS got,
+                  max((meta->>'seconds')::int) FILTER (WHERE meta->>'action' = 'exit') AS seconds
+           FROM events
+           WHERE session_id IN (SELECT session_id FROM o) AND created_at >= ${since}
+           GROUP BY session_id
+         )
+         SELECT o.src, count(*) AS visits,
+                count(*) FILTER (WHERE r.got) AS got,
+                count(*) FILTER (WHERE NOT r.got AND r.seconds < 30) AS quick_exits
+         FROM o JOIN r USING (session_id)
+         GROUP BY 1 ORDER BY count(*) DESC`
       ),
       // Question quality: swap rate = swapped out / shown in a generator
       // preview. Cumulative since SWAP_TRACKING_SINCE (not range-filtered),
@@ -266,6 +303,7 @@ export async function GET(request: NextRequest) {
       sessions: n(t?.sessions),
       generated: n(t?.generated),
       downloads: {
+        present: n(t?.presented),
         slides: n(t?.dl_slides),
         answerSheet: n(t?.dl_sheet),
         cheatSheet: n(t?.dl_cheat),
@@ -336,6 +374,12 @@ export async function GET(request: NextRequest) {
         downloadMedianSeconds: med(g?.dl_median_s),
       };
     })(),
+    generatorSources: genSources.map((g) => ({
+      src: g.src,
+      visits: n(g.visits),
+      got: n(g.got),
+      quickExits: n(g.quick_exits),
+    })),
     reportedQuestions: reports.map((r) => ({
       questionId: n(r.question_id),
       reports: n(r.reports),

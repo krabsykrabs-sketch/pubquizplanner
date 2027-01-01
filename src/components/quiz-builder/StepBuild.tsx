@@ -1,9 +1,9 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Brain, Dices, Plus, RefreshCw, X } from 'lucide-react';
+import { ArrowRight, Brain, Dices, ListChecks, Plus, RefreshCw, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import type { Category, QuizConfig, QuizQuestion, RoundConfig } from '@/types/quiz';
+import type { Category, PublicQuestion, QuizConfig, QuizQuestion, RoundConfig } from '@/types/quiz';
 import CategorySelector from '@/components/CategorySelector';
 import QuestionCard from '@/components/QuestionCard';
 import Button from '@/components/ds/Button';
@@ -12,7 +12,9 @@ import Select from '@/components/ds/Select';
 import { categoryIcon } from '@/lib/category-visuals';
 import { getSessionId } from '@/lib/session-id';
 import { trackGenerator } from '@/lib/generator-track';
+import type { CustomizeKind } from '@/lib/generator-events';
 import type { RoundQuestions } from '@/lib/saved-quiz';
+import QuestionPicker from './QuestionPicker';
 
 const MIN_ROUNDS = 3;
 const MAX_ROUNDS = 8;
@@ -33,6 +35,8 @@ interface Props {
   onChange: (config: QuizConfig) => void;
   roundsData: RoundQuestions[];
   setRoundsData: React.Dispatch<React.SetStateAction<RoundQuestions[]>>;
+  /** The visitor changed the quiz (as opposed to just looking at it). */
+  onEdit: () => void;
   onNext: () => void;
 }
 
@@ -43,6 +47,7 @@ export default function StepBuild({
   onChange,
   roundsData,
   setRoundsData,
+  onEdit,
   onNext,
 }: Props) {
   const t = useTranslations('generator');
@@ -53,6 +58,11 @@ export default function StepBuild({
   const [swapping, setSwapping] = useState<string | null>(null);
   // One round is shown at a time; the switcher above the panel navigates.
   const [activeRound, setActiveRound] = useState(0);
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const customized = (kind: CustomizeKind) => {
+    onEdit();
+    trackGenerator('customize', { kind });
+  };
   // Rounds opened in the preview beyond the first (each logged once).
   const viewedRounds = useRef(new Set<number>([0]));
   const viewRound = (i: number) => {
@@ -83,7 +93,7 @@ export default function StepBuild({
     return res.json();
   };
 
-  const numberQuestions = (qs: QuizQuestion[], roundIndex: number) =>
+  const numberQuestions = (qs: PublicQuestion[], roundIndex: number): QuizQuestion[] =>
     qs.map((q, j) => ({ ...q, roundNumber: roundIndex + 1, questionNumber: j + 1 }));
 
   // Mount: load categories, prefill unconfigured rounds with distinct
@@ -145,19 +155,32 @@ export default function StepBuild({
       j === skipIndex ? [] : r.questions.map((q) => q.id)
     );
 
-  // Change category/count for a round and regenerate its questions in place.
+  // Change category/count for a round. A new category brings new questions; a
+  // new count keeps what is there and only drops or adds the difference, so
+  // hand-picked questions survive.
   const updateRound = async (i: number, updates: Partial<RoundConfig>) => {
-    trackGenerator('customize', { kind: 'categoryId' in updates ? 'category' : 'count' });
+    const newCategory = 'categoryId' in updates;
+    customized(newCategory ? 'category' : 'count');
     const rounds = [...config.rounds];
     rounds[i] = { ...rounds[i], ...updates };
     onChange({ ...config, rounds, numberOfRounds: rounds.length });
 
     setRoundLoading(i, true);
     try {
-      const qs = await fetchQuestions(rounds[i], excludeIdsExcept(i));
+      const kept = newCategory
+        ? []
+        : (roundsData[i]?.questions ?? []).slice(0, rounds[i].questionsPerRound);
+      const missing = rounds[i].questionsPerRound - kept.length;
+      const added =
+        missing > 0
+          ? await fetchQuestions(
+              { ...rounds[i], questionsPerRound: missing },
+              excludeIdsExcept(newCategory ? i : null)
+            )
+          : [];
       setRoundsData((prev) => {
         const next = [...prev];
-        next[i] = { questions: numberQuestions(qs, i), expanded: true };
+        next[i] = { questions: numberQuestions([...kept, ...added], i), expanded: true };
         return next;
       });
     } catch {
@@ -166,9 +189,23 @@ export default function StepBuild({
     setRoundLoading(i, false);
   };
 
+  // The visitor's own selection replaces the round's questions.
+  const applyPicked = (i: number, qs: PublicQuestion[]) => {
+    customized('pick');
+    setPickerOpen(false);
+    const rounds = [...config.rounds];
+    rounds[i] = { ...rounds[i], questionsPerRound: qs.length };
+    onChange({ ...config, rounds });
+    setRoundsData((prev) => {
+      const next = [...prev];
+      next[i] = { questions: numberQuestions(qs, i), expanded: true };
+      return next;
+    });
+  };
+
   // Fresh questions for the same configuration (exclude the current ones too).
   const rerollRound = async (i: number) => {
-    trackGenerator('customize', { kind: 'reroll' });
+    customized('reroll');
     setRoundLoading(i, true);
     try {
       const exclude = [
@@ -193,7 +230,7 @@ export default function StepBuild({
 
   const addRound = async () => {
     if (config.rounds.length >= MAX_ROUNDS) return;
-    trackGenerator('customize', { kind: 'add_round' });
+    customized('add_round');
     const usedIds = new Set(config.rounds.map((r) => r.categoryId));
     const unused = categories.filter((c) => !usedIds.has(c.id));
     const pool = unused.length > 0 ? unused : categories;
@@ -230,7 +267,7 @@ export default function StepBuild({
 
   const removeRound = (i: number) => {
     if (config.rounds.length <= MIN_ROUNDS) return;
-    trackGenerator('customize', { kind: 'remove_round' });
+    customized('remove_round');
     const rounds = config.rounds
       .filter((_, j) => j !== i)
       .map((r, j) => ({ ...r, roundNumber: j + 1 }));
@@ -241,7 +278,7 @@ export default function StepBuild({
 
   const handleSwap = async (roundIndex: number, questionIndex: number) => {
     const swapKey = `${roundIndex}-${questionIndex}`;
-    trackGenerator('customize', { kind: 'swap' });
+    customized('swap');
     setSwapping(swapKey);
     try {
       const res = await fetch('/api/swap', {
@@ -307,6 +344,7 @@ export default function StepBuild({
   const isLoading = loadingRounds.has(current);
 
   return (
+    <>
     <div className="mx-auto max-w-3xl space-y-5">
       {/* The quiz is usable as it is: offer the way out before the long list. */}
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -419,7 +457,7 @@ export default function StepBuild({
             }
             title={t('questionsPerRound')}
           >
-            {[5, 8, 10].map((n) => (
+            {[...new Set([5, 8, 10, round.questionsPerRound])].sort((a, b) => a - b).map((n) => (
               <option key={n} value={n}>
                 {t('questionsCount', { count: n })}
               </option>
@@ -448,6 +486,15 @@ export default function StepBuild({
 
         {/* Questions */}
         <div className="space-y-3 px-5 py-4">
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() => setPickerOpen(true)}
+            disabled={isLoading || (round.categoryId <= 0 && categories.length === 0)}
+            iconLeft={<ListChecks className="h-4 w-4" aria-hidden />}
+          >
+            {t('pickQuestions')}
+          </Button>
           {isLoading ? (
             <p className="animate-pulse py-6 text-center text-[var(--text-muted)]">
               {t('loading')}
@@ -475,5 +522,24 @@ export default function StepBuild({
         {t('toDownload')}
       </Button>
     </div>
+      {pickerOpen && (
+        <QuestionPicker
+          locale={config.locale}
+          categoryId={round.categoryId}
+          title={`${t('round')} ${current + 1} · ${round.categoryName}`}
+          categories={categories}
+          current={data?.questions ?? []}
+          usedIn={
+            new Map(
+              roundsData.flatMap((r, j) =>
+                j === current ? [] : r.questions.map((q): [number, number] => [q.id, j + 1])
+              )
+            )
+          }
+          onApply={(qs) => applyPicked(current, qs)}
+          onClose={() => setPickerOpen(false)}
+        />
+      )}
+    </>
   );
 }

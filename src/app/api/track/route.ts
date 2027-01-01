@@ -1,16 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { logEvent } from '@/lib/events';
+import { logEvent, sanitizeSessionId, setVisitCountry } from '@/lib/events';
 import { shouldTrackRequest } from '@/lib/track-guard';
 
 const SELF_REFERRER_RE = /^https?:\/\/(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])(:|\/|$)/i;
 
-// Visitor country, approximated privacy-friendly from the browser's
-// Accept-Language region tag (de-DE → DE). No IPs are stored or looked up.
+// Fallback country from the browser's Accept-Language region tag (de-DE → DE),
+// used only when the client couldn't resolve one. English tags are skipped:
+// en-GB/en-US browsers are common everywhere, so they say nothing about where
+// someone is — unknown beats wrong. No IPs are stored or looked up.
 function countryFromAcceptLanguage(header: string | null): string | null {
   if (!header) return null;
   for (const tag of header.split(',')) {
-    const m = tag.trim().match(/^[a-zA-Z]{2,3}-([a-zA-Z]{2})(?:-|;|$)/);
-    if (m) return m[1].toUpperCase();
+    const m = tag.trim().match(/^([a-zA-Z]{2,3})-([a-zA-Z]{2})(?:-|;|$)/);
+    if (m && m[1].toLowerCase() !== 'en') return m[2].toUpperCase();
   }
   return null;
 }
@@ -32,6 +34,20 @@ export async function POST(request: NextRequest) {
     if (!shouldTrackRequest(request)) return new NextResponse(null, { status: 204 });
 
     const body = await request.json();
+    // Prefer the precise country the client resolved (geojs.io geo-IP; no IP
+    // reaches or is stored by us), fall back to the Accept-Language region.
+    const clientCountry =
+      typeof body.country === 'string' && /^[A-Za-z]{2}$/.test(body.country)
+        ? body.country.toUpperCase()
+        : null;
+
+    // Follow-up to a visit's first view, once the country is known.
+    if (body.type === 'country') {
+      const sessionId = sanitizeSessionId(body.sessionId);
+      if (sessionId && clientCountry) await setVisitCountry(sessionId, clientCountry);
+      return new NextResponse(null, { status: 204 });
+    }
+
     const path = typeof body.path === 'string' ? body.path : null;
 
     // Only public page views; ignore admin and malformed paths
@@ -45,12 +61,6 @@ export async function POST(request: NextRequest) {
       return new NextResponse(null, { status: 204 });
     }
 
-    // Prefer the precise country the client resolved (geojs.io geo-IP; no IP
-    // reaches or is stored by us), fall back to the Accept-Language region.
-    const clientCountry =
-      typeof body.country === 'string' && /^[A-Za-z]{2}$/.test(body.country)
-        ? body.country.toUpperCase()
-        : null;
     const country =
       clientCountry ?? countryFromAcceptLanguage(request.headers.get('accept-language'));
 

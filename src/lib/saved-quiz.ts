@@ -14,6 +14,8 @@ interface SavedQuiz {
   savedAt: number;
   config: QuizConfig;
   rounds: RoundQuestions[];
+  /** Did the visitor change anything? Missing (saved before 2026-12-31) = yes. */
+  edited?: boolean;
 }
 
 const KEY = 'pqp_quiz';
@@ -24,10 +26,10 @@ const isComplete = (config: QuizConfig, rounds: RoundQuestions[]) =>
   rounds.length === config.rounds.length &&
   rounds.every((r) => r.questions.length > 0);
 
-export function saveQuiz(config: QuizConfig, rounds: RoundQuestions[]): void {
+export function saveQuiz(config: QuizConfig, rounds: RoundQuestions[], edited: boolean): void {
   if (!isComplete(config, rounds)) return;
   try {
-    const data: SavedQuiz = { v: 1, savedAt: Date.now(), config, rounds };
+    const data: SavedQuiz = { v: 1, savedAt: Date.now(), config, rounds, edited };
     localStorage.setItem(KEY, JSON.stringify(data));
   } catch {
     // storage blocked or full — the generator works without it
@@ -35,7 +37,9 @@ export function saveQuiz(config: QuizConfig, rounds: RoundQuestions[]): void {
 }
 
 /** The saved quiz in this language, or null (none, expired, unreadable). */
-export function loadQuiz(locale: string): Pick<SavedQuiz, 'config' | 'rounds'> | null {
+export function loadQuiz(
+  locale: string
+): (Pick<SavedQuiz, 'config' | 'rounds'> & { edited: boolean }) | null {
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return null;
@@ -45,7 +49,7 @@ export function loadQuiz(locale: string): Pick<SavedQuiz, 'config' | 'rounds'> |
       return null;
     }
     if (data.config.locale !== locale || !isComplete(data.config, data.rounds)) return null;
-    return { config: data.config, rounds: data.rounds };
+    return { config: data.config, rounds: data.rounds, edited: data.edited !== false };
   } catch {
     return null;
   }

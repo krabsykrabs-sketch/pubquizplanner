@@ -131,7 +131,7 @@ export default function CategorySection({
                   {t('categoriesEmptyText')}
                 </p>
               </div>
-              <Button href={`/${locale}/generator`}>{t('cta')}</Button>
+              <Button href={`/${locale}/generator`} data-gen-src="home_build">{t('cta')}</Button>
             </div>
           </div>
         )}

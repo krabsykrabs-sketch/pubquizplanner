@@ -151,7 +151,18 @@
     "downloadError": "Der Download hat nicht geklappt. Bitte versuch es noch einmal.",
     "loadError": "Die Fragen konnten nicht geladen werden.",
     "retry": "Erneut versuchen",
-    "metaDescription": "Stell in wenigen Minuten dein Pub Quiz zusammen: Kategorien wählen, Fragen tauschen, Präsentation und Antwortbogen herunterladen. Kostenlos und ohne Anmeldung."
+    "metaDescription": "Stell in wenigen Minuten dein Pub Quiz zusammen: Kategorien wählen, Fragen tauschen, Präsentation und Antwortbogen herunterladen. Kostenlos und ohne Anmeldung.",
+    "quizReady": "Dein Quiz ist fertig",
+    "presentNow": "Jetzt präsentieren",
+    "presentHint": "Öffnet die Folien direkt im Browser, ohne Download.",
+    "pickQuestions": "Fragen selbst auswählen",
+    "pickSearch": "Fragen durchsuchen",
+    "pickSelected": "{count} von höchstens {max} ausgewählt",
+    "pickClear": "Auswahl leeren",
+    "pickApply": "Übernehmen",
+    "pickUsed": "Schon in Runde {round}",
+    "pickNone": "Keine passende Frage gefunden.",
+    "cancel": "Abbrechen"
   },
   "fragen": {
     "indexTitle": "Quizfragen mit Antworten & Lösungen – kostenlos",

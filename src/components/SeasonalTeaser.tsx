@@ -163,6 +163,7 @@ function Promo({
           <Button
             size="lg"
             href={`/${copy.locale}/generator?quick=1&cat=${slug}`}
+            data-gen-src="seasonal_teaser"
             iconLeft={<Zap className="h-5 w-5" aria-hidden />}
           >
             {copy.quickCta}

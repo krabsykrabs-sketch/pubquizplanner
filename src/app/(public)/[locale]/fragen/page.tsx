@@ -335,6 +335,7 @@ export default async function FragenIndexPage({
           <Button
             size="lg"
             href={`/${locale}/generator`}
+            data-gen-src="questions_index"
             iconRight={<ArrowRight className="h-5 w-5" aria-hidden />}
           >
             {t('ctaButton')}

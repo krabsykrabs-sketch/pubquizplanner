@@ -151,7 +151,18 @@
     "downloadError": "Nedladdningen misslyckades. Försök igen.",
     "loadError": "Frågorna kunde inte laddas.",
     "retry": "Försök igen",
-    "metaDescription": "Sätt ihop ditt eget pubquiz på några minuter: välj kategorier, byt frågor och ladda ner presentation och svarsblankett. Gratis och utan registrering."
+    "metaDescription": "Sätt ihop ditt eget pubquiz på några minuter: välj kategorier, byt frågor och ladda ner presentation och svarsblankett. Gratis och utan registrering.",
+    "quizReady": "Ditt quiz är klart",
+    "presentNow": "Presentera nu",
+    "presentHint": "Öppnar bilderna direkt i webbläsaren, utan nedladdning.",
+    "pickQuestions": "Välj frågor själv",
+    "pickSearch": "Sök bland frågorna",
+    "pickSelected": "{count} av högst {max} valda",
+    "pickClear": "Rensa urvalet",
+    "pickApply": "Använd",
+    "pickUsed": "Finns redan i runda {round}",
+    "pickNone": "Ingen passande fråga hittades.",
+    "cancel": "Avbryt"
   },
   "fragen": {
     "indexTitle": "Pubquizfrågor och svar – gratis",

@@ -151,7 +151,18 @@
     "downloadError": "La descarga ha fallado. Inténtalo de nuevo.",
     "loadError": "No se han podido cargar las preguntas.",
     "retry": "Reintentar",
-    "metaDescription": "Crea tu propio quiz en pocos minutos: elige categorías, cambia preguntas y descarga la presentación y la hoja de respuestas. Gratis y sin registro."
+    "metaDescription": "Crea tu propio quiz en pocos minutos: elige categorías, cambia preguntas y descarga la presentación y la hoja de respuestas. Gratis y sin registro.",
+    "quizReady": "Tu quiz está listo",
+    "presentNow": "Presentar ahora",
+    "presentHint": "Abre las diapositivas en el navegador, sin descargar nada.",
+    "pickQuestions": "Elegir las preguntas",
+    "pickSearch": "Buscar preguntas",
+    "pickSelected": "{count} de un máximo de {max}",
+    "pickClear": "Borrar selección",
+    "pickApply": "Aplicar",
+    "pickUsed": "Ya está en la ronda {round}",
+    "pickNone": "No se ha encontrado ninguna pregunta.",
+    "cancel": "Cancelar"
   },
   "fragen": {
     "indexTitle": "Preguntas de quiz con respuestas – gratis",

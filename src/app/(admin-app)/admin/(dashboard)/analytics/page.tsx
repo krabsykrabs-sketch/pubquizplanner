@@ -16,6 +16,8 @@ interface Analytics {
       categoryPdf: number;
       /** Download hits without a visit id (direct URL hits, scrapers) — excluded above. */
       unverified?: number;
+      /** Slides opened in the browser instead of downloaded. */
+      present?: number;
     };
   };
   daily: { day: string; pageviews: number; sessions: number; generated: number; downloads: number }[];
@@ -63,6 +65,8 @@ interface Analytics {
     noDownloadMedianSeconds: number | null;
     downloadMedianSeconds: number | null;
   };
+  /** Which link led into the generator (first per visit). */
+  generatorSources?: { src: string; visits: number; got: number; quickExits: number }[];
   /** Answers to the generator's "Wofür ist dein Quiz?" poll. */
   purposes?: { purpose: string; count: number }[];
   /** Scans of the "Eigenes Quiz erstellen" QR codes, by surface. */
@@ -82,6 +86,19 @@ const RANGES = [
   { days: 90, label: '90 Tage' },
   { days: 0, label: 'Gesamt' },
 ];
+
+const GENERATOR_SOURCE_LABELS: Record<string, string> = {
+  header: 'Button im Seitenkopf',
+  home_quick: 'Startseite: Überrasch mich',
+  home_build: 'Startseite: Quiz zusammenstellen',
+  category_top: 'Fragenseite: Button oben',
+  category_inline: 'Fragenseite: Link zwischen den Fragen',
+  category_bottom: 'Fragenseite: Button unten',
+  questions_index: 'Fragen-Übersicht',
+  seasonal_teaser: 'Saison-Banner',
+  about: 'Über uns',
+  direct: 'Direkt / unbekannt',
+};
 
 function downloadFile(filename: string, content: string, mime: string) {
   const url = URL.createObjectURL(new Blob([content], { type: mime }));
@@ -111,6 +128,7 @@ function buildCsv(data: Analytics, rangeLabel: string): string {
       ['sessions', data.totals.sessions],
       ['pageviews', data.totals.pageviews],
       ['quizzes_generated', data.totals.generated],
+      ['slides_presented_in_browser', d.present ?? 0],
       ['downloads_slides', d.slides],
       ['downloads_answer_sheet', d.answerSheet],
       ['downloads_cheat_sheet', d.cheatSheet],
@@ -125,6 +143,8 @@ function buildCsv(data: Analytics, rangeLabel: string): string {
     ]),
     csvBlock('Täglich', ['day', 'pageviews', 'sessions', 'quizzes', 'downloads'],
       data.daily.map((r) => [r.day, r.pageviews, r.sessions, r.generated, r.downloads])),
+    csvBlock('Wege in den Generator', ['source', 'visits', 'got_file_or_presented', 'left_under_30s'],
+      (data.generatorSources ?? []).map((g) => [g.src, g.visits, g.got, g.quickExits])),
     csvBlock('Meistbesuchte Seiten', ['path', 'views', 'sessions'],
       data.topPages.map((p) => [p.path, p.views, p.sessions])),
     csvBlock('Einstiegsseiten', ['path', 'entries'],
@@ -304,8 +324,8 @@ export default function AnalyticsPage() {
                       ['Quiz angepasst', data.generatorFunnel.customized],
                       ['Weitere Runden angesehen', data.generatorFunnel.browsed],
                       ['Schritt 2 (Download) erreicht', data.generatorFunnel.reachedDownload],
-                      ['Download geklickt', data.generatorFunnel.clickedDownload],
-                      ['Download erhalten', data.generatorFunnel.gotDownload],
+                      ['Download / Präsentieren geklickt', data.generatorFunnel.clickedDownload],
+                      ['Download erhalten / präsentiert', data.generatorFunnel.gotDownload],
                     ] as [string, number][]
                   ).map(([label, value]) => (
                     <FunnelBar key={label} label={label} value={value} max={data.generatorFunnel!.base} />
@@ -321,6 +341,19 @@ export default function AnalyticsPage() {
                 </>
               )}
             </Section>
+          )}
+
+          {(data.generatorSources?.length ?? 0) > 0 && (
+            <ListSection
+              title="Wege in den Generator"
+              rows={data.generatorSources!.map((g) => [
+                GENERATOR_SOURCE_LABELS[g.src] ?? g.src,
+                `${g.visits} Besuche`,
+                `${g.got} genutzt · ${g.quickExits} weg nach <30 s`,
+              ])}
+              emptyText=""
+              footnote="Erster angeklickter Link pro Besuch, erfasst seit 31.12.2026. Genutzt = heruntergeladen oder präsentiert."
+            />
           )}
 
           {/* Question quality: swap rate */}
@@ -448,7 +481,8 @@ export default function AnalyticsPage() {
 
           {/* Downloads by format */}
           <Section title="Downloads nach Format">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+              <Kpi label="▶️ Im Browser präsentiert" value={data.totals.downloads.present ?? 0} />
               <Kpi label="🖥️ Präsentation" value={data.totals.downloads.slides} />
               <Kpi label="📄 Antwortbogen" value={data.totals.downloads.answerSheet} />
               <Kpi label="🗒️ Spickzettel" value={data.totals.downloads.cheatSheet} />
@@ -487,7 +521,7 @@ export default function AnalyticsPage() {
                 `${c.sessions} Sessions`,
               ])}
               emptyText="Noch keine Länderdaten — werden seit dem letzten Update erfasst (Land aus IP via geojs.io, ohne IP-Speicherung; Fallback: Browser-Sprache)."
-              footnote="Land über geojs.io aus der IP ermittelt (wird nicht gespeichert); Fallback: Browser-Sprache."
+              footnote="Land über geojs.io aus der IP ermittelt (wird nicht gespeichert); Fallback: Browser-Sprache. Bis Ende 2026 sind GB und US zu hoch: Besuche mit nur einer Seite wurden nach der Browser-Sprache gezählt."
             />
             <ListSection
               title="Geräte"

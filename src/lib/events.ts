@@ -3,6 +3,7 @@ import { query } from './db';
 export type EventType =
   | 'page_view'
   | 'quiz_generated'
+  | 'present_slides'
   | 'download_slides'
   | 'download_answer_sheet'
   | 'download_cheat_sheet'
@@ -15,6 +16,7 @@ export type EventType =
 export const EVENT_TYPES: EventType[] = [
   'page_view',
   'quiz_generated',
+  'present_slides',
   'download_slides',
   'download_answer_sheet',
   'download_cheat_sheet',
@@ -58,5 +60,18 @@ export async function logEvent(
     );
   } catch {
     // swallow — see docstring
+  }
+}
+
+/** Set the resolved country on a visit's recent page views. Never throws. */
+export async function setVisitCountry(sessionId: string, country: string): Promise<void> {
+  try {
+    await query(
+      `UPDATE events SET meta = coalesce(meta, '{}'::jsonb) || jsonb_build_object('country', $2::text)
+       WHERE session_id = $1 AND event_type = 'page_view' AND created_at > now() - interval '1 hour'`,
+      [sessionId, country]
+    );
+  } catch {
+    // swallow — analytics must not break the page
   }
 }

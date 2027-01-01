@@ -77,11 +77,12 @@ export default async function LandingHero({
             <Button
               size="lg"
               href={`/${locale}/generator?quick=1`}
+              data-gen-src="home_quick"
               iconLeft={<Zap className="h-5 w-5" aria-hidden />}
             >
               {t('ctaPrimary')}
             </Button>
-            <Button size="lg" variant="secondary" href={`/${locale}/generator`}>
+            <Button size="lg" variant="secondary" href={`/${locale}/generator`} data-gen-src="home_build">
               {t('ctaSecondary')}
             </Button>
           </div>

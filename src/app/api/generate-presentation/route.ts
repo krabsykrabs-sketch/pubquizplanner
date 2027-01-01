@@ -8,7 +8,9 @@ import type { AssembledQuiz } from '@/types/quiz';
 export async function POST(request: NextRequest) {
   const quiz: AssembledQuiz = await request.json();
   if (shouldTrackRequest(request)) {
-    await logEvent('download_slides', {
+    // Same deck, but opened in a browser tab instead of saved as a file.
+    const present = request.headers.get('x-quiz-output') === 'present';
+    await logEvent(present ? 'present_slides' : 'download_slides', {
       sessionId: request.headers.get('x-quiz-session'),
       meta: { rounds: quiz.rounds.length },
     });

@@ -9,7 +9,7 @@ import Button from '@/components/ds/Button';
 import FestiveLights from '@/components/FestiveLights';
 import Wordmark from '@/components/ds/Wordmark';
 import { LOCALES, LOCALE_LABELS, type Locale } from '@/config/locales';
-import { questionsIndexPath, switchLocalePath } from '@/config/slugs';
+import { categorySlugFromPath, questionsIndexPath, switchLocalePath } from '@/config/slugs';
 
 /* Language dropdown. Self-contained (own state + ref) because the header
  * renders it twice (desktop nav + mobile bar). Outside-close listens on
@@ -81,6 +81,9 @@ export default function SiteHeader({
   const t = useTranslations('nav');
   const pathname = usePathname() || `/${locale}`;
   const [menuOpen, setMenuOpen] = useState(false);
+  // On a category page the generator starts with that topic.
+  const topic = categorySlugFromPath(pathname);
+  const generatorHref = `/${locale}/generator${topic ? `?cat=${topic}` : ''}`;
 
   // Close the mobile menu on navigation.
   useEffect(() => {
@@ -115,7 +118,7 @@ export default function SiteHeader({
             </Link>
           ))}
           <LanguageSwitcher locale={locale} />
-          <Button size="sm" href={`/${locale}/generator`}>
+          <Button size="sm" href={generatorHref} data-gen-src="header">
             {t('cta')}
           </Button>
         </nav>
@@ -150,7 +153,7 @@ export default function SiteHeader({
               </Link>
             ))}
             <div className="mt-2">
-              <Button size="md" fullWidth href={`/${locale}/generator`}>
+              <Button size="md" fullWidth href={generatorHref} data-gen-src="header">
                 {t('cta')}
               </Button>
             </div>

@@ -20,13 +20,15 @@ export async function POST(request: NextRequest) {
 
   // The first round of a preview has no exclusions yet — count that as one
   // quiz generation (later rounds of the same preview carry excludeIds).
-  if (!excludeIds?.length) {
+  // Bots and the admin's own visits don't count, as everywhere else.
+  const tracked = shouldTrackRequest(request);
+  if (tracked && !excludeIds?.length) {
     await logEvent('quiz_generated', {
       sessionId: request.headers.get('x-quiz-session'),
     });
   }
 
-  if (shouldTrackRequest(request)) {
+  if (tracked) {
     await countShown(questions.map((q) => q.id));
   }
 

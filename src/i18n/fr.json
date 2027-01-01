@@ -151,7 +151,18 @@
     "downloadError": "Le téléchargement a échoué. Réessaie.",
     "loadError": "Les questions n'ont pas pu être chargées.",
     "retry": "Réessayer",
-    "metaDescription": "Compose ton quiz en quelques minutes : choisis les catégories, échange des questions, télécharge la présentation et la feuille de réponses. Gratuit, sans inscription."
+    "metaDescription": "Compose ton quiz en quelques minutes : choisis les catégories, échange des questions, télécharge la présentation et la feuille de réponses. Gratuit, sans inscription.",
+    "quizReady": "Ton quiz est prêt",
+    "presentNow": "Présenter maintenant",
+    "presentHint": "Ouvre les diapositives dans ton navigateur, sans téléchargement.",
+    "pickQuestions": "Choisir les questions",
+    "pickSearch": "Rechercher une question",
+    "pickSelected": "{count} sur {max} maximum",
+    "pickClear": "Tout désélectionner",
+    "pickApply": "Valider",
+    "pickUsed": "Déjà dans la manche {round}",
+    "pickNone": "Aucune question trouvée.",
+    "cancel": "Annuler"
   },
   "fragen": {
     "indexTitle": "Questions de quiz avec réponses – gratuites",
